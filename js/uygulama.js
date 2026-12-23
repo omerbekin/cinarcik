@@ -9,12 +9,6 @@
   const bitenler = () => BOLUM.filter(b => K.b[b.id]);
   const hareketAz = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-  /* Okul haftası: 14 Eylül 2026 = 1. hafta, 16-20 Kasım ara tatil */
-  const okulHaftasi = () => {
-    const g = new Date(), h = Math.floor((new Date(g.getFullYear(), g.getMonth(), g.getDate()) - new Date(2026, 8, 14)) / 6048e5 + .01) + 1;
-    return h < 1 || h > 19 ? null : h >= 10 ? h - 1 : h;
-  };
-
   /* ---------- Çizimler ---------- */
   const YUZ = { R: ['Riff', '#d9241c', 'M8 20Q8 4 22 4T36 20V32H32V18Q22 14 12 18V32H8z'], V: ['Volta', '#1167d8', 'M8 18Q10 2 24 5Q38 4 36 18Q22 10 8 18z'], P: ['Piksel', '#178a34', 'M9 17Q12 5 22 6T35 17Q22 13 9 17z'], U: ['Usta', '#77675f', 'M7 17H40V13H35Q34 4 22 4T9 13z'] };
   const yuz = k => `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 44Q4 35 14 35H30Q40 35 40 44z" fill="${YUZ[k][1]}"/><rect x="10" y="10" width="24" height="27" rx="8" fill="#ffd23c"/><circle cx="17" cy="23" r="2.2" fill="#1b1413"/><circle cx="27" cy="23" r="2.2" fill="#1b1413"/><path d="M16 29Q22 ${k === 'V' ? 35 : 32} 28 29" stroke="#1b1413" stroke-width="2" fill="none"/>${k === 'P' ? '<path d="M12.500 23a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0M22.500 23a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0" fill="none" stroke="#1b1413" stroke-width="1.600"/>' : ''}${k === 'U' ? '<path d="M14 27Q22 23 30 27V31Q22 27 14 31z" fill="#e9e2dc"/>' : ''}<path d="${YUZ[k][2]}" fill="${{ R: '#3a1a10', V: '#7a3cc4', P: '#1b1413', U: '#d9241c' }[k]}"/></svg>`;
@@ -55,18 +49,18 @@ ${t}${teker(x0 + 5 * G)}${teker(x0 + 19 * G)}${n < 52 ? '' : `<path d="M${x0 + 2
     return `<section class="bant bugun"><div class="ic"><h2>Bugün</h2><p class="alt-yazi">${l.every(motor.yapildi) ? 'Bugünlük bu kadar yeter. Yarın yenileri gelir.' : l.length > 1 ? 'Hepsi yaklaşık 15 dakika. Birini yapman da yeter.' : 'Bununla başlayabilirsin.'}</p><div class="liste">${l.map(gorevSatir).join('')}</div></div></section>`;
   };
   const anaSayfa = ac => {
-    const h = okulHaftasi(), s = motor.say(), biten = bitenler().length, kalan = K.k && bul(K.k.id);
-    const buHafta = h && Object.values(DERS).map(d => [...d.b].reverse().find(b => b.hafta <= h)).filter(Boolean);
+    const h = okul.hafta(), s = motor.say(), biten = bitenler().length, kalan = K.k && bul(K.k.id);
+    const buHafta = h && Object.keys(DERS).map(okul.simdi).filter(Boolean);
     const sirada = kalan || (buHafta || []).find(b => !K.b[b.id]) || BOLUM.find(b => !K.b[b.id]) || BOLUM[0];
     S.innerHTML = `<header class="ust"><div class="ic"><div><h1>Garaj 9</h1>
 <p>Paslı Vites grubunun garajına hoş geldin. Bir bölüm yaklaşık 5 dakika: biraz dedikodu, biraz oyun, 5 soru. Her bölüm arabaya parça takar, öğrendikçe parçalar boyanır.</p>
 <div class="sira"><a class="dugme ana" href="#${sirada.id}">${kalan ? 'Kaldığın yerden: ' : biten ? 'Sıradaki: ' : 'Başla: '}${sirada.ad}</a><button type="button" id="rast">Rastgele dedikodu</button></div></div>${garaj()}</div></header>
-<div class="zemin"><div class="ic"><span><b>${biten}/${BOLUM.length}</b>bölüm takıldı</span><span><b>${s.ogrenildi}</b>öğrenildi</span><span><b>${s.kalici}</b>kalıcı</span><span class="sira"><button type="button" data-git="tamirhane">Tamirhane</button><button type="button" data-git="karne">Karneyi gönder</button><button type="button" data-git="yazili">Yazılılar</button><button type="button" data-git="yedek">Yedek</button></span></div></div>
+<div class="zemin"><div class="ic"><span><b>${biten}/${BOLUM.length}</b>bölüm takıldı</span><span><b>${s.ogrenildi}</b>öğrenildi</span><span><b>${s.kalici}</b>kalıcı</span><span class="sira"><button type="button" data-git="tamirhane">Tamirhane</button><button type="button" data-git="karne">Haftalık rapor</button><button type="button" data-git="yazili">Yazılılar</button><button type="button" data-git="okul">Okul ayarı</button><button type="button" data-git="yedek">Yedek</button></span></div></div>
 ${bugunBolum()}
 ${yazili.anaBolum()}
-${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bunlar var</h2><div class="liste">${buHafta.map(b => satir(b, true)).join('')}</div></div></section>` : ''}
-<section class="bant"><div class="ic"><h2 style="margin-bottom:18px">Tüm dersler</h2>${Object.values(DERS).map(d => `<details id="ders-${d.id}" ${ac === d.id ? 'open' : ''}><summary style="--r:${d.renk}"><span class="tugla">${d.ad[0]}</span><h3>${d.ad}<small>${d.alt}</small></h3><span>${d.b.filter(b => K.b[b.id]).length}/${d.b.length}</span></summary><div class="liste">${d.b.map(b => satir(b)).join('')}</div></details>`).join('')}</div></section>
-<footer class="bant" style="padding-top:0"><div class="ic"><p>1. dönem konuları, MEB'in 2026-2027 Anadolu Lisesi 9. sınıf taslak yıllık planlarına ve öğretim programlarına göre sıralandı. Öğretmenin sırası farklı olabilir. Paslı Vites grubu hayalidir; "efsane" ya da "rivayet" denmeyen tarih ve bilim olayları gerçektir.</p><p>İlerlemen bu telefonda, bu tarayıcıda saklanır. ${biten && Date.now() - K.yt > 7 * 864e5 ? (K.yt ? 'Son yedeğin üzerinden bir haftadan fazla geçti.' : 'Henüz yedek almadın.') + ' <a href="#yedek">Yedek al</a>' : ''}</p></div></footer>`;
+${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bunlar var</h2><div class="liste">${buHafta.map(b => satir(b, true)).join('')}</div><p style="margin:16px 0 0"><a class="dugme" href="#okul">Sınıfın başka konuda mı? Okul ayarı</a></p></div></section>` : ''}
+<section class="bant"><div class="ic"><h2 style="margin-bottom:18px">Tüm dersler</h2>${Object.values(DERS).map(d => `<details id="ders-${d.id}" ${ac === d.id ? 'open' : ''}><summary style="--r:${d.renk}"><span class="tugla">${d.ad[0]}</span><h3>${d.ad}<small>${d.alt}</small></h3><span>${d.b.filter(b => K.b[b.id]).length}/${d.b.length}</span></summary><div class="liste">${okul.sira(d.id).map(b => satir(b)).join('')}</div></details>`).join('')}</div></section>
+<footer class="bant" style="padding-top:0"><div class="ic"><p>1. dönem konuları, MEB'in 2026-2027 Anadolu Lisesi 9. sınıf taslak yıllık planlarına ve öğretim programlarına göre sıralandı. Öğretmenin sırası farklıysa <a href="#okul">okul ayarından</a> değiştir. Paslı Vites grubu hayalidir; "efsane" ya da "rivayet" denmeyen tarih ve bilim olayları gerçektir.</p><p>İlerlemen bu telefonda, bu tarayıcıda saklanır. ${biten && Date.now() - K.yt > 7 * 864e5 ? (K.yt ? 'Son yedeğin üzerinden bir haftadan fazla geçti.' : 'Henüz yedek almadın.') + ' <a href="#yedek">Yedek al</a>' : ''}</p></div></footer>`;
     $('#rast').onclick = () => { const a = BOLUM.filter(b => !K.b[b.id]); location.hash = karis(a.length ? a : BOLUM)[0].id; };
     if (ac) $('#ders-' + ac)?.scrollIntoView();
   };
@@ -84,7 +78,7 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
       ok ? Ses.dogru() : Ses.yanlis();
       $('.ac', el).innerHTML = !ok && neden ? `<div class="acikla"><p><b>Bu sefer değil.</b> ${neden[siklar.slice(1).findIndex(x => duz(x) === b.innerHTML)] || ''}</p><p><b>Doğrusu:</b> ${acik}</p></div>` : `<div class="acikla"><p><b>${ok ? 'Doğru.' : 'Bu sefer değil.'}</b> ${acik}</p></div>`;
       $('.ac', el).scrollIntoView({ block: 'nearest', behavior: hareketAz ? 'auto' : 'smooth' });
-      son(ok);
+      son(ok, ok ? -1 : siklar.slice(1).findIndex(x => duz(x) === b.innerHTML));
     };
   };
 
@@ -167,7 +161,8 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
       } else {
         const j = i - A, s = b.test[j]; c.ileri.hidden = true;
         el.innerHTML = `<p class="giris">Soru ${j + 1} / ${b.test.length}</p><p class="soru">${s[0]}</p><div class="yer"></div>`;
-        secmeli($('.yer', el), s.slice(1, 5), s[1], s[5], ok => {
+        secmeli($('.yer', el), s.slice(1, 5), s[1], s[5], (ok, yn) => {
+          if (!K.b[b.id]) rapor.cevap(b.d, ok, yanlisTuru(b.id, j, yn));
           cevap[j] = ok; const y = b.id + ':' + j;
           if (!ok && !K.y.includes(y)) K.y.push(y); K.k = i + 1 < N ? { id: b.id, i: i + 1, c: cevap } : K.k; kaydet();
           c.ileri.hidden = false; c.ileri.textContent = i === N - 1 ? 'Parçayı tak' : 'Sonraki soru';
@@ -179,34 +174,24 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
     acik = () => kontrol?.kapat?.(); goster();
   };
   const sonuc = (b, p) => {
-    const e = K.b[b.id], ilk = !e; K.b[b.id] = { i: e ? e.i : p, p: Math.max(p, e ? e.p : 0), n: (e ? e.n : 0) + 1, t: Date.now() }; K.k = null; const olay = motor.bolumBitti(b.id, ilk); kaydet();
-    const d = DERS[b.d].b, s = d[d.indexOf(b) + 1] || BOLUM.find(x => !K.b[x.id]) || b, dr = motor.durum(b.id);
-    S.innerHTML = `<div class="metin sonuc"><h2>${p === 5 ? 'Tam isabet!' : p >= 3 ? 'Parça takıldı' : 'Takıldı, ama vida gevşek'}</h2><p class="puan">${p}/5</p><p>${p === 5 ? 'Grup senin için çaldı.' : p >= 3 ? 'Yanlışların tamirhanede farklı sorularla geri gelecek.' : 'Bir kez daha oynarsan oturur. Kötü bir şey değil, prova böyle olur.'}</p>${garaj()}<p>${ilk ? 'Arabaya yeni parça eklendi.' : 'Bu parça zaten takılıydı, en iyi puanın ' + K.b[b.id].p + '/5.'} ${olay ? 'Yazılı bölümünde çözdüğün soru da sayıldı: parça boyandı.' : dr.ad !== 'tamam' ? '' : dr.kontrol ? 'Boyanması için bir kontrol sorusu kaldı.' : 'Yarın tamirhanede yeniden gelecek; doğru yaptıkça boyanır.'}</p><div class="sira">${dr.kontrol ? `<a class="dugme ana" href="#tamir-${b.id}">Boya: 1 soru</a>` : ''}<a class="dugme ${dr.kontrol ? '' : 'ana'}" href="#${s.id}">Sıradaki: ${s.ad}</a>${p < 5 ? '<button type="button" id="bir">Bir daha oyna</button>' : ''}<button type="button" data-git="karne">Karneyi gönder</button><button type="button" data-git="">Garaja dön</button></div></div>`;
+    const e = K.b[b.id], ilk = !e; K.b[b.id] = { i: e ? e.i : p, p: Math.max(p, e ? e.p : 0), n: (e ? e.n : 0) + 1, t: Date.now() }; K.k = null; const olay = motor.bolumBitti(b.id, ilk); if (ilk) rapor.bitti(b.id); kaydet();
+    const d = okul.sira(b.d), s = d[d.indexOf(b) + 1] || BOLUM.find(x => !K.b[x.id]) || b, dr = motor.durum(b.id);
+    S.innerHTML = `<div class="metin sonuc"><h2>${p === 5 ? 'Tam isabet!' : p >= 3 ? 'Parça takıldı' : 'Takıldı, ama vida gevşek'}</h2><p class="puan">${p}/5</p><p>${p === 5 ? 'Grup senin için çaldı.' : p >= 3 ? 'Yanlışların tamirhanede farklı sorularla geri gelecek.' : 'Bir kez daha oynarsan oturur. Kötü bir şey değil, prova böyle olur.'}</p>${garaj()}<p>${ilk ? 'Arabaya yeni parça eklendi.' : 'Bu parça zaten takılıydı, en iyi puanın ' + K.b[b.id].p + '/5.'} ${olay ? 'Yazılı bölümünde çözdüğün soru da sayıldı: parça boyandı.' : dr.ad !== 'tamam' ? '' : dr.kontrol ? 'Boyanması için bir kontrol sorusu kaldı.' : 'Yarın tamirhanede yeniden gelecek; doğru yaptıkça boyanır.'}</p><div class="sira">${dr.kontrol ? `<a class="dugme ana" href="#tamir-${b.id}">Boya: 1 soru</a>` : ''}<a class="dugme ${dr.kontrol ? '' : 'ana'}" href="#${s.id}">Sıradaki: ${s.ad}</a>${p < 5 ? '<button type="button" id="bir">Bir daha oyna</button>' : ''}<button type="button" data-git="karne">Haftalık rapor</button><button type="button" data-git="">Garaja dön</button></div></div>`;
     scrollTo(0, 0); if (p === 5) Ses.riff(); else Ses.dogru();
     const t = $('#bir'); if (t) t.onclick = () => oynat(b);
   };
 
-  /* ---------- Karne ---------- */
-  const karne = () => {
-    const bt = bitenler(), son7 = bt.filter(b => Date.now() - K.b[b.id].t < 6048e5), ort = l => l.length ? Math.round(l.reduce((t, b) => t + K.b[b.id].i, 0) / l.length * 20) : null;
-    const zayif = bt.filter(b => K.b[b.id].p < 3), D = Object.values(DERS).map(d => ({ d, l: d.b.filter(b => K.b[b.id]) }));
-    const metin = ['Garaj 9 karnesi, ' + new Date().toLocaleDateString('tr-TR'), '', `Toplam: ${bt.length}/${BOLUM.length} bölüm`, `Öğrenildi: ${motor.say().ogrenildi}, kalıcı: ${motor.say().kalici}`, `Son 7 gün: ${son7.length} bölüm`, bt.length ? `İlk denemede ortalama: %${ort(bt)}` : 'Henüz test yok', '',
-      ...D.filter(x => x.l.length).map(x => `${x.d.ad}: ${x.l.length}/${x.d.b.length} bölüm, %${ort(x.l)}`), ...(zayif.length ? ['', 'Tekrar gereken: ' + zayif.map(b => b.ad).join(', ')] : []), ...yazili.karne()].join('\n');
-    S.innerHTML = `<div class="metin"><p><button type="button" data-git="">Garaja dön</button></p><h2>Karne</h2><p style="margin-top:12px">Son 7 günde <b>${son7.length}</b> bölüm bitti. Yüzdeler testlerin <b>ilk</b> denemesinden hesaplanır. <b>${motor.say().ogrenildi}</b> konu öğrenildi, <b>${motor.say().kalici}</b> konu kalıcı.</p>${D.map(x => `<div class="satir" style="--r:${x.d.renk};--w:${x.l.length / x.d.b.length * 100}%"><b>${x.d.ad}</b><span>${x.l.length}/${x.d.b.length} bölüm${x.l.length ? ' · %' + ort(x.l) : ''}</span><i></i></div>`).join('')}
-<h3 style="margin:28px 0 10px"><label for="mtn">Gönderilecek mesaj</label></h3><textarea id="mtn" readonly></textarea><div class="sira" style="margin-top:12px"><a class="dugme ana" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(metin)}">WhatsApp'ta aç</a><button type="button" id="kop">Mesajı kopyala</button></div><p class="giris" style="margin-top:12px">WhatsApp açılınca kişiyi sen seçersin. Açılmazsa mesajı kopyalayıp yapıştır.</p></div>`;
-    $('#mtn').value = metin;
-    $('#kop').onclick = async e => { try { await navigator.clipboard.writeText(metin); e.target.textContent = 'Kopyalandı'; } catch (x) { $('#mtn').select(); e.target.textContent = 'Seçildi, elle kopyala'; } };
-  };
-
-  const yazili = YAZILI({ S, $, K: () => K, kaydet, karis, bul, cerceve, get motor() { return motor; }, degistir: y => { K = y; motor.hazirla(); Ses.kapat(K.sessiz); kaydet(); } });
-  const motor = MOTOR({ K: () => K, kalan: yazili.kalan, hafta: okulHaftasi, sinavGorev: yazili.sinavGorev, sinavYapildi: yazili.sinavYapildi, sinavGecerli: yazili.sinavGecerli });
-  const tamirhane = TAMIRHANE({ S, $, K: () => K, kaydet, bul, cerceve, secmeli, motor, arac: yazili.arac, garaj });
-  motor.hazirla();
+  const yazili = YAZILI({ S, $, K: () => K, kaydet, karis, bul, cerceve, get motor() { return motor; }, get rapor() { return rapor; }, degistir: y => { K = y; rapor.hazirla(); motor.hazirla(); Ses.kapat(K.sessiz); kaydet(); } });
+  const okul = OKUL({ S, $, K: () => K, kaydet, yazili, get motor() { return motor; } });
+  const motor = MOTOR({ K: () => K, kalan: yazili.kalan, okul, sinavGorev: yazili.sinavGorev, sinavYapildi: yazili.sinavYapildi, sinavGecerli: yazili.sinavGecerli });
+  const rapor = RAPOR({ S, $, K: () => K, bul, motor });
+  const tamirhane = TAMIRHANE({ S, $, K: () => K, kaydet, bul, cerceve, secmeli, motor, rapor, arac: yazili.arac, garaj });
+  rapor.hazirla(); motor.hazirla();
 
   /* ---------- Yönlendirme ---------- */
   const yonlen = () => {
     acik?.(); acik = null; yazili.durdur(); const h = location.hash.slice(1), b = bul(h); scrollTo(0, 0);
-    if (b) oynat(b); else if (h === 'tamir' || h === 'tekrar') tamirhane.gunluk(); else if (h === 'tamirhane') tamirhane.sayfa(); else if (h.startsWith('tamir-')) tamirhane.konu(h.slice(6)); else if (h === 'karne') karne(); else if (h === 'yedek') yazili.yedek(); else if (h.split('-')[0] === 'yazili') yazili.ac(h); else anaSayfa(DERS[h] ? h : '');
+    if (b) oynat(b); else if (h === 'tamir' || h === 'tekrar') tamirhane.gunluk(); else if (h === 'tamirhane') tamirhane.sayfa(); else if (h.startsWith('tamir-')) tamirhane.konu(h.slice(6)); else if (h === 'karne' || h === 'rapor') rapor.sayfa(); else if (h === 'okul') okul.sayfa(); else if (h === 'yedek') yazili.yedek(); else if (h.split('-')[0] === 'yazili') yazili.ac(h); else anaSayfa(DERS[h] ? h : '');
   };
   S.addEventListener('click', e => { const g = e.target.closest('[data-git]'); if (!g) return; if (location.hash.slice(1) === g.dataset.git) yonlen(); else location.hash = g.dataset.git; });
   S.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); yonlen(); } });

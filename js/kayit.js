@@ -2,12 +2,13 @@
    b: bölüm sonuçları · y: yanlış sorular · k: kalınan yer · sessiz
    v: sürüm · yz: yazılı hazırlığı · yt: son yedek zamanı
    o: konu kayıtları (ayrıntı: motor.js) · gn: bugünün görevleri · tm: son tamirhane günü
+   ok: okul ayarı (okul.js) · gl: günlük kayıt, gb: başladığı gün (rapor.js)
    İlk açılışta eski kaydın kopyası garaj9_v1 anahtarına alınır ve bir daha değişmez. */
 const KAYIT = {
   ANAHTAR: 'garaj9', ESKI: 'garaj9_v1', ONCEKI: 'garaj9_onceki', BOZUK: 'garaj9_bozuk',
   oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   yaz(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
-  bos: () => ({ v: 2, b: {}, y: [], k: null, sessiz: false, yt: 0, o: {}, gn: null, tm: { t: 0, n: 0, d: 0 }, yz: { tarih: {}, konu: {}, s: {}, g: {}, d: [], a: null } }),
+  bos: () => ({ v: 2, b: {}, y: [], k: null, sessiz: false, yt: 0, o: {}, gn: null, tm: { t: 0, n: 0, d: 0 }, ok: {}, gl: {}, gb: 0, yz: { tarih: {}, konu: {}, s: {}, g: {}, d: [], a: null } }),
   /* Dışarıdan gelen her veri buradan geçer: biçimi bozuk olan atılır, gerisi korunur */
   temizle(x) {
     const K = KAYIT.bos(), nes = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, sayi = (n, a, b) => Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : a;
@@ -25,6 +26,15 @@ const KAYIT = {
     });
     const m = nes(x.tm); K.tm = { t: tam(m.t, 0, GUN), n: tam(m.n, 0, 999), d: tam(m.d, 0, 999) };
     if (x.gn && Array.isArray(x.gn.l)) K.gn = { t: tam(x.gn.t, 0, GUN), l: x.gn.l.filter(m => m && /^(tamir|bolum|zayif|konu|islem)$/.test(m.k) && typeof m.d === 'string').slice(0, 3).map(m => ({ k: m.k, d: m.d.slice(0, 3), x: metin(m.x).slice(0, 40) })) };
+    const ders = /^[a-z]{3}$/, ikili = o => Object.fromEntries(Object.entries(nes(o)).filter(([d, l]) => ders.test(d) && Array.isArray(l) && l[0] > 0).map(([d, l]) => { const n = tam(l[0], 1, 9999); return [d, [n, sayi(l[1], 0, n * 10)]]; }));
+    Object.entries(nes(x.ok)).forEach(([d, a]) => { if (!ders.test(d) || !a || typeof a !== 'object') return; const uyar = id => typeof id === 'string' && kimlik.test(id) && id.startsWith(d + '-'); K.ok[d] = { s: Array.isArray(a.s) ? [...new Set(a.s.filter(uyar))] : [], b: a.b === 'son' || uyar(a.b) ? a.b : '', t: tam(a.t, 0, GUN) }; });
+    K.gb = tam(x.gb, 0, GUN);
+    Object.entries(nes(x.gl)).forEach(([g, r]) => {
+      if (!/^\d{5}$/.test(g) || !r || typeof r !== 'object') return; const y = {};
+      Object.entries(nes(r.y)).forEach(([t, l]) => { if (/^[krioy]$/.test(t)) y[t] = Object.fromEntries(Object.entries(nes(l)).filter(([d, n]) => ders.test(d) && n > 0).map(([d, n]) => [d, tam(n, 1, 9999)])); });
+      const o = ikili(r.o); Object.values(o).forEach(l => { l[1] = Math.min(l[0], Math.floor(l[1])); });
+      K.gl[g] = { o, a: ikili(r.a), b: Array.isArray(r.b) ? r.b.filter(i => typeof i === 'string' && kimlik.test(i)).slice(0, 99) : [], y };
+    });
     const z = nes(x.yz), Z = K.yz;
     Object.entries(nes(z.tarih)).forEach(([d, t]) => { if (/^[a-z]{3}$/.test(d) && (t === '' || gun.test(t))) Z.tarih[d] = t; });
     Object.entries(nes(z.konu)).forEach(([d, l]) => { if (/^[a-z]{3}$/.test(d) && Array.isArray(l)) Z.konu[d] = l.filter(k => typeof k === 'string' && k.length < 40); });

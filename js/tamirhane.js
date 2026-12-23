@@ -11,16 +11,18 @@ const TAMIRHANE = app => {
     const sor = () => {
       const id = konular[i], b = bul(id), ders = DERS[b.d].ad, q = motor.sec(id, { oto: acikSoruldu, haric: sorulan[id] || [] }); (sorulan[id] ||= []).push(q.a);
       const el = c.yeni(), ust = `${bas} ${i + 1} / ${N} · ${ders}, ${b.ad}`, sonAd = i === N - 1 ? 'Bitir' : 'Sonraki'; c.dolum(i); c.geri.hidden = true; c.ileri.hidden = true;
-      const bitti = ok => {
+      /* tur: yanlışın türü (rapor); açık uçluda puan */
+      const bitti = (ok, tur, puan) => {
+        if (puan == null) app.rapor.cevap(b.d, ok, tur); else app.rapor.acik(b.d, puan);
         const once = motor.duzey(id), olay = motor.cevap(id, q, ok), simdi = motor.duzey(id); sonuc.push({ id, ok, olay }); kaydet();
         const not = [olay === 'boya' ? 'Parça boyandı: bu konu öğrenildi.' : olay === 'krom' ? 'Parça krom oldu: bu konu kalıcı.' : '', simdi !== once ? `Bu konuda düzey ${simdi > once ? 'yükseldi' : 'düştü'}: ${DUZEY[simdi]}.` : ''].filter(Boolean).join(' ');
         if (not) $('.ac', el)?.insertAdjacentHTML('beforeend', `<p class="not">${not}</p>`);
       };
       if (q.t === 'sik') {
         el.innerHTML = `<p class="giris">${ust}</p><p class="soru">${q.s[0]}</p><div class="yer"></div>`;
-        app.secmeli($('.yer', el), q.s.slice(1, 5), q.s[1], q.s[5], ok => { bitti(ok); c.ileri.hidden = false; c.ileri.textContent = sonAd; c.ileri.onclick = ilerle; }, q.s[6]);
+        app.secmeli($('.yer', el), q.s.slice(1, 5), q.s[1], q.s[5], (ok, y) => { bitti(ok, yanlisTuru(id, +q.a, y)); c.ileri.hidden = false; c.ileri.textContent = sonAd; c.ileri.onclick = ilerle; }, q.s[6]);
       } else if (q.t === 'acik') acik(el, q, ust, bitti);
-      else app.arac.sayisal(el, q.t === 'uret' ? app.arac.uret(q.s) : q.s, c, ust, false, sonAd, bitti, ilerle);
+      else app.arac.sayisal(el, q.t === 'uret' ? app.arac.uret(q.s) : q.s, c, ust, false, sonAd, (ok, ned) => bitti(ok, q.t === 'uret' ? islemTuru(ned?.[1]) : yanlisTuru(id, +q.a, q.s.y.indexOf(ned))), ilerle);
     };
     /* Açık uçlu: öğrenci kendini puanlar, 10 üzerinden 7 ve üstü doğru sayılır. Geçilebilir, geçmek kayda yazılmaz. */
     const acik = (el, q, ust, bitti) => {
@@ -30,7 +32,7 @@ const TAMIRHANE = app => {
       c.ileri.hidden = false; c.ileri.textContent = 'Cevabı gör';
       c.ileri.onclick = () => {
         r.push(...A.ilkIsaret(q.s, h)); const e = c.yeni(); c.geri.hidden = true; e.innerHTML = A.puanHTML(q.s, h, r, 'Şimdi kendini değerlendir'); A.puanDinle(e, q.s, r); c.ileri.textContent = 'Puanı kaydet';
-        c.ileri.onclick = () => { const p = A.puanla(q.s, r), z = K().yz.s, o = z[q.a]; z[q.a] = { p, n: (o?.n || 0) + 1, t: Date.now() }; bitti(p >= 7); ilerle(); };
+        c.ileri.onclick = () => { const p = A.puanla(q.s, r), z = K().yz.s, o = z[q.a]; z[q.a] = { p, n: (o?.n || 0) + 1, t: Date.now() }; bitti(p >= 7, '', p); ilerle(); };
       };
     };
     const bitir = () => {

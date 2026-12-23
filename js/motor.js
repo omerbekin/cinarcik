@@ -1,5 +1,5 @@
 /* Öğrenme motoru: hangi konu ne durumda, ne zaman tekrar gelir, bugün ne yapılır. Ekran çizmez.
-   app: { K(): kayıt, kalan(ders): sınava gün ya da null, hafta(): okul haftası ya da null, sinavGorev(): sıralı yazılı görevleri }
+   app: { K(): kayıt, kalan(ders): sınava gün ya da null, okul: okul.js (hafta, sıra, konum), sinavGorev(): sıralı yazılı görevleri }
    Konu kaydı K.o[bölüm]:
      s basamak (0-4) · z sıradaki tekrar günü · t son cevap günü · d düzey (1-3) · m elle seçilen düzey (0 otomatik)
      r art arda doğru (+) ya da yanlış (−) · w bölümden sonraki son 5 cevap ('1' / '0') · u işlem ya da açık uçlu doğru
@@ -113,9 +113,9 @@ const MOTOR = app => {
   };
   const okulKonusu = () => {
     const k = K().k && bul(K().k.id); if (k) return k;
-    const h = app.hafta(), dersSon = d => Math.max(0, ...DERS[d].b.map(b => K().b[b.id]?.t || 0)), sinav = d => { const n = app.kalan(d); return n > 0 && n <= 10 ? n : 99; };
-    const kalan = BOLUM.filter(b => !K().b[b.id] && (h === null || b.hafta <= h)); if (!kalan.length) return null;
-    const ders = [...new Set(kalan.map(b => b.d))].sort((a, b) => sinav(a) - sinav(b) || dersSon(a) - dersSon(b))[0], l = kalan.filter(b => b.d === ders);
+    const h = app.okul.hafta(), dersSon = d => Math.max(0, ...DERS[d].b.map(b => K().b[b.id]?.t || 0)), sinav = d => { const n = app.kalan(d); return n > 0 && n <= 10 ? n : 99; };
+    const kalan = BOLUM.filter(b => !K().b[b.id] && (h === null || app.okul.islendi(b))); if (!kalan.length) return null;
+    const ders = [...new Set(kalan.map(b => b.d))].sort((a, b) => sinav(a) - sinav(b) || dersSon(a) - dersSon(b))[0], l = app.okul.sira(ders).filter(b => kalan.includes(b));
     /* Dönem içinde okulun işlediği konu, dönem dışında baştan */
     return h === null ? l[0] : l[l.length - 1];
   };
@@ -123,6 +123,15 @@ const MOTOR = app => {
     const puan = id => { const o = K().o[id]; return (o.og ? 0 : 3) + (K().b[id].i < 3 ? 3 : 0) + yanlisSay(id) + (o.r < 0 ? 2 : 0); };
     return Object.keys(K().o).filter(id => bul(id) && K().b[id] && K().k?.id !== id && !haric.includes(id) && puan(id) >= 3).sort((a, b) => puan(b) - puan(a) || (K().o[a].t - K().o[b].t));
   };
+  /* Rapordaki tekrar önerileri: en çok ihtiyaç duyulan konular ve nedeni */
+  const oneriler = n => Object.keys(K().o).filter(id => bul(id) && K().b[id] && K().k?.id !== id).map(id => {
+    const o = K().o[id], y = yanlisSay(id), i = K().b[id].i, s = app.kalan(bul(id).d), l = [];
+    let p = y * 2; if (y) l.push(`${y} yanlış soru bekliyor`);
+    if (!o.og && i < 3) { p += 3; l.push(`ilk denemede ${i}/5`); }
+    if (o.og && gecti(o)) { p += 1; l.push('bakım zamanı'); }
+    if (p && s > 0 && s <= 14) { p += 2; l.push(`sınava ${s} gün`); }
+    return { id, p, neden: l.join(', ') };
+  }).filter(x => x.p > 0).sort((a, b) => b.p - a.p || K().o[a.id].t - K().o[b.id].t || a.id.localeCompare(b.id)).slice(0, n);
   const gorevUret = () => {
     const l = [], q = kuyruk(), ekle = m => { if (m && l.length < 3 && !l.some(x => x.k === m.k && x.x === m.x)) l.push(m); };
     if (q.length) ekle({ k: 'tamir', d: '', x: String(q.length) });
@@ -132,7 +141,7 @@ const MOTOR = app => {
     if (s.length > 1 && B % 2) s.unshift(s.splice(1, 1)[0]);
     [...s, ...z.slice(0, 2)].forEach((m, i) => { if (i === 0 || l.length < 3) ekle(m); });
     /* Her şey güncelse sıradaki haftanın konusu */
-    if (!l.length) { const b = BOLUM.filter(b => !K().b[b.id]).sort((x, y) => x.hafta - y.hafta)[0]; if (b) ekle({ k: 'bolum', d: b.d, x: b.id }); }
+    if (!l.length) { const b = Object.keys(DERS).map(d => app.okul.sira(d).find(b => !K().b[b.id])).filter(Boolean).sort((x, y) => x.hafta - y.hafta)[0]; if (b) ekle({ k: 'bolum', d: b.d, x: b.id }); }
     return l;
   };
   const gorevler = () => {
@@ -142,5 +151,5 @@ const MOTOR = app => {
   const tamirBitti = (n, d) => { const B = bugun(), t = K().tm; K().tm = t.t === B ? { t: B, n: t.n + n, d: t.d + d } : { t: B, n, d }; };
 
   const say = () => { const l = BOLUM.map(b => durum(b.id)).filter(Boolean); return { tamam: l.length, ogrenildi: l.filter(x => x.ad !== 'tamam').length, kalici: l.filter(x => x.ad === 'kalici').length }; };
-  return { bugun, havuz, hazirla, durum, duzey, duzeySec, aralik, sec, cevap, bolumBitti, disCevap, zamaniGelen, kuyruk, gorevler, gorevUret, yapildi, okulKonusu, tamirBitti, say, yenile: () => { K().gn = null; } };
+  return { bugun, havuz, hazirla, durum, duzey, duzeySec, aralik, sec, cevap, bolumBitti, disCevap, zamaniGelen, kuyruk, gorevler, gorevUret, yapildi, okulKonusu, oneriler, tamirBitti, say, yenile: () => { K().gn = null; } };
 };

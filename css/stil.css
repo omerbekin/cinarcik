@@ -111,4 +111,12 @@ input[type=checkbox]{width:24px;height:24px;margin:1px 0 0;accent-color:var(--ki
 .anahtar{list-style:none;padding:0;display:grid;gap:12px;margin:14px 0;--r:var(--kirmizi)}.anahtar li,.durum{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;margin-bottom:10px}.anahtar li{margin:0}.anahtar i,.durum i{display:block}
 .durum small{display:block;color:var(--soluk);font-size:15px}.yz details h3{margin:0}.yz details .konu .sira{padding-left:60px}
 .duzey{display:flex!important;align-items:center;gap:8px;margin:0!important;font-size:16px}select{font:16px/1.3 Rubik,sans-serif;color:inherit;background:var(--kart);border:2px solid var(--murekkep);border-radius:8px;min-height:44px;padding:6px 10px}
+
+/* okul ayarı ve rapor */
+.okul{padding:4px 0 24px}.okul select{display:block;width:100%;margin-top:6px;min-height:48px}.okul h4{font-size:18px;margin:22px 0 8px}
+.siralama{padding:0;margin:0 0 14px;list-style:none;counter-reset:s}.siralama li{display:grid;grid-template-columns:1fr 46px 46px;gap:8px;align-items:center;padding:8px 0;border-bottom:2px solid var(--cizgi);color:var(--soluk)}.siralama .islendi{color:inherit}
+.siralama li>span::before{counter-increment:s;content:counter(s) ". "}.siralama small{display:block;font-size:14px;color:var(--soluk)}.siralama button{min-height:44px;padding:0;font-size:20px}.siralama button:disabled{opacity:.35}
+.rapor [aria-pressed=true]{background:var(--murekkep);color:var(--zemin)}
+.gunler{list-style:none;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 18px}.gunler li{text-align:center;padding:10px 0;border:2px solid var(--cizgi);border-radius:6px;font-size:15px;color:var(--soluk)}.gunler .var{background:var(--yesil);border-color:var(--yesil);color:light-dark(#fff,#10240f);font-weight:700}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 [hidden]{display:none!important}

@@ -106,7 +106,7 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
 <div class="olcut">${q.o.map((o, i) => `<label><input type="checkbox" data-o="${i}" ${r[i] ? 'checked' : ''}><span>${o[1]}</span><b>${o[0]} puan</b></label>`).join('')}</div><p class="toplam" aria-live="polite">Bu sorudan: <b>${puanla(q, r)}/10</b></p>`;
   };
   const puanDinle = (el, q, r, son = () => { }) => { el.onchange = e => { if (e.target.dataset.o == null) return; r[+e.target.dataset.o] = e.target.checked; $('.toplam', el).innerHTML = `Bu sorudan: <b>${puanla(q, r)}/10</b>`; son(); }; };
-  const isle = (q, r) => { const e = Z().s[q.id]; Z().s[q.id] = { p: puanla(q, r), n: (e?.n || 0) + 1, t: Date.now() }; app.motor.disCevap(q.id, puanla(q, r) >= 7); };
+  const isle = (q, r) => { const e = Z().s[q.id]; Z().s[q.id] = { p: puanla(q, r), n: (e?.n || 0) + 1, t: Date.now() }; app.motor.disCevap(q.id, puanla(q, r) >= 7); app.rapor.acik(q.d, puanla(q, r)); };
 
   /* ---------- Konudan tek soru ---------- */
   const konuCoz = (d, i, onceki) => {
@@ -139,7 +139,7 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
       const ned = hepsi ? null : v.map((n, j) => ok[j] ? null : x.y.find(y => esit(n, y[0]) || yuvar(g[j].value, n, y[0]))).find(Boolean);
       hepsi ? Ses.dogru() : Ses.yanlis();
       $('.ac', el).innerHTML = `<div class="acikla"><p><b>${hepsi ? 'Doğru.' : `Doğru cevap: ${x.c.map(([e, c]) => (x.c.length > 1 ? e + ' ' : '') + say(c)).join(', ')}.`}</b>${ned ? ' ' + ned[1] : ''}</p>${hepsi && x.coz ? '' : adim(x)}</div>`;
-      $('.ac', el).scrollIntoView({ block: 'nearest' }); f.ileri.textContent = sonAd; son(hepsi);
+      $('.ac', el).scrollIntoView({ block: 'nearest' }); f.ileri.textContent = sonAd; son(hepsi, ned || null);
     };
     el.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); kontrol(); } };
     f.ileri.onclick = kontrol;
@@ -152,7 +152,7 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
     el.innerHTML = `<h2>${u.ad}</h2><p class="giris">Çözülmüş örnek</p><div class="soru acik"><p>${ornek.s}</p></div>${adim(ornek)}`; f.ileri.textContent = 'Şimdi sen';
     const sor = () => {
       const x = yeni(); el = f.yeni(); f.dolum(i);
-      sayisal(el, x, f, `İşlem ${i} / ${N}`, i === 1, i === N ? 'Bitir' : 'Sonraki', hepsi => { if (hepsi) dogru++; const s = Z().g[u.id] || { d: 0, n: 0 }; Z().g[u.id] = { d: s.d + hepsi, n: s.n + 1, t: Date.now() }; app.motor.disCevap(u.id, hepsi); kaydet(); }, ilerle);
+      sayisal(el, x, f, `İşlem ${i} / ${N}`, i === 1, i === N ? 'Bitir' : 'Sonraki', (hepsi, ned) => { app.rapor.cevap(d, hepsi, islemTuru(ned?.[1])); if (hepsi) dogru++; const s = Z().g[u.id] || { d: 0, n: 0 }; Z().g[u.id] = { d: s.d + hepsi, n: s.n + 1, t: Date.now() }; app.motor.disCevap(u.id, hepsi); kaydet(); }, ilerle);
     };
     const ilerle = () => {
       if (++i <= N) return sor();
@@ -232,9 +232,8 @@ ${KAYIT.oku(KAYIT.ONCEKI) ? '<h3>Son geri yüklemeyi geri al</h3><p>Geri yüklem
   };
 
   return {
-    anaBolum, durdur, yedek: () => yedek(), kalan, gorevSatir, sinavGorev: gorevUret, sinavYapildi: yapildi, sinavGecerli: gecerli,
+    anaBolum, durdur, yedek: () => yedek(), kalan, tarih, tarihYaz, resmi: d => TAKVIM[d] || '', gorevSatir, sinavGorev: gorevUret, sinavYapildi: yapildi, sinavGecerli: gecerli,
     arac: { sayisal, uret, soruHTML, soruDinle, ilkIsaret, puanHTML, puanDinle, puanla },
-    karne: () => { const e = {}; Z().d.forEach(r => { e[r.d] = r; }); const l = Object.values(e); return l.length ? ['', 'Son yazılı denemeleri (kendi puanladığı):', ...l.map(r => `${DERS[r.d].ad}: ${r.p}/100`)] : []; },
     ac(h) { const [, d, t, x] = h.split('-'); if (!d || !KONU[d]) return liste(); if (t === 'deneme') return deneme(d); if (t === 'konu') return konuCoz(d, +x); if (t === 'islem') return islem(d, x); dersSayfa(d); }
   };
 };

@@ -1,19 +1,21 @@
 /* Yazılıya hazırlık ekranları. app: uygulama.js'in verdiği ortak araçlar */
 const YAZILI = app => {
   const { S, $, K, kaydet, karis, bul } = app, Z = () => K().yz, NOK = 'data-git';
-  /* MEB 22 Aralık 2026 duyurusu, 9. sınıf 1. dönem 2. yazılı */
-  const TAKVIM = { fiz: '2027-01-04', biy: '2027-01-05', tar: '2027-01-05', mat: '2027-01-06', kim: '2027-01-07', cog: '2027-01-07', din: '2027-01-08', ede: '2027-01-08', ing: '2027-01-11' };
+  /* 1: MEB 22 Aralık 2026 duyurusu, 1. dönem 2. yazılı. 2: 2. dönem 1. yazılı; yalnız ülke geneli edebiyat sınavının günü belli */
+  const TAKVIMLER = { 2: { ede: '2027-04-07' }, 1: { fiz: '2027-01-04', biy: '2027-01-05', tar: '2027-01-05', mat: '2027-01-06', kim: '2027-01-07', cog: '2027-01-07', din: '2027-01-08', ede: '2027-01-08', ing: '2027-01-11' } }, donem = () => app.okul.donem(), takvim = () => TAKVIMLER[donem()];
+  /* Tarih ve konu seçimi dönem başına ayrı saklanır */
+  const anah = d => donem() === 2 ? d + '2' : d;
   const SURE = 40 * 60, ADET = 7;
   const iki = n => String(n).padStart(2, '0'), gunKodu = (g = new Date()) => `${g.getFullYear()}-${iki(g.getMonth() + 1)}-${iki(g.getDate())}`;
   const gunBasi = () => { const g = new Date(); return new Date(g.getFullYear(), g.getMonth(), g.getDate()).getTime(); };
-  const tarih = d => Z().tarih[d] ?? TAKVIM[d] ?? '';
+  const tarih = d => Z().tarih[anah(d)] ?? takvim()[d] ?? '';
   const kalan = d => { const t = tarih(d); if (!t) return null; const [y, a, g] = t.split('-').map(Number); return Math.round((Date.UTC(y, a - 1, g) - Date.UTC(...[new Date()].flatMap(n => [n.getFullYear(), n.getMonth(), n.getDate()]))) / 864e5); };
   const tarihYaz = t => { const [y, a, g] = t.split('-').map(Number); return new Date(y, a - 1, g).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }); };
   const kalanYaz = n => n === null ? 'Tarih girilmedi' : n < 0 ? 'Geçti' : n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : n + ' gün kaldı';
   const sinavlar = () => Object.keys(KONU).map(d => ({ d, n: kalan(d) })).sort((a, b) => (a.n === null ? 1e4 : a.n < 0 ? 1e5 - a.n : a.n) - (b.n === null ? 1e4 : b.n < 0 ? 1e5 - b.n : b.n));
-  /* 16. haftadan sonra ya da son haftada başlayan konular kapalı gelir; öğrenci açabilir */
+  /* 2. dönem: 25. haftaya kadar başlayan konular açık. 1. dönem: 16. haftadan sonra ya da son haftada başlayan konular kapalı gelir; öğrenci açabilir */
   const kapali = { mat: ['9.4.1'] };
-  const secili = d => Z().konu[d] || KONU[d].filter(k => k.h < 16 && !(kapali[d] || []).includes(k.k)).map(k => k.k);
+  const secili = d => Z().konu[anah(d)] || KONU[d].filter(k => (donem() === 2 ? k.h >= 19 && k.h <= 25 : k.h < 16) && !(kapali[d] || []).includes(k.k)).map(k => k.k);
   const sorular = (d, k) => SORU.filter(q => q.d === d && (!k || q.k === k));
   const soru = id => SORU.find(q => q.id === id);
   const durum = (d, k) => { const l = sorular(d, k).filter(q => Z().s[q.id]); return l.length ? Math.round(l.reduce((t, q) => t + Z().s[q.id].p, 0) / l.length * 10) : null; };
@@ -65,16 +67,18 @@ const YAZILI = app => {
   /* ---------- Sınav listesi ---------- */
   const liste = () => {
     const l = sinavlar(), gelecek = l.filter(x => x.n === null || x.n >= 0), gecen = l.filter(x => x.n !== null && x.n < 0), b = gorevUret();
-    const kart = x => { const son = Z().d.filter(r => r.d === x.d).pop(); return `<a class="bolum" href="#yazili-${x.d}" ${renk(x.d)}><span class="gun"><b>${x.n === null ? '?' : x.n < 0 ? '✓' : x.n}</b>${x.n === null || x.n < 0 ? '' : 'gün'}</span><span><strong>${DERS[x.d].ad}</strong><small>${tarih(x.d) ? tarihYaz(tarih(x.d)) : 'Tarih girilmedi'}${x.d === 'mat' && tarih('mat') === TAKVIM.mat ? ' · ülke geneli' : ''}</small><small>${son ? `Son deneme: ${son.p}/100` : 'Henüz deneme çözülmedi'}</small></span></a>`; };
+    const kart = x => { const son = Z().d.filter(r => r.d === x.d).pop(); return `<a class="bolum" href="#yazili-${x.d}" ${renk(x.d)}><span class="gun"><b>${x.n === null ? '?' : x.n < 0 ? '✓' : x.n}</b>${x.n === null || x.n < 0 ? '' : 'gün'}</span><span><strong>${DERS[x.d].ad}</strong><small>${tarih(x.d) ? tarihYaz(tarih(x.d)) : 'Tarih girilmedi'}${x.d === (donem() === 2 ? 'ede' : 'mat') && tarih(x.d) === takvim()[x.d] ? ' · ülke geneli' : ''}</small><small>${son ? `Son deneme: ${son.p}/100` : 'Henüz deneme çözülmedi'}</small></span></a>`; };
     sayfa(`${geri('', 'Garaja dön')}<h2>Yazılıya hazırlık</h2>
 <p class="alt-yazi">Yazılılarda cevabı sen oluşturursun. Buradaki sorular da öyle: önce çöz, sonra örnek cevap ve puanlama anahtarıyla kendini değerlendir.</p>
 ${b.length ? `<h3>Sıradaki çalışmalar</h3><div class="liste">${b.map(gorevSatir).join('')}</div>` : ''}
 <h3>Sınavlar</h3><div class="liste">${gelecek.map(kart).join('') || '<p>Bu dönemin sınavları bitti. Çalışmaya aşağıdan devam edebilirsin.</p>'}</div>
 ${gecen.length ? `<h3>Geçen sınavlar</h3><div class="liste">${gecen.map(kart).join('')}</div>` : ''}
-<p class="giris" style="margin-top:22px">Tarihler MEB'in 22 Aralık 2026 duyurusundan alındı. Okulun farklı bir gün açıklarsa dersin sayfasından değiştir.</p>`);
+<p class="giris" style="margin-top:22px">${donem() === 2 ? 'Bunlar 2. dönemin 1. yazılıları. Ülke geneli edebiyat sınavının günü MEB takviminden alındı; diğer günler bu sürüm hazırlanırken açıklanmamıştı. Okulun duyurunca dersin sayfasından gir, günlük görevler ona göre ayarlanır.' : 'Tarihler MEB\'in 22 Aralık 2026 duyurusundan alındı. Okulun farklı bir gün açıklarsa dersin sayfasından değiştir.'}</p>`);
   };
 
   /* ---------- Ders sayfası ---------- */
+  /* Bu dönemin öğeleri önde, diğer dönem kapalı bir listede */
+  const grupla = (l, h, yaz) => { const bu = l.filter(x => (h(x) >= 19 ? 2 : 1) === donem()), o = l.filter(x => !bu.includes(x)); return yaz(bu) + (o.length ? `<details class="diger"><summary>${donem() === 2 ? 1 : 2}. dönem: ${o.length} başlık</summary>${yaz(o)}</details>` : ''); };
   const dersSayfa = d => {
     const sec = secili(d), son = Z().d.filter(r => r.d === d).slice(-3).reverse(), n = kalan(d), U = URET.filter(u => u.d === d), havuz = sorular(d).filter(q => sec.includes(q.k)).length, a = Z().a?.d === d;
     sayfa(`${geri('yazili', 'Bütün sınavlar')}<h2>${DERS[d].ad} yazılısı</h2><p class="alt-yazi"><b>${kalanYaz(n)}</b>${tarih(d) ? ' · ' + tarihYaz(tarih(d)) : ''}</p>
@@ -82,12 +86,12 @@ ${gecen.length ? `<h3>Geçen sınavlar</h3><div class="liste">${gecen.map(kart).
 <h3>Deneme sınavı</h3><p>${Math.min(ADET, havuz)} açık uçlu soru, 40 dakika. Kâğıt kalem kullan; sonunda puanlama anahtarıyla kendini puanla.</p>
 <div class="sira"><button type="button" class="ana" id="dnm" ${havuz ? '' : 'disabled'}>${a ? 'Denemeye devam et' : 'Denemeye başla'}</button></div>${havuz ? '' : '<p class="giris">Önce aşağıdan en az bir konu seç.</p>'}
 ${son.length ? `<p class="giris" style="margin-top:12px">Son denemeler: ${son.map(r => `<b>${r.p}/100</b> (${new Date(r.t).toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })}, ${Math.max(1, Math.round(r.s / 60))} dk)`).join(' · ')}</p>` : ''}
-${U.length ? `<h3>İşlem antrenmanı</h3><p>Önce çözülmüş bir örnek, sonra değişen sayılarla beş soru.</p><div class="liste">${U.map(u => { const g = Z().g[u.id]; return `<a class="bolum tek" href="#yazili-${d}-islem-${u.id}"><span><strong>${u.ad}</strong><small>${g?.n ? `${g.n} işlemde ${g.d} doğru` : 'Henüz çalışılmadı'}</small></span></a>`; }).join('')}</div>` : ''}
+${U.length ? `<h3>İşlem antrenmanı</h3><p>Önce çözülmüş bir örnek, sonra değişen sayılarla beş soru.</p>${grupla(U, u => KONU[d].find(k => k.k === u.k).h, l => `<div class="liste">${l.map(u => { const g = Z().g[u.id]; return `<a class="bolum tek" href="#yazili-${d}-islem-${u.id}"><span><strong>${u.ad}</strong><small>${g?.n ? `${g.n} işlemde ${g.d} doğru` : 'Henüz çalışılmadı'}</small></span></a>`; }).join('')}</div>`)}` : ''}
 <h3>Konular</h3><p>Öğretmeninin duyurduğu konular işaretli kalsın; deneme ve günlük görevler bunlardan seçilir.</p>
-<div class="konular">${KONU[d].map((k, i) => { const p = durum(d, k.k); return `<div class="konu"><label><input type="checkbox" value="${k.k}" ${sec.includes(k.k) ? 'checked' : ''}><span><strong>${k.ad}</strong><small>${/^\d/.test(k.k) ? 'Öğrenme çıktısı ' : ''}${k.k}${p === null ? '' : ` · açık uçlu ortalaman %${p}`}</small></span></label><span class="sira"><a class="dugme" href="#yazili-${d}-konu-${i}">Soru çöz</a>${k.b.map((b, j) => `<a class="dugme" href="#${b}">Konuya bak${k.b.length > 1 ? ' ' + (j + 1) : ''}</a>`).join('')}</span></div>`; }).join('')}</div>
+<div class="konular">${grupla(KONU[d], k => k.h, l => l.map(k => { const i = KONU[d].indexOf(k), p = durum(d, k.k); return `<div class="konu"><label><input type="checkbox" value="${k.k}" ${sec.includes(k.k) ? 'checked' : ''}><span><strong>${k.ad}</strong><small>${/^\d/.test(k.k) ? 'Öğrenme çıktısı ' : ''}${k.k}${p === null ? '' : ` · açık uçlu ortalaman %${p}`}</small></span></label><span class="sira"><a class="dugme" href="#yazili-${d}-konu-${i}">Soru çöz</a>${k.b.map((b, j) => `<a class="dugme" href="#${b}">Konuya bak${k.b.length > 1 ? ' ' + (j + 1) : ''}</a>`).join('')}</span></div>`; }).join(''))}</div>
 <p class="giris">Açık uçlu puanlarını sen verirsin; bölüm testleri ve işlemler otomatik puanlanır.</p>`);
-    $('#trh').onchange = e => { Z().tarih[d] = e.target.value; planYenile(); kaydet(); dersSayfa(d); };
-    $('.konular').onchange = () => { Z().konu[d] = [...S.querySelectorAll('.konular input:checked')].map(x => x.value); planYenile(); kaydet(); const y = scrollY; dersSayfa(d); scrollTo(0, y); };
+    $('#trh').onchange = e => { Z().tarih[anah(d)] = e.target.value; planYenile(); kaydet(); dersSayfa(d); };
+    $('.konular').onchange = () => { Z().konu[anah(d)] = [...S.querySelectorAll('.konular input:checked')].map(x => x.value); planYenile(); kaydet(); const y = scrollY; dersSayfa(d); scrollTo(0, y); };
     $('#dnm').onclick = () => { location.hash = `yazili-${d}-deneme`; };
   };
 
@@ -129,7 +133,7 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
   /* Sayı yazılan soru: kontrol eder, yanlışsa yazılan sayının hangi hatadan çıktığını söyler */
   const sayisal = (el, x, f, bas, ipucu, sonAd, son, ilerle) => {
     let bitti = false; f.ileri.hidden = false; f.ileri.textContent = 'Kontrol et';
-    el.innerHTML = `<p class="giris">${bas}</p><div class="soru acik"><p>${x.s}</p></div><div class="kutular">${x.c.map(([e], j) => `<label>${e}<input type="text" autocomplete="off" data-i="${j}"></label>`).join('')}</div>${ipucu ? `<details class="soruyu"><summary>İlk adımı göster</summary><p>${x.coz[0]}</p></details>` : ''}<div class="ac" aria-live="polite"></div>`;
+    el.innerHTML = `<p class="giris">${bas}</p><div class="soru acik"><div>${x.s}</div></div><div class="kutular">${x.c.map(([e], j) => `<label>${e}<input type="text" autocomplete="off" data-i="${j}"></label>`).join('')}</div>${ipucu ? `<details class="soruyu"><summary>İlk adımı göster</summary><p>${x.coz[0]}</p></details>` : ''}<div class="ac" aria-live="polite"></div>`;
     const kontrol = () => {
       if (bitti) return ilerle();
       const g = [...el.querySelectorAll('input')], v = g.map(e => oku(e.value));
@@ -149,7 +153,7 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
     const N = 5, f = app.cerceve(DERS[d].renk, N + 1, `yazili-${d}`, 'Ders'), gorulen = []; f.geri.hidden = true; let i = 0, dogru = 0;
     const yeni = () => { let x, t = 0; do x = uret(u); while (gorulen.includes(x.s) && ++t < 40); gorulen.push(x.s); return x; };
     const ornek = yeni(); let el = f.yeni(); f.dolum(0);
-    el.innerHTML = `<h2>${u.ad}</h2><p class="giris">Çözülmüş örnek</p><div class="soru acik"><p>${ornek.s}</p></div>${adim(ornek)}`; f.ileri.textContent = 'Şimdi sen';
+    el.innerHTML = `<h2>${u.ad}</h2><p class="giris">Çözülmüş örnek</p><div class="soru acik"><div>${ornek.s}</div></div>${adim(ornek)}`; f.ileri.textContent = 'Şimdi sen';
     const sor = () => {
       const x = yeni(); el = f.yeni(); f.dolum(i);
       sayisal(el, x, f, `İşlem ${i} / ${N}`, i === 1, i === N ? 'Bitir' : 'Sonraki', (hepsi, ned) => { app.rapor.cevap(d, hepsi, islemTuru(ned?.[1])); if (hepsi) dogru++; const s = Z().g[u.id] || { d: 0, n: 0 }; Z().g[u.id] = { d: s.d + hepsi, n: s.n + 1, t: Date.now() }; app.motor.disCevap(u.id, hepsi); kaydet(); }, ilerle);
@@ -232,7 +236,7 @@ ${KAYIT.oku(KAYIT.ONCEKI) ? '<h3>Son geri yüklemeyi geri al</h3><p>Geri yüklem
   };
 
   return {
-    anaBolum, durdur, yedek: () => yedek(), kalan, tarih, tarihYaz, resmi: d => TAKVIM[d] || '', gorevSatir, sinavGorev: gorevUret, sinavYapildi: yapildi, sinavGecerli: gecerli,
+    anaBolum, durdur, yedek: () => yedek(), kalan, tarih, tarihYaz, anah, resmi: d => takvim()[d] || '', gorevSatir, sinavGorev: gorevUret, sinavYapildi: yapildi, sinavGecerli: gecerli,
     arac: { sayisal, uret, soruHTML, soruDinle, ilkIsaret, puanHTML, puanDinle, puanla },
     ac(h) { const [, d, t, x] = h.split('-'); if (!d || !KONU[d]) return liste(); if (t === 'deneme') return deneme(d); if (t === 'konu') return konuCoz(d, +x); if (t === 'islem') return islem(d, x); dersSayfa(d); }
   };

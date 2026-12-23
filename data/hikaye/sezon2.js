@@ -1,0 +1,45 @@
+/* 2. sezon: Yol (ilk yarı). Kararlar 1. sezonla aynı nesnede durur (k), kimlikleri farklıdır.
+   Perdeler yalnız 2. dönem bölümlerinin sayısıyla açılır. 1. sezon yarım kalmış olabilir: hiçbir satır onu bitmiş saymaz. */
+const KARAR2 = [
+  { id: 'rota', b: 'cog-10', ad: 'Rota', m: ['P: Kıyı kalabalık, yolu dolambaçlı. İç kesim seyrek, yolu boş.', 'U: Dağ yolunda yakıt ve hava hesabı yaparsın. Sahilde de trafik hesabı.'], q: 'Turne nereden geçsin?', o: [
+    ['Sahil yolu', 'Çok durak, kalabalık seyirci.', 'V: Denizi gördüm. Yirminci virajdan sonra bakmayı bıraktım.', 'Turne sahil yolundan gidiyor.'],
+    ['Dağ yolu', 'Az durak, uzun menzil, serin hava.', 'P: Üç saat boyunca iki kamyon ve bir çoban gördük. Sessizlik iyi geldi.', 'Turne dağ yolundan gidiyor.']] },
+  { id: 'yuk', b: 'mat-15', ad: 'Yük', m: ['V: Davul, iki amfi, dört çanta. Bagaj kapanmıyor.', 'U: Ya tavana bağlarız ya da arkaya küçük bir römork takarız.'], q: 'Eşyalar nereye?', o: [
+    ['Tavan bagajı', 'Araba kısa kalır, rüzgâr artar.', 'U: Dört kayışla bağladım. Her molada elle kontrol edilecek.', 'Eşyalar tavan bagajında.'],
+    ['Küçük römork', 'Yer bol, park etmek zor.', 'V: Yer kaldı. Geri geri park etmeyi Usta\'ya bırakıyoruz.', 'Arabanın arkasında küçük bir römork var.']] },
+  { id: 'defter', b: 'tar-8', ad: 'Yol kaydı', m: ['P: Göçebe toplulukların bir kısmını yalnız başkalarının yazdıklarından tanıyoruz.', 'R: Bizi de başkası yazmasın. Yolu kendimiz kaydedelim.'], q: 'Yol nasıl kaydedilsin?', o: [
+    ['Yazılı defter', 'Yavaş, ayrıntısı bol.', 'P: İlk sayfaya tarih, yer ve kilometre yazdım. Usta altına çay lekesi bıraktı.', 'Yol, Piksel\'in defterine yazılıyor.'],
+    ['Ses kaydı', 'Hızlı, sesiyle birlikte.', 'R: Rüzgâr, motor, Volta\'nın itirazı. Hepsi kayıtta.', 'Yol, ses kaydıyla tutuluyor.']] },
+  { id: 'liste', b: 'mat-17', ad: 'Şarkı sırası', m: ['V: Her şehirde aynı sırayla mı çalacağız?', 'P: Kuralı baştan koyalım. Kural belliyse sahnede tartışmayız.'], q: 'Şarkı sırası nasıl belirlensin?', o: [
+    ['Sıra hep aynı', 'Ezber sağlam, sürpriz yok.', 'V: Aynı sıra, aynı yer. Ellerim benden önce biliyor.', 'Her şehirde şarkı sırası aynı.'],
+    ['Seyirciye göre değişsin', 'Canlı, ama dikkat ister.', 'R: Kural kısa: seyirci oturuyorsa hızlı şarkı, ayaktaysa yavaş.', 'Şarkı sırası seyirciye göre değişiyor.']] },
+  { id: 'konak', b: 'ing-5', ad: 'Konaklama', m: ['P: Two options. A campsite by the river, or a small cottage with one bathroom.', 'V: Tek banyo, dört kişi. Hesabı siz yapın.'], q: 'Gece nerede kalınsın?', o: [
+    ['Campsite by the river', 'Ucuz, soğuk, bol yıldız.', 'R: There is no wall, no heater, no wifi. There is a river.', 'Grup nehir kenarında kamp yapıyor.'],
+    ['Small cottage', 'Sıcak, dar, sıra beklenir.', 'U: There are four beds and one bathroom. Sıraya girin.', 'Grup küçük bir kır evinde kalıyor.']] },
+  { id: 'odunc', b: 'din-7', ad: 'Komşu grup', m: ['P: Bizden önce çıkacak grubun amfisi bozulmuş. Sahneye yirmi dakika var.', 'U: Yardım edeceğiz, orası belli. Nasıl edeceğimize siz karar verin.'], q: 'Nasıl yardım edelim?', o: [
+    ['Amfimizi ödünç verelim', 'Onlar kendi konserini çalar.', 'R: Amfiyi biz taşıdık. Teşekkür ettiler, adımızı sormadılar. Biz de söylemedik.', 'Grup, amfisini tanımadığı bir gruba ödünç verdi.'],
+    ['Sahneyi paylaşalım', 'İki grup birlikte çalar.', 'V: İki davulcu, tek davul. Biri zil, biri trampet. Oldu.', 'Grup, sahnesini amfisi bozulan grupla paylaştı.']] },
+  { id: 'film', b: 'ede-12', ad: 'Yol belgeseli', m: ['P: Elimde altı saat çekim var. Hepsini gösteremeyiz.', 'U: Neyi çıkardığın da bir şey anlatır.'], q: 'Belgesel nasıl kurulsun?', o: [
+    ['Yalnız yolda çekilenler', 'Yakın, sade, bugünden.', 'P: Anlatıcı yok. Motor sesi ve konuşmalar yetiyor.', 'Belgesel yalnız yolda çekilenlerden oluşuyor.'],
+    ['Eski fotoğraflar da girsin', 'Usta\'nın eski grubu da görünür.', 'U: Saçlı hâlimi de koymuşsunuz. İtirazım yok, az gösterin.', 'Belgeselde Usta\'nın eski fotoğrafları da var.']] },
+  { id: 'ruzgar', b: 'fiz-14', ad: 'Rüzgârlık', m: ['U: Tavanın önüne eğik bir levha takılabilir. Havayı yukarı atar.', 'P: Hava nereden hızlı geçerse basınç orada düşer. Yerini iyi seçelim.'], q: 'Rüzgârlık takılsın mı?', o: [
+    ['Takalım', 'Uzun yolda daha az uğultu.', 'U: Dört vida. Yüz kilometreden sonra ses kesildi.', 'Tavanda bir rüzgârlık var.'],
+    ['Sade kalsın', 'Araba olduğu gibi.', 'R: Uğultuya alıştık. Kesilince bir şey bozuldu sanıyoruz.', 'Tavan sade bırakıldı.']] }
+];
+/* Önceki bir karara göre değişen bölüm sonu sahneleri */
+const degisir2 = {
+  'cog-12': ['rota', ['P: Sahildeki kasaba kışın sekiz bin, yazın kırk bin kişiymiş. Belediye hangisine göre plan yapsın?', 'P: Dağdaki köyde okulun iki öğrencisi kalmış. Politika dedikleri burada bir minibüs demek.']],
+  'fiz-15': ['yuk', ['U: Tavandaki yük güneşte ısınmış, metal kısımları önce. Elinizi değdirmeden önce düşünün.', 'U: Römorkun demiri güneşte, içi gölgede. Aynı araba, iki ayrı sıcaklık.']],
+  'tar-9': ['defter', ['P: Deftere neden yola çıktığımızı da yazdım. Yüzyıllar sonra en çok bu soruluyormuş.', 'P: Kayda neden yola çıktığımızı da söyledim. Yüzyıllar sonra en çok bu soruluyormuş.']],
+  'mat-18': ['liste', ['V: Kural aynı: her şehirde, her şarkı, aynı sıra. "Her" dediysek istisnası yok.', 'V: Kuralımız "ise" ile başlıyor. Seyirci oturuyor ise hızlı şarkı. Bir "ise" bütün geceyi değiştiriyor.']],
+  'ing-6': ['konak', ['V: I am putting up the tent. Riff is watching. Watching is not helping.', 'V: I am waiting for the bathroom. Riff is singing in the shower. Again.']],
+  'din-9': ['odunc', ['U: O akşam amfiyi verirken kimse kamera açmadı. Ahlak dedikleri biraz da bu.', 'U: Sahneyi paylaştınız, alkışı da. İkincisi daha zordu.']],
+  'ede-13': ['film', ['P: Altı saatlik çekim, dört sayı, bir harita. Sadeleştirmek kesmekten zormuş.', 'P: Eski fotoğraflar üstte, bugünkü yol altta. Tek sayfada otuz yıl.']]
+};
+const PERDE2 = [
+  { n: 0, ad: 'Kontak', ozet: 'Bahar geliyor, araba garajdan yola bakıyor.', s: k => ['U: Yağ, su, lastik, fren. Dördüne bakmadan yola çıkılmaz.', kr(k.motor, ['V: V8 çalışıyor, benzinci bizi şimdiden seviyor.', 'V: Turbo ısınıyor. İki dakika bekleyin.', 'P: Batarya dolu. Şarj noktalarını haritaya işledim.'], 'V: Motor çalışıyor. Gerisi yolda belli olur.'), 'R: Nereye?', 'P: Dokuz ders kadar yol var. Her durakta bir iş, bir konser.', 'U: Acele yok. Yol, acele edeni yorar.'] },
+  { n: 9, ad: 'İlk durak', ozet: 'Küçük bir sahne, yirmi üç seyirci, bir köpek.', s: k => ['R: Yirmi üç kişi geldi. Saydım.', 'V: Bir de köpek. O en öndeydi.', kr(k.sarki, ['R: "Pas ve Yağmur" ile açtık. Köpek ağır kısımda uyudu.', 'R: "Kırmızı Çizgi" ile açtık. Köpek ilk vuruşta kalktı, gitmedi.'], 'R: İlk şarkıyı çaldık. Köpek gitmedi, iyi işaret.'), kr(k.solist, ['S: Geç kaldım ama bu sefer saat yanlıştı. Gerçekten.', 'S: Sözlerin bir dizesini değiştirdim. Buradaki deniz kokusu girdi.'], 'P: Bir teyze sonunda gelip "biraz kısık çalsanız daha da güzel" dedi.'), 'U: Yirmi üç kişi iyidir. Hepsinin yüzünü hatırlarsın.'] },
+  { n: 20, ad: 'Uzun yol', ozet: 'Duraklar uzuyor, konuşmalar da.', s: k => [kr(k.rota, ['P: Sağda deniz, solda yamaç. Navigasyon "düz devam edin" diyor, yol dönüyor.', 'P: Rakım bin beş yüz. Kulaklarım tıkandı, cips paketi şişti.'], 'P: Yol ayrımındayız. Sahil mi dağ mı, daha seçmedik.'), kr(k.yuk, ['V: Tavandaki davul her tümsekte tek vuruş yapıyor.', 'V: Römork arkadan geliyor. Bazen önümüze geçmek istiyor gibi.'], 'V: Davul kucağımda. Bunu daha ne kadar sürdüreceğiz?'), 'R: Kimse müzik açmasın. On dakika yalnız yolu dinleyelim.', 'V: Dört dakika dayandı.', 'U: Dört dakika da bir şeydir.'] },
+  { n: 32, ad: 'Mola', ozet: 'Bir arıza, bir çaydanlık, bir itiraf.', s: k => ['U: Kayış koptu. Yedeği var, kırk dakika.', kr(k.konak, ['R: Gece yine çadırdayız. Sabah ayağım bileğe kadar suda uyandım.', 'R: Kır evinde banyo sırasını kaybettim. Bekliyorum.'], 'R: Bu gece nerede kalacağımız da belli değil.'), 'V: Bir şey söyleyeceğim. Eylülde bu işin iki hafta süreceğini sanmıştım.', 'R: Ben de.', kr(k.defter, ['P: Bunu deftere yazdım. Tarih, saat, tanıklar.', 'P: Kayıt açıktı. Haberiniz olsun.'], 'P: Bunu bir yere kaydetmemiz lazım.'), 'U: Kayış tamam. Çaylar bitince çıkıyoruz.'] },
+  { n: 44, ad: 'Yarı yol', ozet: 'Kilometre sayacı döndü. Önünüzde yazın en büyük sahnesi var.', s: k => [kr(k.odunc, ['P: Amfimizi verdiğimiz grup aradı. Yazın büyük festivalde çalıyorlarmış, bizi de önermişler.', 'P: Sahneyi paylaştığımız grup aradı. Yazın büyük festivalde yer açılmış, bizi de önermişler.'], 'P: Yazın büyük festivalden mesaj geldi. Bir grup bizi önermiş, adını yazmamışlar.'), 'V: Kaç kişi?', 'P: Üç bin.', kr(k.liste, ['V: Şarkı sırası belli. Bir o belli.', 'V: Üç bin kişi oturuyor mu ayakta mı, nasıl anlayacağız?'], 'V: Şarkı sırasını bile seçmedik.'), 'R: Köpek de gelsin.', kr(k.film, ['P: Belgeselin sonu yok diye üzülüyordum. Varmış.', 'P: Usta\'nın eski fotoğrafında aynı festivalin afişi var. Arkada, bulanık.'], 'U: O festivale ben de gidecektim. Şasi bitmedi, gidemedim.'), 'U: Yolun yarısı bu. Kalanını nisandan sonra gideriz.'] }
+];

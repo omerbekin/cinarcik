@@ -28,6 +28,7 @@ const RAPOR = app => {
 
   const tarih = (g, o = { day: 'numeric', month: 'long' }) => new Date(g * 864e5).toLocaleDateString('tr-TR', { ...o, timeZone: 'UTC' }), ad = id => app.bul(id).konu;
   const oneriler = () => app.motor.oneriler(3), adet = n => n ? String(n) : 'yok';
+  const toplamAd = () => app.kapsam().length === BOLUM.length ? 'Yıl toplamı' : 'Dönem toplamı';
   const metin = r => {
     const s = app.motor.say(), on = oneriler();
     return [`Garaj 9 haftalık rapor, ${tarih(r.bas)} - ${tarih(r.son)}`, '', `Çalışılan gün: ${r.gunler.filter(Boolean).length}`, `Biten bölüm: ${adet(r.bitti.length)}`,
@@ -36,7 +37,7 @@ const RAPOR = app => {
       '', `Öğrenilen: ${r.ogrenildi.map(ad).join(', ') || 'yok'}`, `Kalıcı olan: ${r.kalici.map(ad).join(', ') || 'yok'}`,
       ...(r.tur ? ['', `En çok yapılan yanlış türü: ${TUR_AD[r.tur.t][0]} (${r.tur.n} kez, en çok ${DERS[r.tur.d].ad})`] : []),
       ...(on.length ? ['', 'Tekrar önerisi:', ...on.map((x, i) => `${i + 1}. ${DERS[app.bul(x.id).d].ad}: ${ad(x.id)} (${x.neden})`)] : []),
-      '', `Dönem toplamı: ${s.tamam}/${BOLUM.length} bölüm, ${s.ogrenildi} öğrenildi, ${s.kalici} kalıcı`].join('\n');
+      '', `${toplamAd()}: ${s.tamam}/${app.kapsam().length} bölüm, ${s.ogrenildi} öğrenildi, ${s.kalici} kalıcı`].join('\n');
   };
   const sayfa = (gecen = false) => {
     const bu = pazartesi(bugun()), r = hesap(gecen ? bu - 7 : bu), m = metin(r), on = oneriler(), G = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'], bt = BOLUM.filter(b => K().b[b.id]);
@@ -53,7 +54,7 @@ ${r.ogrenildi.length ? `<h3>Öğrenilen konular: ${r.ogrenildi.length}</h3>${lis
 ${r.tur ? `<h3>En çok yapılan yanlış türü</h3><p><b>${TUR_AD[r.tur.t][0]}</b>: ${r.tur.n} kez, en çok ${DERS[r.tur.d].ad} dersinde. ${TUR_AD[r.tur.t][1]}</p>` : ''}
 ${on.length ? `<h3>Şimdi tekrar etmen iyi olur</h3><div class="liste">${on.map(x => `<a class="bolum tek" href="#tamir-${x.id}"><span><strong>${DERS[app.bul(x.id).d].ad}: ${ad(x.id)}</strong><small>${x.neden}</small></span></a>`).join('')}</div>` : ''}
 <h3><label for="mtn">Gönderilecek mesaj</label></h3><textarea id="mtn" readonly></textarea><div class="sira" style="margin-top:12px"><a class="dugme ana" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">WhatsApp'ta aç</a><button type="button" id="kop">Mesajı kopyala</button></div><p class="giris" style="margin-top:12px">Rapor kendiliğinden bir yere gitmez ve içinde adın yazmaz. WhatsApp açılınca kişiyi sen seçersin.</p>
-<h3>Dönem toplamı</h3><p>${bt.length}/${BOLUM.length} bölüm bitti${bt.length ? `, testlerin ilk denemesinde ortalama %${ort(bt)}` : ''}. ${app.motor.say().ogrenildi} konu öğrenildi, ${app.motor.say().kalici} konu kalıcı.</p>${Object.values(DERS).map(d => { const l = d.b.filter(b => K().b[b.id]); return cubuk({ d: d.id, y: l.length / d.b.length * 100 }, `${l.length}/${d.b.length} bölüm${l.length ? ' · %' + ort(l) : ''}`); }).join('')}</div>`;
+<h3>${toplamAd()}</h3><p>${bt.length}/${app.kapsam().length} bölüm bitti${bt.length ? `, testlerin ilk denemesinde ortalama %${ort(bt)}` : ''}. ${app.motor.say().ogrenildi} konu öğrenildi, ${app.motor.say().kalici} konu kalıcı.</p>${Object.values(DERS).map(d => { const l = d.b.filter(b => K().b[b.id]), n = d.b.filter(b => app.kapsam().includes(b)).length; return cubuk({ d: d.id, y: l.length / n * 100 }, `${l.length}/${n} bölüm${l.length ? ' · %' + ort(l) : ''}`); }).join('')}</div>`;
     $('#mtn').value = m; $('#bu').onclick = () => sayfa(false); $('#gecen').onclick = () => sayfa(true);
     $('#kop').onclick = async e => { try { await navigator.clipboard.writeText(m); e.target.textContent = 'Kopyalandı'; } catch (x) { $('#mtn').select(); e.target.textContent = 'Seçildi, elle kopyala'; } };
   };

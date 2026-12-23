@@ -114,7 +114,7 @@ const MOTOR = app => {
   const okulKonusu = () => {
     const k = K().k && bul(K().k.id); if (k) return k;
     const h = app.okul.hafta(), dersSon = d => Math.max(0, ...DERS[d].b.map(b => K().b[b.id]?.t || 0)), sinav = d => { const n = app.kalan(d); return n > 0 && n <= 10 ? n : 99; };
-    const kalan = BOLUM.filter(b => !K().b[b.id] && (h === null || app.okul.islendi(b))); if (!kalan.length) return null;
+    const bos = BOLUM.filter(b => !K().b[b.id]), gelen = bos.filter(app.okul.islendi), kalan = gelen.length || h !== null ? gelen : bos.filter(b => donemi(b) === donemi(bos[0])); if (!kalan.length) return null;
     const ders = [...new Set(kalan.map(b => b.d))].sort((a, b) => sinav(a) - sinav(b) || dersSon(a) - dersSon(b))[0], l = app.okul.sira(ders).filter(b => kalan.includes(b));
     /* Dönem içinde okulun işlediği konu, dönem dışında baştan */
     return h === null ? l[0] : l[l.length - 1];
@@ -150,6 +150,6 @@ const MOTOR = app => {
   };
   const tamirBitti = (n, d) => { const B = bugun(), t = K().tm; K().tm = t.t === B ? { t: B, n: t.n + n, d: t.d + d } : { t: B, n, d }; };
 
-  const say = () => { const l = BOLUM.map(b => durum(b.id)).filter(Boolean); return { tamam: l.length, ogrenildi: l.filter(x => x.ad !== 'tamam').length, kalici: l.filter(x => x.ad === 'kalici').length }; };
+  const say = (l0 = BOLUM) => { const l = l0.map(b => durum(b.id)).filter(Boolean); return { tamam: l.length, ogrenildi: l.filter(x => x.ad !== 'tamam').length, kalici: l.filter(x => x.ad === 'kalici').length }; };
   return { bugun, havuz, hazirla, durum, duzey, duzeySec, aralik, sec, cevap, bolumBitti, disCevap, zamaniGelen, kuyruk, gorevler, gorevUret, yapildi, okulKonusu, oneriler, tamirBitti, say, yenile: () => { K().gn = null; } };
 };

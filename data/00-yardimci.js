@@ -2,6 +2,8 @@
    Soru: [soru, DOĞRU, yanlış, yanlış, yanlış, açıklama] (şıklar ekranda karıştırılır)
    Sohbet: 'R' Riff (gitar), 'V' Volta (davul), 'P' Piksel (araştırmacı), 'U' Usta (garaj sahibi) */
 const DERS = {}, BOLUM = [];
+/* 19. hafta (8 Şubat 2027) ve sonrası 2. dönem ve 2. sezondur */
+const donemi = b => b.hafta >= 19 ? 2 : 1;
 const ders = (id, ad, renk, alt) => { DERS[id] = { id, ad, renk, alt, b: [] }; };
 const B = (d, hafta, ad, merak, adim, test) => {
   const e = { id: d + '-' + (DERS[d].b.length + 1), d, hafta, ad, merak, adim, test };

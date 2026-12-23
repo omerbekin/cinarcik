@@ -210,4 +210,39 @@ const OYUN = {};
       else { cevap = `${k} değil. Yaz çubuklarına ve en soğuk aya bak.`; Ses.yanlis(); ciz(); }
     }); ciz();
   };
+
+  /* ---------- 2. dönem ---------- */
+  OYUN.sivi = el => panel(el, [['h', 'Derinlik (m)', 0, 10, .5, 1], ['d', 'Sıvının yoğunluğu (kg/m³)', 800, 1200, 50, 1000]], v => {
+    const P = v.h * v.d * 10 / 1000, y = 30 + v.h * 17;
+    return { svg: svg(320, 225, `<path d="M40 30H190V212H40z" fill="var(--mavi)" opacity="${(.15 + (v.d - 800) / 1000).toFixed(2)}"/><path class="eksen" d="M40 14V212H190V14"/><path class="kesik ince" d="M115 30V${y}"/><circle class="kirmizi" cx="115" cy="${y}" r="7"/>` + yaz(126, Math.max(50, (30 + y) / 2), `h = ${say(v.h)} m`) + `<path d="M230 200H300V${200 - P * 1.5}H230z" fill="var(--kirmizi)"/><path class="eksen" d="M224 200H306"/><path class="kesik ince" d="M224 125H306"/>` + yaz(226, 116, '50 kPa') + yaz(226, 218, 'Basınç'), 'Sıvı basıncı'),
+      yazi: `P = h · d · g = ${say(v.h)} · ${v.d} · 10 = <b>${say(P)} kPa</b><br>Kabın genişliği sonucu değiştirmez.`, tamam: P > 50 };
+  });
+  OYUN.kaldirma = el => panel(el, [['c', 'Cismin yoğunluğu (g/cm³)', .2, 2, .1, 1.6], ['s', 'Sıvının yoğunluğu (g/cm³)', .8, 1.4, .1, 1]], v => {
+    const c = Math.round(v.c * 10), s = Math.round(v.s * 10), o = Math.min(1, c / s), y = c < s ? 70 - 50 * (1 - o) : c === s ? 110 : 162;
+    return { svg: svg(320, 225, `<path d="M50 70H270V212H50z" fill="var(--mavi)" opacity=".3"/><path class="eksen" d="M50 24V212H270V24"/><path d="M135 ${y}h50v50h-50z" fill="var(--sari)" stroke="var(--murekkep)" stroke-width="2.5"/>` + yaz(200, 60, 'sıvı yüzeyi'), 'Yüzen ya da batan cisim'),
+      yazi: `${c < s ? `Yüzer: hacminin <b>%${Math.round(o * 100)}</b>'i batıyor. Kaldırma kuvveti ağırlığa eşit.` : c === s ? 'Askıda kalır: yoğunluklar eşit, kaldırma kuvveti ağırlığa eşit.' : 'Batar: kaldırma kuvveti ağırlıktan küçük, tabandaki kaptan destek alır.'}`, tamam: c === s };
+  });
+  OYUN.boru = el => panel(el, [['A', 'Dar kısmın kesiti (cm²)', 2, 10, 1, 10]], v => {
+    const hiz = 20 / v.A, y = v.A * 3.6, p = 110 - (hiz * hiz - 1) * .75 / 1.0, k = x => `<path class="eksen" d="M${x} ${x === 160 ? 150 - y : 114}V20M${x + 16} ${x === 160 ? 150 - y : 114}V20"/>`, su = (x, h) => `<path d="M${x} ${x === 160 ? 150 - y : 114}h16V${h}h-16z" fill="var(--mavi)" opacity=".6"/>`, a = 40, b = Math.max(a, 40 + (hiz * hiz - 4) * .65);
+    return { svg: svg(320, 222, `<path d="M10 114H110L140 ${150 - y}H196L226 114H310V186H226L196 ${150 + y}H140L110 186H10z" fill="var(--mavi)" opacity=".35" stroke="var(--murekkep)" stroke-width="2.5"/>` + su(60, a) + su(160, Math.min(b, 146 - y)) + k(60) + k(160) + `<path class="cizgi ince" d="M30 150h${20}m-7 -6l7 6l-7 6M145 150h${Math.min(48, hiz * 5)}m-7 -6l7 6l-7 6"/>` + yaz(20, 210, 'geniş: 2 m/s') + yaz(146, 210, `dar: ${say(hiz)} m/s`), 'Daralan boru'),
+      yazi: `Dar kısımda sürat <b>${say(hiz)} m/s</b>. ${v.A < 10 ? 'Tüpteki su alçaldı: hızlanan akışkanın çepere basıncı düştü.' : 'Kesitler eşit: iki tüpte su aynı yükseklikte.'}`, tamam: v.A <= 4 };
+  });
+  OYUN.dongu = el => panel(el, [['b', 'Başlangıç', 1, 10, 1, 1], ['s', 'Bitiş', 1, 20, 1, 5], ['a', 'Adım', 1, 5, 1, 1]], v => {
+    const l = []; for (let i = v.b; i <= v.s; i += v.a) l.push(i); const t = l.reduce((x, y) => x + y, 0);
+    return { svg: svg(320, 210, [`toplam = 0`, `i = ${v.b}`, `i ≤ ${v.s} olduğu sürece tekrarla:`, `    toplam = toplam + i`, `    i = i + ${v.a}`, `toplam değerini yaz`].map((s, i) => yaz(18 + (s.startsWith('  ') ? 28 : 0), 34 + i * 31, s.trim(), 'style="font:500 15.5px ui-monospace,monospace"')).join(''), 'Sözde kod'),
+      yazi: `Döngü <b>${l.length}</b> kez döner. i: ${l.length ? l.join(', ') : 'koşul baştan yanlış, hiç girilmedi'}<br>Yazılan toplam: <b>${t}</b>`, tamam: l.length === 4 && t === 20 };
+  });
+  OYUN.piramit = el => panel(el, [['d', 'Doğum hızı (binde)', 8, 45, 1, 40], ['o', 'Ölüm hızı (binde)', 5, 35, 1, 30]], v => {
+    let s = '', n = 100; const w = []; for (let i = 0; i < 8; i++) { w.push(n); n *= (1 - v.o * (.0045 + i * .0009)) * (1 - (v.d - 13) * .0045); } const m = Math.max(...w);
+    w.forEach((x, i) => { const g = x / m * 120; s += `<path d="M${156 - g} ${168 - i * 19}h${g}v16h-${g}z" fill="var(--mavi)"/><path d="M164 ${168 - i * 19}h${g}v16h-${g}z" fill="var(--kirmizi)"/>`; });
+    const f = v.d - v.o; return { svg: svg(320, 215, s + yaz(20, 24, 'Erkek') + yaz(262, 24, 'Kadın') + yaz(126, 206, 'genç yaşlar altta', 'class="kucuk"'), 'Nüfus piramidi'),
+      yazi: `Doğal artış: ${v.d} − ${v.o} = <b>binde ${say(f)}</b> · ${v.d >= 30 ? 'geniş taban, genç nüfus' : v.d <= 13 ? 'dar taban, yaşlanan nüfus' : 'taban daralıyor'}${f < 0 ? ', göç yoksa nüfus azalır' : ''}<br><small>Basitleştirilmiş model</small>`, tamam: v.d <= 13 && v.o <= 12 };
+  });
+  OYUN.ozmoz = el => panel(el, [['i', 'Hücre içi tuz (%)', .5, 3, .1, .9], ['d', 'Dış ortam tuz (%)', 0, 3, .1, 2.5]], v => {
+    const f = Math.round((v.i - v.d) * 10) / 10, r = 52 + f * 11, yon = f > 0 ? 1 : f < 0 ? -1 : 0;
+    const ok = [0, 90, 180, 270].map(a => `<g transform="rotate(${a} 160 108)"><path class="cizgi ince" d="${yon > 0 ? `M160 ${108 - r - 26}V${108 - r + 8}m-6 -8l6 8l6 -8` : yon < 0 ? `M160 ${108 - r + 8}V${108 - r - 26}m-6 8l6 -8l6 8` : ''}"/></g>`).join('');
+    const nokta = (n, ic) => Array.from({ length: Math.round(n) }, (_, k) => { const t = k * 2.4, q = ic ? r * .82 * Math.sqrt((k + .5) / n) : 0; return ic ? `<circle cx="${(160 + q * Math.cos(t)).toFixed(1)}" cy="${(108 + q * Math.sin(t)).toFixed(1)}" r="2.5"/>` : `<circle cx="${14 + (k * 67) % 292}" cy="${10 + (k * 41) % 20 + (k % 2 ? 178 : 0)}" r="2.500"/>`; }).join('');
+    return { svg: svg(320, 216, `<path d="M0 0H320V216H0z" fill="var(--mavi)" opacity=".18"/><circle cx="160" cy="108" r="${r}" fill="var(--kart)" stroke="var(--murekkep)" stroke-width="3"/>` + nokta(v.i * 12, true) + nokta(v.d * 14, false) + ok, 'Hayvan hücresi ve çevresi'),
+      yazi: yon > 0 ? `Dışarısı daha seyreltik: su <b>içeri</b> girer, hücre şişer${f >= 1.5 ? ', zar patlayabilir' : ''}.` : yon < 0 ? 'Dışarısı daha derişik: su <b>dışarı</b> çıkar, hücre büzülür.' : 'Derişimler eşit: giren ve çıkan su eşit, hücre biçimini korur.', tamam: yon === 0 };
+  });
 }

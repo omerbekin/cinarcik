@@ -18,7 +18,10 @@ const ARABA = (() => {
       : `<circle r="28" fill="#15181a"/><circle r="28" fill="none" stroke="#c9d0d4" stroke-width="4"/>${k.jant === 0 ? Array.from({ length: 5 }, (_, i) => `<path d="M-3 0L-6 -27H6L3 0z" fill="#d5dbde" transform="rotate(${i * 72})"/>`).join('') : [0, 60, 120].map(a => `<path d="M-27 0H27" stroke="#7b848b" stroke-width="7" transform="rotate(${a})"/>`).join('')}`;
     return `<g transform="translate(${cx} 238)"><g fill="#0c0d0e">${dis}<circle r="43"/></g><circle r="36" fill="none" stroke="#33383c" stroke-width="2"/>${jant}<circle r="7" fill="#c9281d"/></g>`;
   };
-  const ciz = ({ n, boyali, krom, k = {}, ad }) => {
+  /* 2. sezon arka planı: rota kararına göre deniz ya da dağ */
+  const YOL = r => `<path d="M0 0H800V256H0z" fill="var(--gok)"/>${r === 0 ? '<path d="M0 128H800V256H0z" fill="var(--deniz)"/><path d="M40 152h120M250 172h150M520 148h180M610 190h120" stroke="#fff" stroke-width="3" opacity=".3"/><circle cx="640" cy="84" r="30" fill="#ffc629"/>' : '<path d="M0 210L120 92L210 168L330 48L470 180L590 76L720 176L800 120V256H0z" fill="var(--dag)"/><path d="M330 48L292 88L322 80L344 96L368 88zM590 76L560 104L586 98L604 110L626 106z" fill="#eceeec"/>'}
+<path d="M0 214Q200 190 420 212T800 206V256H0z" fill="var(--kir)"/><path d="M0 250H800V300H0z" fill="#26292c"/><path d="M0 252H800" stroke="#eceeec" stroke-width="3"/><path d="M0 293H800" stroke="#ffc629" stroke-width="4" stroke-dasharray="46 34"/>`;
+  const ciz = ({ n, boyali, krom, k = {}, ad, yol }) => {
     const parca = T.map(([x, y], i) => {
       if (i >= n) return `<rect x="${x + 1}" y="${y + 1}" width="${2 * G - 3}" height="${H - 3}" fill="none" stroke="var(--hayalet)"/>`;
       const r = i < boyali ? renk(y) : 'var(--astar)';
@@ -27,11 +30,14 @@ const ARABA = (() => {
     const tam = n >= T.length, var2 = f => n / T.length >= f, motor = k.motor, cam = var2(.86);
     return `<svg class="garaj" viewBox="0 0 800 300" role="img" aria-label="${ad}">
 <defs><clipPath id="govde"><path d="${GOVDE}"/></clipPath></defs>
-<path d="M0 0H800V256H0z" fill="var(--duvar)"/><path d="M0 48H800M0 104H800M0 160H800M0 216H800" stroke="var(--derz)" stroke-width="2"/>
+${yol ? YOL(k.rota) : `<path d="M0 0H800V256H0z" fill="var(--duvar)"/><path d="M0 48H800M0 104H800M0 160H800M0 216H800" stroke="var(--derz)" stroke-width="2"/>
 <path d="M250 0h300l60 256H190z" fill="var(--isik)"/><path d="M296 12h208v8H296z" fill="var(--lamba)"/>
 <path d="M0 256H800V300H0z" fill="var(--beton)"/>
 <g transform="translate(72 50) rotate(5)"><path d="M-4 -26h8v84h-8z" fill="#6d4526"/><path d="M-9 -44h18l-3 20h-12z" fill="#0c0d0e"/><path d="M0 48L-34 124L-15 129L0 92L15 129L34 124z" fill="#c9281d" stroke="#0c0d0e" stroke-width="3"/><path d="M-1.500 -30v112M1.500 -30v112" stroke="#d5dbde" stroke-width=".8"/></g>
-<g transform="translate(716 34)" fill="none" stroke="var(--alet)" stroke-width="5" stroke-linecap="round"><circle r="20" cy="40"/><circle r="20" cx="58" cy="40"/><path d="M0 40L18 12H46L26 40zM18 12L26 40M58 40L44 4h10M12 6h12"/></g>
+<g transform="translate(716 34)" fill="none" stroke="var(--alet)" stroke-width="5" stroke-linecap="round"><circle r="20" cy="40"/><circle r="20" cx="58" cy="40"/><path d="M0 40L18 12H46L26 40zM18 12L26 40M58 40L44 4h10M12 6h12"/></g>`}
+${yol && k.yuk === 1 ? '<path d="M58 214h44" stroke="#0c0d0e" stroke-width="6"/><path d="M-14 142H74V232H-14z" fill="#5b646b" stroke="#0c0d0e" stroke-width="3"/><path d="M-14 166H74M-14 208H74" stroke="#0c0d0e" stroke-width="1.500" opacity=".6"/><circle cx="30" cy="246" r="28" fill="#0c0d0e"/><circle cx="30" cy="246" r="14" fill="#8b949b"/>' : ''}
+${yol && k.yuk === 0 ? '<path d="M262 90V76M392 88V76M250 76H404" stroke="#0c0d0e" stroke-width="5" fill="none"/><path d="M256 44h62v30h-62z" fill="#6d4526" stroke="#0c0d0e" stroke-width="3"/><ellipse cx="358" cy="56" rx="36" ry="17" fill="#1c63c4" stroke="#0c0d0e" stroke-width="3"/><path d="M286 44v30M340 41v31M376 41v31" stroke="#ffc629" stroke-width="3"/>' : ''}
+${yol && k.ruzgar === 0 ? '<path d="M410 95L432 101L416 68L404 66z" fill="#15181a" stroke="#8b949b" stroke-width="1.500"/>' : ''}
 <ellipse cx="410" cy="284" rx="330" ry="9" fill="#000" opacity=".35"/>
 <g clip-path="url(#govde)">${parca}</g>
 <path d="${GOVDE}" fill="none" stroke="${tam ? '#0c0d0e' : 'var(--hayalet)'}" stroke-width="3" ${tam ? '' : 'stroke-dasharray="7 6"'}/>

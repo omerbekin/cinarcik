@@ -81,7 +81,7 @@ B('ede', 10, 'Kaşağı: itiraf edilemeyen yalan', 'Bir çocuk suçu kardeşine 
 ]);
 
 B('ede', 12, 'Anı: geri dönüp bakmak', 'Ödülü reddeden şairi duydun mu?', [
-  sohbet('P: İstiklal Marşı için 500 lira ödül konmuş. 724 şiir gelmiş', 'V: 500 lira o zaman servet', 'P: Mehmet Âkif "para için yazmam" diye yarışmaya katılmamış. ikna edip yazdırmışlar', 'R: ödülü?', 'P: hayır kurumuna bırakmış. o sıra paltosu bile yokmuş diye anlatılır'),
+  sohbet('P: İstiklal Marşı için 500 lira ödül konmuş. 724 şiir gelmiş', 'V: 500 lira o zaman servet', 'P: Mehmet Âkif "para için yazmam" diye yarışmaya katılmamış. ikna edip yazdırmışlar', 'R: ödülü?', 'P: hayır kurumuna bırakmış. o sıra paltosu bile yokmuş derler. bu kısmı rivayet'),
   kart('Anı nedir?', '<p>Yaşanmış olayların <b>üzerinden zaman geçtikten sonra</b> anlatılmasıdır. Gerçektir, yazar kendi gözünden anlatır.</p><p><b>Günlük</b> ise günü gününe yazılır, tarih atılır. Günlük canlı yayın, anı belgesel.</p>'),
   ayir('Anı mı, hikâye mi?', { 'Anı': ['Yaşanmıştır', 'Yazar kendini anlatır', 'Tarihe ışık tutar'], 'Hikâye': ['Kurmacadır', 'Anlatıcı yazar değildir', 'Kişiler hayalî olabilir'] }),
   tahmin('Anı neden tam nesnel olamaz?', 'Yazarın hafızasından süzülür', 'Yalan olduğu için', 'Kısa olduğu için', 'Yaşanmıştır ama araya zaman ve duygu girer. Tarihçi bu yüzden başka kaynaklarla karşılaştırır.'),

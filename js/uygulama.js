@@ -1,10 +1,8 @@
 {
   const S = document.getElementById('sahne'), $ = (q, k = S) => k.querySelector(q);
-  const ANAHTAR = 'garaj9';
-  /* kayıt: b = bölüm sonuçları {i: ilk puan, p: en iyi, n: deneme, t: tarih}, y = yanlış sorular, k = kalınan yer */
-  let K = { b: {}, y: [], k: null, sessiz: false };
-  try { K = { ...K, ...JSON.parse(localStorage.getItem(ANAHTAR) || '{}') }; } catch (e) { }
-  const kaydet = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify(K)); } catch (e) { } };
+  /* kayıt: b = bölüm sonuçları {i: ilk puan, p: en iyi, n: deneme, t: tarih}, y = yanlış sorular, k = kalınan yer (ayrıntı: kayit.js) */
+  let K = KAYIT.ac();
+  const kaydet = () => KAYIT.yaz(KAYIT.ANAHTAR, JSON.stringify(K));
   Ses.kapat(K.sessiz);
   const bul = id => BOLUM.find(b => b.id === id);
   const karis = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));[a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -53,10 +51,11 @@ ${t}${teker(x0 + 5 * G)}${teker(x0 + 19 * G)}${n < 52 ? '' : `<path d="M${x0 + 2
     S.innerHTML = `<header class="ust"><div class="ic"><div><h1>Garaj 9</h1>
 <p>Paslı Vites grubunun garajına hoş geldin. Bir bölüm yaklaşık 5 dakika: biraz dedikodu, biraz oyun, 5 soru. Her bölüm arabaya parça takar.</p>
 <div class="sira"><a class="dugme ana" href="#${sirada.id}">${kalan ? 'Kaldığın yerden: ' : biten ? 'Sıradaki: ' : 'Başla: '}${sirada.ad}</a><button type="button" id="rast">Rastgele dedikodu</button></div></div>${garaj()}</div></header>
-<div class="zemin"><div class="ic"><span><b>${biten}/${BOLUM.length}</b>bölüm takıldı</span><span><b>${K.y.length}</b>yanlış tamir bekliyor</span><span class="sira"><button type="button" data-git="tekrar">Yanlışları tamir et</button><button type="button" data-git="karne">Karneyi gönder</button></span></div></div>
+<div class="zemin"><div class="ic"><span><b>${biten}/${BOLUM.length}</b>bölüm takıldı</span><span><b>${K.y.length}</b>yanlış tamir bekliyor</span><span class="sira"><button type="button" data-git="tekrar">Yanlışları tamir et</button><button type="button" data-git="karne">Karneyi gönder</button><button type="button" data-git="yazili">Yazılılar</button><button type="button" data-git="yedek">Yedek</button></span></div></div>
+${yazili.anaBolum()}
 ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bunlar var</h2><div class="liste">${buHafta.map(b => satir(b, true)).join('')}</div></div></section>` : ''}
 <section class="bant"><div class="ic"><h2 style="margin-bottom:18px">Tüm dersler</h2>${Object.values(DERS).map(d => `<details id="ders-${d.id}" ${ac === d.id ? 'open' : ''}><summary style="--r:${d.renk}"><span class="tugla">${d.ad[0]}</span><h3>${d.ad}<small>${d.alt}</small></h3><span>${d.b.filter(b => K.b[b.id]).length}/${d.b.length}</span></summary><div class="liste">${d.b.map(b => satir(b)).join('')}</div></details>`).join('')}</div></section>
-<footer class="bant" style="padding-top:0"><div class="ic"><p>1. dönem konuları, MEB'in 2026-2027 Anadolu Lisesi 9. sınıf taslak yıllık planlarına ve öğretim programlarına göre sıralandı. Öğretmenin sırası farklı olabilir. Paslı Vites grubu hayalidir; "efsane" ya da "rivayet" denmeyen tarih ve bilim olayları gerçektir.</p><p>İlerlemen bu telefonda, bu tarayıcıda saklanır.</p></div></footer>`;
+<footer class="bant" style="padding-top:0"><div class="ic"><p>1. dönem konuları, MEB'in 2026-2027 Anadolu Lisesi 9. sınıf taslak yıllık planlarına ve öğretim programlarına göre sıralandı. Öğretmenin sırası farklı olabilir. Paslı Vites grubu hayalidir; "efsane" ya da "rivayet" denmeyen tarih ve bilim olayları gerçektir.</p><p>İlerlemen bu telefonda, bu tarayıcıda saklanır. ${biten && Date.now() - K.yt > 7 * 864e5 ? (K.yt ? 'Son yedeğin üzerinden bir haftadan fazla geçti.' : 'Henüz yedek almadın.') + ' <a href="#yedek">Yedek al</a>' : ''}</p></div></footer>`;
     $('#rast').onclick = () => { const a = BOLUM.filter(b => !K.b[b.id]); location.hash = karis(a.length ? a : BOLUM)[0].id; };
     if (ac) $('#ders-' + ac)?.scrollIntoView();
   };
@@ -134,11 +133,11 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
 
   /* ---------- Bölüm oynatıcı ---------- */
   let acik = null;
-  const cerceve = (renk, n) => {
-    S.innerHTML = `<div class="oynat" style="--r:${renk}"><div class="cubuk"><button type="button" id="cik">Garaj</button><div class="dilim" aria-hidden="true">${'<i></i>'.repeat(n)}</div><button type="button" id="ses"></button></div><div class="adim"></div><div class="alt"><button type="button" id="geri">Geri</button><button type="button" class="ana" id="ileri">Devam</button></div></div>`;
+  const cerceve = (renk, n, cik = '', cikAd = 'Garaj') => {
+    S.innerHTML = `<div class="oynat" style="--r:${renk}"><div class="cubuk"><button type="button" id="cik">${cikAd}</button><div class="dilim" aria-hidden="true">${'<i></i>'.repeat(n)}</div><button type="button" id="ses"></button></div><div class="adim"></div><div class="alt"><button type="button" id="geri">Geri</button><button type="button" class="ana" id="ileri">Devam</button></div></div>`;
     const ses = $('#ses'), y = () => { ses.textContent = K.sessiz ? 'Ses kapalı' : 'Ses açık'; }; y();
     ses.onclick = () => { K.sessiz = !K.sessiz; Ses.kapat(K.sessiz); kaydet(); y(); };
-    $('#cik').onclick = () => { location.hash = ''; };
+    $('#cik').onclick = () => { location.hash = cik; };
     return { dolum: i => S.querySelectorAll('.dilim i').forEach((x, j) => x.classList.toggle('d', j <= i)), geri: $('#geri'), ileri: $('#ileri'),
       yeni() { const e = document.createElement('div'); e.className = 'adim'; $('.adim').replaceWith(e); scrollTo(0, 0); return e; } };
   };
@@ -194,17 +193,19 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
     const bt = bitenler(), son7 = bt.filter(b => Date.now() - K.b[b.id].t < 6048e5), ort = l => l.length ? Math.round(l.reduce((t, b) => t + K.b[b.id].i, 0) / l.length * 20) : null;
     const zayif = bt.filter(b => K.b[b.id].p < 3), D = Object.values(DERS).map(d => ({ d, l: d.b.filter(b => K.b[b.id]) }));
     const metin = ['Garaj 9 karnesi, ' + new Date().toLocaleDateString('tr-TR'), '', `Toplam: ${bt.length}/${BOLUM.length} bölüm`, `Son 7 gün: ${son7.length} bölüm`, bt.length ? `İlk denemede ortalama: %${ort(bt)}` : 'Henüz test yok', '',
-      ...D.filter(x => x.l.length).map(x => `${x.d.ad}: ${x.l.length}/${x.d.b.length} bölüm, %${ort(x.l)}`), ...(zayif.length ? ['', 'Tekrar gereken: ' + zayif.map(b => b.ad).join(', ')] : []), ...(K.y.length ? ['', `Tamir bekleyen yanlış: ${K.y.length}`] : [])].join('\n');
+      ...D.filter(x => x.l.length).map(x => `${x.d.ad}: ${x.l.length}/${x.d.b.length} bölüm, %${ort(x.l)}`), ...(zayif.length ? ['', 'Tekrar gereken: ' + zayif.map(b => b.ad).join(', ')] : []), ...(K.y.length ? ['', `Tamir bekleyen yanlış: ${K.y.length}`] : []), ...yazili.karne()].join('\n');
     S.innerHTML = `<div class="metin"><p><button type="button" data-git="">Garaja dön</button></p><h2>Karne</h2><p style="margin-top:12px">Son 7 günde <b>${son7.length}</b> bölüm bitti. Yüzdeler testlerin <b>ilk</b> denemesinden hesaplanır.</p>${D.map(x => `<div class="satir" style="--r:${x.d.renk};--w:${x.l.length / x.d.b.length * 100}%"><b>${x.d.ad}</b><span>${x.l.length}/${x.d.b.length} bölüm${x.l.length ? ' · %' + ort(x.l) : ''}</span><i></i></div>`).join('')}
 <h3 style="margin:28px 0 10px"><label for="mtn">Gönderilecek mesaj</label></h3><textarea id="mtn" readonly></textarea><div class="sira" style="margin-top:12px"><a class="dugme ana" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(metin)}">WhatsApp'ta aç</a><button type="button" id="kop">Mesajı kopyala</button></div><p class="giris" style="margin-top:12px">WhatsApp açılınca kişiyi sen seçersin. Açılmazsa mesajı kopyalayıp yapıştır.</p></div>`;
     $('#mtn').value = metin;
     $('#kop').onclick = async e => { try { await navigator.clipboard.writeText(metin); e.target.textContent = 'Kopyalandı'; } catch (x) { $('#mtn').select(); e.target.textContent = 'Seçildi, elle kopyala'; } };
   };
 
+  const yazili = YAZILI({ S, $, K: () => K, kaydet, karis, bul, cerceve, degistir: y => { K = y; Ses.kapat(K.sessiz); kaydet(); } });
+
   /* ---------- Yönlendirme ---------- */
   const yonlen = () => {
-    acik?.(); acik = null; const h = location.hash.slice(1), b = bul(h); scrollTo(0, 0);
-    if (b) oynat(b); else if (h === 'tekrar') tekrar(); else if (h === 'karne') karne(); else anaSayfa(DERS[h] ? h : '');
+    acik?.(); acik = null; yazili.durdur(); const h = location.hash.slice(1), b = bul(h); scrollTo(0, 0);
+    if (b) oynat(b); else if (h === 'tekrar') tekrar(); else if (h === 'karne') karne(); else if (h === 'yedek') yazili.yedek(); else if (h.split('-')[0] === 'yazili') yazili.ac(h); else anaSayfa(DERS[h] ? h : '');
   };
   S.addEventListener('click', e => { const g = e.target.closest('[data-git]'); if (!g) return; if (location.hash.slice(1) === g.dataset.git) yonlen(); else location.hash = g.dataset.git; });
   S.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); yonlen(); } });

@@ -17,7 +17,7 @@ B('din', 1, 'İnsan neden "neden?" diye sorar?', 'Hiçbir kedi "Ben niye varım?
 ]);
 
 B('din', 4, 'Dua, tövbe ve bir sure', 'Zor bir gecede insan neden göğe bakar?', [
-  sohbet('V: sınavdan önce dua ettim ama çalışmadım', 'U: önce deveni bağla, sonra tevekkül et', 'P: bu söz hadis. adam deveyi bağlamadan bırakmak istemiş', 'V: yani önce çalış', 'U: önce çalış.'),
+  sohbet('V: sınavdan önce dua ettim ama çalışmadım', 'U: önce deveni bağla, sonra tevekkül et', 'P: bu söz hadis, Tirmizî\'de geçiyor. adam deveyi bağlamadan bırakmak istemiş', 'V: yani önce çalış', 'U: önce çalış.'),
   kart('Bağ kurmanın yolları', '<p><b>Dua:</b> kulun Allah\'a içtenlikle yönelmesi, istemesi.<br><b>Hamt:</b> Allah\'ı övmek ve ona şükretmek.<br><b>Tövbe:</b> hatasını anlayıp pişman olmak, bırakmak ve bir daha yapmamaya karar vermek.<br><b>İbadet:</b> Allah\'ın rızasını kazanmak için yapılan davranışlar.</p>'),
   tahmin('Duanın belirli bir dili ya da yeri olmak zorunda mı?', 'Hayır, her yerde ve kendi sözlerinle olur', 'Evet, yalnız camide', null, 'Dua kalıptan çok samimiyet ister. (Namazın ise belirli şartları vardır.)'),
   sirala('Tövbenin adımları', ['Hatayı fark etmek', 'Pişman olmak', 'Hatayı bırakmak', 'Tekrarlamamaya karar vermek']),
@@ -66,7 +66,7 @@ B('din', 12, 'Asıl iyilik ne? Bakara 177', 'İyilik yön mü, davranış mı?',
 ]);
 
 B('din', 16, 'İbadet sadece namaz mı?', 'Yoldan taş kaldırmak ibadet olabilir mi?', [
-  sohbet('V: bisiklet yolundaki camı topladım, kimse patlatmasın diye', 'U: ibadet etmişsin', 'V: ne? ben sadece cam topladım', 'P: hadiste var, yoldan zarar vereni kaldırmak sadakadır'),
+  sohbet('V: bisiklet yolundaki camı topladım, kimse patlatmasın diye', 'U: ibadet etmişsin', 'V: ne? ben sadece cam topladım', 'P: hadiste var, yoldan zarar vereni kaldırmak sadakadır. kaynağı Müslim'),
   kart('İbadetin kapsamı', '<p><b>Dar anlam:</b> namaz, oruç, zekât, hac gibi belirli ibadetler.<br><b>Geniş anlam:</b> Allah rızası için yapılan her güzel davranış: <b>salih amel</b>.</p>'),
   kart('İbadetin ilkeleri', '<p><b>Kur\'an ve sünnete uygunluk</b><br><b>Niyet:</b> ne için yaptığını bilmek<br><b>İhlas:</b> gösteriş için değil, yalnız Allah rızası için<br><b>Süreklilik:</b> az da olsa devamlı<br><b>İtidal:</b> aşırıya kaçmamak, denge</p><p>Gitar çalışmak gibi: günde 15 dakika, ayda bir gün 7 saatten iyidir.</p>'),
   ayir('Nasıl bir ibadet?', { 'Bedenle': ['Namaz', 'Oruç'], 'Malla': ['Zekât', 'Sadaka'], 'Hem beden hem mal': ['Hac'] }),

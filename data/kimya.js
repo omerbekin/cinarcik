@@ -80,7 +80,7 @@ B('kim', 8, 'Mendeleyev\'in boş bıraktığı koltuklar', 'Henüz bulunmamış 
 ]);
 
 B('kim', 9, 'Elektron kavgası: kim çekiyor kim veriyor?', 'Periyodik tabloda en açgözlü element kim?', [
-  sohbet('P: flor var ya, tablonun en açgözlüsü', 'V: elektron görünce dayanamıyor', 'R: fransiyum tam tersi. "al abi senin olsun"', 'P: ikisi yan yana gelse saniyede dağılırlar'),
+  sohbet('P: flor var ya, tablonun en açgözlüsü', 'V: elektron görünce dayanamıyor', 'R: fransiyum tam tersi. "al abi senin olsun"', 'P: ikisi bir araya gelse çok şiddetli tepkime beklenir. ama fransiyum o kadar az ve kısa ömürlü ki kimse deneyemedi'),
   kart('İyon nasıl oluşur?', '<p>Atomlar kararlı (dolu) bir son katman ister.</p><p>Metal elektron <b>verir</b> → pozitif: <b>katyon</b>. Na → Na⁺</p><p>Ametal elektron <b>alır</b> → negatif: <b>anyon</b>. Cl → Cl⁻</p><p>Elektron sayısı ve dizilimi aynı olanlar <b>izoelektronik</b>: Na⁺, Ne, F⁻ (hepsi 10).</p>'),
   oyun('tablo', 'Tabloyu boya', 'Özelliği seç, renklere bak. Hangi köşe koyulaşıyor? Hedef: <b>elektronegatifliği en yüksek</b> elemente dokun.'),
   kart('Üç özellik, tek mantık', '<p><b>Atom yarıçapı:</b> sağa doğru küçülür, aşağı doğru büyür.</p><p><b>İyonlaşma enerjisi</b> (elektron koparma bedeli): sağa genelde artar, aşağı azalır.</p><p><b>Elektronegatiflik</b> (bağdaki elektronu çekme gücü): sağa artar, aşağı azalır.</p><p>Neden? Sağa gidince proton artar, çekim güçlenir. Aşağı inince katman artar, çekim zayıflar.</p>'),

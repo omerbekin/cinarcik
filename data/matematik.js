@@ -49,7 +49,7 @@ B('mat', 3, 'Konser alanına kim girebilir?', 'Bir parantez işareti seni kapıd
 ]);
 
 B('mat', 5, 'Sayı ailesinin sırrı: denize atılan adam', 'Bir sayıyı keşfettiği için cezalandırılan biri olabilir mi?', [
-  sohbet('P: Pisagorcuları duydunuz mu. sayılara tapan gizli topluluk', 'V: metal grubu ismi gibi', 'P: "her şey kesirle yazılır" diyorlardı. Hippasos çıkıp √2 yazılamaz demiş', 'R: ee?', 'P: efsaneye göre denizde boğulmuş 🌊', 'U: efsane kısmı kesin değil ama √2 kısmı kesin'),
+  sohbet('P: Pisagorcuları duydunuz mu. her şeyin temelinde sayı var diyen, kurallı ve kapalı bir topluluk', 'V: metal grubu ismi gibi', 'P: "her şey kesirle yazılır" diyorlardı. Hippasos çıkıp √2 yazılamaz demiş', 'R: ee?', 'P: efsaneye göre denizde boğulmuş 🌊', 'U: efsane kısmı kesin değil ama √2 kısmı kesin'),
   kart('Aile ağacı', '<p><b>ℕ</b> doğal: 0, 1, 2, 3…</p><p><b>ℤ</b> tam: …−2, −1, 0, 1, 2…</p><p><b>ℚ</b> rasyonel: a/b diye yazılanlar. 0,75 ve 0,333… de burada.</p><p><b>ℚ′</b> irrasyonel: kesir olamayanlar. √2, π</p><p><b>ℝ</b> gerçek: hepsi.</p><p class="f">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</p>'),
   ayir('Rasyonel mi, irrasyonel mi?', { 'Rasyonel': ['0,333…', '√16', '−7', '2/9'], 'İrrasyonel': ['√2', 'π', '√5'] }),
   kart('Kapalılık: işlem seni evden atıyor mu?', '<p>İki doğal sayıyı topla: yine doğal. ℕ toplamaya göre <b>kapalı</b>.</p><p>Ama 3 − 5 = −2 doğal değil. ℕ çıkarmaya göre kapalı <b>değil</b>.</p><p>Garajdan dışarı çıkıyorsan kapı açık demektir.</p>'),
@@ -80,7 +80,7 @@ B('mat', 6, 'Kafadan 99 × 101', 'Hesap makinesinden hızlı olmanın numarası 
   ['Hangisi bir özdeşliktir?', '3(x + 2) = 3x + 6', '3x + 2 = 8', 'x² = 9', 'x + 1 = 2x', 'Yalnız birincisi her x için doğru. Diğerleri belli değerlerde doğru.']
 ]);
 
-B('mat', 7, 'Rampa tasarla: doğrusal fonksiyon', 'Bir bisiklet rampasını iki sayıyla anlatabilir misin?', [
+B('mat', 8, 'Rampa tasarla: doğrusal fonksiyon', 'Bir bisiklet rampasını iki sayıyla anlatabilir misin?', [
   sohbet('V: bmx rampası yapıyoruz. dikliği ne olsun', 'P: a\'yı söyle yeter', 'V: a kim', 'P: eğim. bir de k var, yerden yüksekliği'),
   kart('Fonksiyon: makine', '<p>Bir sayı atarsın (x), tek bir sonuç çıkar (f(x)). x <b>bağımsız</b> değişken, sonuç <b>bağımlı</b>.</p><p>En sade makine: <b>f(x) = x</b>. Ne verirsen onu geri verir. Diğer doğrusal fonksiyonların hepsi bunun modifiye hâli.</p><p class="f">g(x) = ax + b</p>'),
   oyun('dogru', 'Rampayı ayarla', 'a eğimi, b yüksekliği değiştirir. Hedef: rampa <b>kırmızı bayraktan</b> geçsin ve <b>aşağı</b> insin (azalan olsun).', { ax: 2, ay: 1 }),
@@ -96,7 +96,7 @@ B('mat', 7, 'Rampa tasarla: doğrusal fonksiyon', 'Bir bisiklet rampasını iki 
   ['g(x) = 2x − 8 hangi aralıkta pozitiftir?', 'x > 4', 'x < 4', 'x > −8', 'Her yerde', 'Sıfırı 4. Fonksiyon artan olduğu için 4\'ün sağında pozitif.']
 ]);
 
-B('mat', 9, 'Flying V gitarın matematiği', 'V şeklindeki o efsane gitar hangi fonksiyonun grafiği?', [
+B('mat', 10, 'Flying V gitarın matematiği', 'V şeklindeki o efsane gitar hangi fonksiyonun grafiği?', [
   sohbet('R: bakın yeni gitarım. Flying V', 'P: o mutlak değer fonksiyonu', 'R: hayır GİTAR', 'P: |x|. ters çevir bak'),
   kart('Mutlak değer: uzaklık', '<p>|−5| = 5, |5| = 5. Sıfıra uzaklık eksi olmaz.</p><p>f(x) = |x| grafiği iki doğrunun birleşimi:</p><p class="f">x ≥ 0 ise x<br>x &lt; 0 ise −x</p><p>Buna <b>parçalı gösterim</b> denir. Doğrunun yere giren yarısını yukarı katlamışsın gibi.</p>'),
   oyun('mutlak', 'V\'yi yerine oturt', 'Kesik çizgili V\'nin üstüne otur. r sağa-sola, k yukarı-aşağı, a açıklık ve yön.', { a: -1, r: 2, k: 3 }),
@@ -112,7 +112,7 @@ B('mat', 9, 'Flying V gitarın matematiği', 'V şeklindeki o efsane gitar hangi
   ['x < 0 için |x| hangisine eşittir?', '−x', 'x', '0', '1/x', 'x = −7 dene: −(−7) = 7. Negatif sayının önüne eksi koyunca pozitif olur.']
 ]);
 
-B('mat', 12, 'Hangi paket kazık?', 'İki tarifeden hangisi seni dolandırıyor?', [
+B('mat', 11, 'Hangi paket kazık?', 'İki tarifeden hangisi seni dolandırıyor?', [
   sohbet('V: stüdyo A: saati 200 TL', 'R: stüdyo B: 300 TL giriş + saati 100 TL', 'V: B pahalı işte', 'P: 3 saatten sonra B ucuz. grafik çizsenize'),
   kart('İki doğru, bir kesişim', '<p>x saat için:</p><p class="f">A(x) = 200x<br>B(x) = 100x + 300</p><p>Eşitle: 200x = 100x + 300 → <b>x = 3</b>.</p><p>3 saatte ikisi de 600 TL. Daha kısa çalacaksan A, daha uzun çalacaksan B.</p>'),
   tahmin('5 saatlik prova için hangisi ucuz?', 'B stüdyosu', 'A stüdyosu', 'Aynı', 'A: 1000 TL, B: 800 TL. Kesişimden sonra eğimi küçük olan kazanır.'),

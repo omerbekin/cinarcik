@@ -16,7 +16,7 @@ B('fiz', 1, 'Queen gitaristinin gizli mesleği', 'Rock yıldızı olmak için uz
 ]);
 
 B('fiz', 3, 'Newton\'un kavgaları', 'Tarihin en zeki adamı neden herkesle küstü?', [
-  sohbet('P: Newton\'un Hooke\'la kavgasını biliyor musunuz', 'R: şarkı mı çalmış', 'P: "o fikir benimdi" kavgası. Leibniz\'le de kalkülüs için kapıştı', 'V: beef listesi rap\'çiden uzun'),
+  sohbet('P: Newton\'un Hooke\'la kavgasını biliyor musunuz', 'R: şarkı mı çalmış', 'P: "o fikir benimdi" kavgası. Leibniz\'le de kalkülüs için kapıştı', 'V: küs olduğu insanlar listesi epey uzun'),
   kart('Karanlık odadaki adam', '<p><b>İbnülheysem</b> (11. yüzyıl): Görmenin gözden çıkan ışınla değil, cisimden göze gelen ışıkla olduğunu gösterdi. Karanlık oda deneyleri yaptı. <b>Optiğin</b> babalarından. En büyük hamlesi: "Otorite söyledi diye inanma, dene."</p><p><b>Hâzinî</b> (12. yüzyıl): Çok hassas teraziler ve yoğunluk ölçümleri. Eseri: Mizanü\'l-Hikme.</p>'),
   kart('Elma ve tren', '<p><b>Isaac Newton:</b> Hareket yasaları ve kütle çekimi. Elma ile Ay\'ı aynı kuralın yönettiğini gördü.</p><p><b>Albert Einstein:</b> Görelilik. Zaman herkes için aynı hızda akmaz. Nobel\'i ise görelilikten değil, <b>fotoelektrik olaydan</b> aldı.</p>'),
   tahmin('Telefonundaki GPS hangi teori olmadan her gün kilometrelerce şaşardı?', 'Görelilik', 'Işığın kırılması', 'Ses dalgaları', 'Uydu saatleri yerdekilerden farklı hızda işler. Düzeltme yapılmazsa konum her gün kayar.'),
@@ -31,8 +31,8 @@ B('fiz', 3, 'Newton\'un kavgaları', 'Tarihin en zeki adamı neden herkesle küs
   ['Hastanede ışın tedavisi cihazının dozunu hesaplayan meslek hangisidir?', 'Medikal fizikçi', 'Meteorolog', 'Jeolog', 'Astronom', 'Fiziğin sağlıktaki kariyer alanlarından biri.']
 ]);
 
-B('fiz', 5, '327 milyon dolarlık birim hatası', 'NASA bir uzay aracını neden hesap makinesi yüzünden kaybetti?', [
-  sohbet('P: 1999. Mars Climate Orbiter. Mars\'a varınca kayboldu', 'V: uzaylı?', 'P: bir ekip Newton, diğeri libre kullanmış', 'R: birimi yazmadılar diye mi 😭', 'U: yazılıda birim yazmayana not kırınca kızmayın artık'),
+B('fiz', 5, '327 milyon dolarlık birim hatası', 'NASA bir uzay aracını birim karışıklığı yüzünden nasıl kaybetti?', [
+  sohbet('P: 1999. Mars Climate Orbiter. Mars\'a varınca kayboldu', 'V: uzaylı?', 'P: bir ekibin yazılımı newton bekliyormuş, diğerininki pound-kuvvetle hesaplamış', 'R: kimse birimi kontrol etmemiş mi', 'U: yazılıda birim yazmayana not kırınca kızmayın artık'),
   kart('7 temel nicelik', '<p>Tek başına tanımlı olanlar:</p><p><b>Uzunluk</b> metre · <b>Kütle</b> kilogram · <b>Zaman</b> saniye · <b>Sıcaklık</b> kelvin · <b>Akım şiddeti</b> amper · <b>Madde miktarı</b> mol · <b>Işık şiddeti</b> candela</p><p>Geri kalan her şey <b>türetilmiş</b>: sürat (m/s), alan (m²), kuvvet (N), basınç (Pa)…</p>'),
   tahmin('Kütlenin SI birimi hangisi?', 'Kilogram', 'Gram', 'Newton', 'SI\'da temel birim gram değil <b>kilogram</b>. Newton ise ağırlığın, yani kuvvetin birimi.'),
   ayir('Temel mi türetilmiş mi?', { 'Temel': ['Zaman', 'Kütle', 'Sıcaklık', 'Uzunluk'], 'Türetilmiş': ['Hız', 'Kuvvet', 'Hacim', 'Basınç'] }),

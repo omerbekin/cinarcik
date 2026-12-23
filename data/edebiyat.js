@@ -1,7 +1,7 @@
 ders('ede', 'Edebiyat', '#b0208a', 'Şiir, deneme, hikâye, anı');
 
 B('ede', 1, 'Iron Maiden\'ın şiir ödevi', '13 dakikalık bir metal şarkısı aslında 200 yıllık bir şiir. Hangisi?', [
-  sohbet('R: Iron Maiden\'ın 13 dakikalık şarkısı var ya, Rime of the Ancient Mariner', 'P: o şiir. Coleridge, 1798', 'V: metalciler edebiyat ödevi yapmış 😳', 'U: iyi söz yazmak isteyen şiir okur. nokta'),
+  sohbet('R: Iron Maiden\'ın 13 dakikalık şarkısı var ya, Rime of the Ancient Mariner', 'P: o şiir. Coleridge, 1798', 'V: metalciler edebiyat ödevi yapmış', 'U: iyi söz yazmak isteyen şiir okur. nokta'),
   kart('Günlük dil, edebî dil', '<p>"Hava karardı." Bilgi verir, biter.</p><p>"Gece şehrin üstüne siyah bir ceket attı." Aynı bilgi ama artık bir <b>görüntü</b> ve <b>duygu</b> var.</p><p>Edebî dil çok anlamlıdır, çağrışım yapar, kişiseldir.</p>'),
   kart('Dört anahtar', '<p><b>İmge:</b> zihinde canlanan özgün görüntü.<br><b>Çağrışım:</b> bir sözün aklına başka şeyler getirmesi. Yağmur → hüzün.<br><b>Sembol:</b> bir şeyin başka bir kavramı temsil etmesi. Güvercin → barış.<br><b>Örtük ileti:</b> doğrudan söylenmeyen, sezdirilen mesaj.</p>'),
   tahmin('Ahmet Haşim: "Ağır ağır çıkacaksın bu merdivenlerden". Merdiven neyi sezdiriyor olabilir?', 'Hayatın basamaklarını, yaş almayı', 'Asansörün bozulmasını', 'Spor yapmayı', '"Eteklerinde güneş rengi bir yığın yaprak" diye devam eder: sonbahar, yani ömrün ilerlemesi. Açıkça söylemez, sezdirir. İşte örtük ileti.'),
@@ -65,7 +65,7 @@ B('ede', 6, 'Backstage: mülakat ve ikna', 'Bir ünlüye tek soru hakkın olsa n
 ]);
 
 B('ede', 10, 'Kaşağı: itiraf edilemeyen yalan', 'Bir çocuk suçu kardeşine attı. Sonra itiraf etmek istedi ama…', [
-  sohbet('P: Ömer Seyfettin\'in "Kaşağı"sı. çocuk at fırçasını kırıyor, suçu kardeşi Hasan\'a atıyor', 'V: klasik abi', 'P: Hasan ceza alıyor. sonra çok hasta oluyor', 'R: itiraf etti mi??', 'P: etmek istediğinde… geç kalmıştı', 'V: 😶'),
+  sohbet('P: Ömer Seyfettin\'in "Kaşağı"sı. çocuk at fırçasını kırıyor, suçu kardeşi Hasan\'a atıyor', 'V: suçu küçüğe atmak kolay tabii', 'P: Hasan ceza alıyor. sonra çok hasta oluyor', 'R: itiraf etti mi??', 'P: etmek istediğinde… geç kalmıştı', 'V:'),
   kart('Hikâyenin parçaları', '<p><b>Kişiler:</b> anlatıcı çocuk, Hasan, baba, Dadaruh<br><b>Olay:</b> kırılan kaşağı ve iftira<br><b>Mekân:</b> çiftlik, ahır<br><b>Zaman:</b> çocukluk yılları<br><b>Çatışma:</b> vicdan ile korku</p><p>Bunları bir sayfada göstermek = <b>hikâye haritası</b>.</p>'),
   kart('Kim anlatıyor?', '<p><b>Kahraman anlatıcı:</b> "ben". Yalnız kendi bildiğini bilir. (Kaşağı böyle.)<br><b>Gözlemci:</b> kamera gibi, yalnız görüleni anlatır.<br><b>Hâkim (ilahi):</b> her şeyi, akıldan geçeni bile bilir.</p>'),
   tahmin('"Ayşe, içinden \'keşke gelmeseydim\' diye geçirdi." Anlatıcı kim?', 'Hâkim', 'Gözlemci', 'Kahraman', 'Başkasının aklından geçeni biliyor: her şeyi bilen anlatıcı.'),

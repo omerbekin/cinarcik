@@ -16,7 +16,7 @@ B('ing', 6, 'World tour: where are they from?', 'Turneye çıkıyoruz. Hangi gru
   ['My friends ____ South Korean.', 'are', 'is', 'am', 'be', 'My friends = they.']
 ]);
 
-B('ing', 8, 'A day in a drummer\'s life', 'Bir rock yıldızı sabah kaçta kalkar? (Spoiler: sabah değil.)', [
+B('ing', 8, 'A day in a drummer\'s life', 'Bir rock yıldızı sabah kaçta kalkar? (Sabah değil.)', [
   sohbet('V: I wake up at 11', 'P: she wakes up. third person, -s!', 'V: my mum wakeS up at 7. I sleep.', 'U: I hit the books at your age', 'V: did you?', 'U: ...sometimes'),
   kart('Simple Present: rutin', '<p>I / you / we / they <b>play</b><br>he / she / it <b>plays</b></p><p>-s kuralı: watch → watch<b>es</b>, study → stud<b>ies</b>, go → go<b>es</b>, have → <b>has</b></p><p>Olumsuz: I <b>don\'t</b> play. She <b>doesn\'t play</b>. (s, does\'a geçti!)<br>Soru: <b>Do</b> you…? <b>Does</b> he…?</p>'),
   tahmin('"She doesn\'t ____ coffee."', 'drink', 'drinks', 'drinking', 'does zaten -s\'i aldı. Bir cümlede tek -s yeter.'),

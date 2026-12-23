@@ -1,7 +1,7 @@
 ders('tar', 'Tarih', '#8a4b1f', 'Kanıt, ilk şehirler, ilk kanunlar');
 
 B('tar', 1, '3700 yıllık kötü yorum', 'Dünyanın en eski müşteri şikâyeti neyle ilgiliydi?', [
-  sohbet('P: Ea-nasir diye bir bakır tüccarı var. MÖ 1750 civarı', 'V: ee', 'P: müşterisi Nanni kil tablete yazmış: "bana kötü bakır yolladın, elçimi de aşağıladın"', 'R: 1 yıldız ⭐', 'P: tablet şu an British Museum\'da. adam 3700 yıldır rezil'),
+  sohbet('P: Ea-nasir diye bir bakır tüccarı var. MÖ 1750 civarı', 'V: ee', 'P: müşterisi Nanni kil tablete yazmış: "bana kötü bakır yolladın, elçimi de aşağıladın"', 'R: 1 yıldız', 'P: tablet şu an British Museum\'da. 3700 yıl sonra hâlâ şikâyeti okuyoruz'),
   kart('Tarih ne işe yarar?', '<p>Tarih, geçmişteki insan topluluklarının yaşadıklarını <b>yer ve zaman</b> göstererek, <b>neden-sonuç</b> ilişkisiyle, <b>kanıta</b> dayanarak inceler.</p><p><b>Bireye:</b> kimlik, eleştirel düşünme, empati.<br><b>Topluma:</b> ortak hafıza, birlikte yaşama bilinci, hatalardan ders.</p>'),
   kart('Olay ve olgu', '<p><b>Olay:</b> belli yerde, belli zamanda, bir kez. <i>İstanbul\'un fethi, 1453.</i></p><p><b>Olgu:</b> uzun sürede oluşan genel durum. <i>İstanbul\'un Türkleşmesi.</i></p><p>Konser olaydır, metal müziğin yayılması olgudur.</p>'),
   ayir('Olay mı olgu mu?', { 'Olay': ['Malazgirt Savaşı', 'Kavimler Göçü\'nün başlaması', 'TBMM\'nin açılışı'], 'Olgu': ['Anadolu\'nun Türkleşmesi', 'Şehirleşme', 'Yazının yaygınlaşması'] }),
@@ -17,7 +17,7 @@ B('tar', 1, '3700 yıllık kötü yorum', 'Dünyanın en eski müşteri şikâye
 ]);
 
 B('tar', 5, 'Sahte Hitler günlükleri', 'Bir dergi milyonlar ödedi, sonra kâğıda bakıldı…', [
-  sohbet('P: 1983, Almanya. Stern dergisi Hitler\'in günlüklerini buldu!', 'V: vay', 'P: milyonlarca mark ödediler. sonra laboratuvar kâğıda baktı', 'R: ??', 'P: savaştan SONRA üretilmiş kâğıt. komple sahte 💀', 'U: kaynağı kontrol etmeden paylaşmayın diye boşuna demiyorum'),
+  sohbet('P: 1983, Almanya. Stern dergisi Hitler\'in günlüklerini buldu!', 'V: vay', 'P: milyonlarca mark ödediler. sonra laboratuvar kâğıda baktı', 'R: ??', 'P: savaştan SONRA üretilmiş kâğıt. komple sahte', 'U: kaynağı kontrol etmeden paylaşmayın diye boşuna demiyorum'),
   kart('Tarihçinin yolu', '<p>MEB\'in sıraladığı adımlar:</p>'),
   sirala('Tarihsel bilgi nasıl üretilir?', ['Konu veya sorun belirleme', 'Kaynaklardan bilgi toplama', 'Kaynağı inceleme', 'Kaynağı sorgulama', 'Kaynağı yorumlama', 'Kanıta dayalı ürün oluşturma']),
   kart('Birinci elden mi?', '<p><b>Birinci el:</b> olayın döneminden kalan. Tablet, para, mektup, yazıt, ferman, fotoğraf.</p><p><b>İkinci el:</b> sonradan yazılan. Ders kitabı, belgesel, araştırma.</p><p>İkinci el kötü değildir ama dayandığı kanıta bakılır.</p>'),
@@ -34,8 +34,8 @@ B('tar', 5, 'Sahte Hitler günlükleri', 'Bir dergi milyonlar ödedi, sonra kâ�
   ['Taş üzerine yazılmış yazıtları inceleyen bilim hangisidir?', 'Epigrafi', 'Nümizmatik', 'Antropoloji', 'Coğrafya', 'Kitabe bilimi de denir.']
 ]);
 
-B('tar', 8, 'Yapay zekâ yanmış kitabı okudu', '2000 yıldır açılamayan parşömende ne yazıyordu?', [
-  sohbet('P: Vezüv patlayınca bir kütüphane kömür olmuş. açsan toz oluyor', 'V: o zaman bitti', 'P: 2023\'te bir öğrenci yapay zekâyla AÇMADAN okudu', 'R: ne yazıyormuş', 'P: ilk kelime: "mor"', 'R: Deep Purple 🤘'),
+B('tar', 8, 'Yapay zekâ yanmış kitabı okudu', '2000 yıldır açılamayan papirüs tomarında ne yazıyordu?', [
+  sohbet('P: Vezüv patlayınca bir kütüphane kömür olmuş. açsan toz oluyor', 'V: o zaman bitti', 'P: 2023\'te bir öğrenci yapay zekâyla AÇMADAN okudu', 'R: ne yazıyormuş', 'P: ilk kelime: "mor"', 'R: Deep Purple'),
   kart('Dijital tarihin sözlüğü', '<p><b>Sayısallaştırma:</b> eski belgeyi tarayıp dijitale çevirmek.<br><b>Doğuştan dijital veri:</b> baştan dijital olan. Tweet, e-posta.<br><b>Büyük veri:</b> elle okunamayacak kadar çok veri.<br><b>Veri madenciliği:</b> o yığında örüntü aramak.</p>'),
   kart('Yakın okuma, uzak okuma', '<p><b>Yakın:</b> bir metni satır satır, derinlemesine.<br><b>Uzak:</b> binlerce metni bilgisayarla tarayıp genel eğilimi görmek.</p><p>Yakın okuma tek şarkıyı kulaklıkla dinlemek, uzak okuma dinleme istatistiğine bakmaktır.</p>'),
   ayir('Doğuştan dijital mi?', { 'Doğuştan dijital': ['E-posta', 'Sosyal medya paylaşımı', 'Dijital fotoğraf'], 'Sayısallaştırılmış': ['Taranmış ferman', 'Telefonla çekilmiş eski gazete', 'Arşivde taranan harita'] }),
@@ -68,7 +68,7 @@ B('tar', 11, 'Kapısı çatıda olan şehir', 'Komşuya gitmek için neden damda
 ]);
 
 B('tar', 13, 'İki taraf da "ben kazandım" dedi', 'Kadeş Savaşı\'nı kim kazandı? Kime sorduğuna bağlı.', [
-  sohbet('P: Kadeş. Mısır ve Hitit. Ramses tapınak duvarlarına "EZDİM GEÇTİM" yazdırmış', 'V: kazanmış yani', 'P: Hitit kayıtları tam tersini söylüyor 😂', 'R: maç sonu iki takım taraftarı', 'P: sonunda barış yaptılar. bilinen en eski yazılı antlaşmalardan'),
+  sohbet('P: Kadeş. Mısır ve Hitit. Ramses tapınak duvarlarına "EZDİM GEÇTİM" yazdırmış', 'V: kazanmış yani', 'P: Hitit kayıtları tam tersini söylüyor', 'R: maç sonu iki takım taraftarı', 'P: sonunda barış yaptılar. bilinen en eski yazılı antlaşmalardan'),
   kart('Kim nasıl yönetiyordu?', '<p><b>Sümer:</b> şehir devletleri (site). Kral aynı zamanda din işlerinin başı.<br><b>Akad:</b> Sargon şehirleri birleştirdi: ilk imparatorluk, düzenli ordu.<br><b>Mısır:</b> firavun, tanrı-kral sayılır.<br><b>Hitit:</b> kralın yanında soylular meclisi <b>Pankuş</b> ve söz sahibi kraliçe <b>Tavananna</b>.</p>'),
   kart('Roma ve Asya Hunları', '<p><b>Roma:</b> krallık → cumhuriyet → imparatorluk. <b>Senato</b> etkili. Ordunun çekirdeği <b>lejyon</b>.</p><p><b>Asya Hun:</b> hükümdar yetkisini Tanrı\'dan alır (<b>kut</b>), devlet işleri <b>kurultay</b>da görüşülür. Ordu <b>onlu sistem</b>: 10, 100, 1000, 10 000.</p>'),
   tahmin('Mete Han askerlerini ıslık çalan okla nasıl eğitti?', 'Oku nereye giderse hepsi oraya atacaktı', 'Müzik dersi verdi', 'Okları saklattı', 'Çin kaynaklarının anlattığına göre okunu önce kendi atına çevirdi, atmayanı affetmedi. Sonunda ok babası Teoman\'a döndü ve kimse tereddüt etmedi.'),

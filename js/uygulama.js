@@ -10,28 +10,21 @@
   const hareketAz = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   /* ---------- Çizimler ---------- */
-  const YUZ = { R: ['Riff', '#d9241c', 'M8 20Q8 4 22 4T36 20V32H32V18Q22 14 12 18V32H8z'], V: ['Volta', '#1167d8', 'M8 18Q10 2 24 5Q38 4 36 18Q22 10 8 18z'], P: ['Piksel', '#178a34', 'M9 17Q12 5 22 6T35 17Q22 13 9 17z'], U: ['Usta', '#77675f', 'M7 17H40V13H35Q34 4 22 4T9 13z'] };
-  const yuz = k => `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 44Q4 35 14 35H30Q40 35 40 44z" fill="${YUZ[k][1]}"/><rect x="10" y="10" width="24" height="27" rx="8" fill="#ffd23c"/><circle cx="17" cy="23" r="2.2" fill="#1b1413"/><circle cx="27" cy="23" r="2.2" fill="#1b1413"/><path d="M16 29Q22 ${k === 'V' ? 35 : 32} 28 29" stroke="#1b1413" stroke-width="2" fill="none"/>${k === 'P' ? '<path d="M12.500 23a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0M22.500 23a4.500 4.500 0 1 0 9 0a4.500 4.500 0 1 0-9 0" fill="none" stroke="#1b1413" stroke-width="1.600"/>' : ''}${k === 'U' ? '<path d="M14 27Q22 23 30 27V31Q22 27 14 31z" fill="#e9e2dc"/>' : ''}<path d="${YUZ[k][2]}" fill="${{ R: '#3a1a10', V: '#7a3cc4', P: '#1b1413', U: '#d9241c' }[k]}"/></svg>`;
+  /* Ad, renk, simge: pena, baget, büyüteç, anahtar, mikrofon */
+  const YUZ = { R: ['Riff', '#c9281d', 'M12 14Q22 8 32 14Q33 26 22 36Q11 26 12 14z'], V: ['Volta', '#1c63c4', 'M10 12L30 34M34 12L14 34M8 10l5 5M36 10l-5 5'], P: ['Piksel', '#1b7a38', 'M19 10a9 9 0 1 0 .1 0M26 26l9 9'], U: ['Usta', '#5b646b', 'M13 33L27 19M25 9a8 8 0 1 0 10 10l-5 1l-4 -4z'], S: ['Solist', '#8a2f8f', 'M22 8a6 6 0 0 1 6 6v7a6 6 0 0 1-12 0v-7a6 6 0 0 1 6-6M12 21a10 10 0 0 0 20 0M22 31v6'] };
+  const yuz = k => `<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M5 0H44V39L39 44H0V5z" fill="${YUZ[k][1]}"/><path d="${YUZ[k][2]}" fill="${k === 'R' ? '#fff' : 'none'}" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const konusma = (k, m, ad) => `<div class="msj">${yuz(k)}<div><small>${ad || YUZ[k][0]}</small>${m}</div></div>`;
 
-  /* Tuğla araba: satır = [y, ilk sütun, son sütun, renk]; alttan yukarı dolar */
-  const TUGLA = [];
-  [[6, 7, 17, '#8f1511'], [6, 0, 3, '#2b2220'], [6, 21, 24, '#2b2220'], [5, 7, 17, '#d9241c'], [5, 0, 3, '#d9241c'], [5, 21, 24, '#d9241c'], [4, 0, 24, '#f4f0ea'], [3, 1, 23, '#d9241c'], [2, 6, 18, 'c'], [1, 7, 17, 'c'], [0, 8, 16, '#d9241c']].forEach(([y, a, b, r]) => {
-    for (let x = a; x < b; x += 2) { const w = Math.min(2, b - x), kenar = x === a || x + w >= b || x === 12; TUGLA.push([x, y, w, r === 'c' ? (kenar ? '#d9241c' : '#a7dcf5') : r]); }
-  });
   const garaj = () => {
-    const s = motor.say(), sira = x => 14 + Math.round((TUGLA.length - 14) * x / BOLUM.length), n = sira(s.tamam), boyali = sira(s.ogrenildi), krom = sira(s.kalici), G = 22, H = 19, x0 = 118, y0 = 92;
-    const t = TUGLA.map(([x, y, w, r], i) => {
-      const X = x0 + x * G, Y = y0 + y * H, W = w * G, d = i < n;
-      return d ? `<g fill="${i < boyali ? r : 'var(--astar)'}"><rect x="${X}" y="${Y}" width="${W - 1}" height="${H - 1}"/>${Array.from({ length: w }, (_, j) => `<rect x="${X + j * G + 5}" y="${Y - 4}" width="12" height="4"/>`).join('')}<path d="M${X} ${Y + H - 5}h${W - 1}v4h${1 - W}z" fill="#0003"/>${i >= 14 && i < krom ? `<path d="M${X} ${Y}h${W - 1}v4h${1 - W}z" fill="#dbe3e8"/><path d="M${X} ${Y + 4}h${W - 1}v3h${1 - W}z" fill="#7d8e9b"/>` : ''}</g>` : `<rect x="${X + 1}" y="${Y + 1}" width="${W - 3}" height="${H - 3}" fill="#0000000f" stroke="var(--hayalet)" stroke-width="1.500" stroke-dasharray="4 4"/>`;
-    }).join('');
-    const teker = cx => `<circle cx="${cx}" cy="222" r="36" fill="#1b1413"/><circle cx="${cx}" cy="222" r="20" fill="#cfc6bf"/>${[0, 60, 120].map(a => `<path d="M${cx - 19} 222h38" stroke="#6b605a" stroke-width="5" transform="rotate(${a} ${cx} 222)"/>`).join('')}<circle cx="${cx}" cy="222" r="6" fill="#d9241c"/>`;
-    return `<svg class="garaj" viewBox="0 0 780 262" style="--hayalet:light-dark(#8a6400,#c98a86);--astar:light-dark(#b3aaa3,#8b7f79)" role="img" aria-label="Tuğla araba: ${BOLUM.length} bölümün ${s.tamam} tanesi takıldı, ${s.ogrenildi} tanesi boyandı, ${s.kalici} tanesi krom">
-<path d="M0 252H780V262H0z" fill="var(--beton)"/>
-<g transform="translate(40 26) rotate(-8)"><path d="M14 0h9v78h-9z" fill="#7a4a24"/><path d="M10 -18h17v20h-17z" fill="#1b1413"/><path d="M18 60L-14 138L4 142L18 108L33 142L51 138z" fill="#1b1413"/><path d="M18 76L5 116L18 94L32 116z" fill="#f4f0ea"/><path d="M16 0v100M21 0v100" stroke="#e9e2dc" stroke-width="1"/></g>
-<g transform="translate(668 156)"><path d="M0 0h96v96H0z" fill="#1b1413"/><path d="M6 24h84v66H6z" fill="#4a3d38"/><circle cx="48" cy="57" r="27" fill="#1b1413"/><circle cx="48" cy="57" r="9" fill="#77675f"/><path d="M6 6h50v11H6z" fill="#d9b04a"/><circle cx="68" cy="12" r="4.500" fill="#fff"/><circle cx="82" cy="12" r="4.500" fill="#fff"/></g>
-<g transform="translate(662 34)" fill="none" stroke="#1b1413" stroke-width="5"><path d="M44 -14v-18M58 -14v-18"/><circle cx="14" cy="36" r="24"/><circle cx="86" cy="36" r="24"/><path stroke="#1167d8" d="M14 36L36 2H72L46 36zM36 2L46 36M86 36L70 -8h13M28 -4h16"/></g>
-${t}${teker(x0 + 5 * G)}${teker(x0 + 19 * G)}${n < 52 ? '' : `<path d="M${x0 + 24 * G - 12} ${y0 + 3.200 * H}h13v14h-13z" fill="#fff3b0"/>`}</svg>`;
+    const s = motor.say(), N = ARABA.N, sira = x => Math.round(N * (.14 + .86 * x / BOLUM.length));
+    return ARABA.ciz({ n: sira(s.tamam), boyali: s.ogrenildi ? sira(s.ogrenildi) : 0, krom: s.kalici ? sira(s.kalici) : 0, k: K.h.k, ad: `Tuğla spor otomobil: ${BOLUM.length} bölümün ${s.tamam} tanesi takıldı, ${s.ogrenildi} tanesi boyandı, ${s.kalici} tanesi krom` });
   };
+  /* Gösterge: biten bölüm sayısı devir saatinde */
+  const gosterge = n => {
+    const N = BOLUM.length, ac = v => -210 + 240 * v / N, nokta = (a, r) => [60 + r * Math.cos(a * Math.PI / 180), 60 + r * Math.sin(a * Math.PI / 180)].map(x => x.toFixed(1)).join(' ');
+    return `<svg class="ibre" viewBox="0 0 120 96" role="img" aria-label="${N} bölümün ${n} tanesi bitti"><path d="M${nokta(-210, 52)}A52 52 0 1 1 ${nokta(30, 52)}" fill="none" stroke="#565e65" stroke-width="3"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${nokta(ac(i * 8), 52)}L${nokta(ac(i * 8), i % 2 ? 46 : 42)}" stroke="${i > 6 ? '#ff5436' : '#eceeec'}" stroke-width="2.500"/>`).join('')}<path d="M${nokta(ac(n) + 180, 8)}L${nokta(ac(n), 40)}" stroke="#ff5436" stroke-width="3.500" stroke-linecap="round"/><circle cx="60" cy="60" r="5" fill="#eceeec"/><text x="60" y="91" text-anchor="middle" font-size="20" font-weight="800" fill="#eceeec">${n}/${N}</text></svg>`;
+  };
+  const temaUygula = () => { const r = document.documentElement; if (K.tema === 'sistem') r.removeAttribute('data-theme'); else r.dataset.theme = K.tema === 'acik' ? 'light' : 'dark'; }; temaUygula();
 
   /* ---------- Ana sayfa ---------- */
   const satir = (b, ders) => {
@@ -52,15 +45,17 @@ ${t}${teker(x0 + 5 * G)}${teker(x0 + 19 * G)}${n < 52 ? '' : `<path d="M${x0 + 2
     const h = okul.hafta(), s = motor.say(), biten = bitenler().length, kalan = K.k && bul(K.k.id);
     const buHafta = h && Object.keys(DERS).map(okul.simdi).filter(Boolean);
     const sirada = kalan || (buHafta || []).find(b => !K.b[b.id]) || BOLUM.find(b => !K.b[b.id]) || BOLUM[0];
-    S.innerHTML = `<header class="ust"><div class="ic"><div><h1>Garaj 9</h1>
-<p>Paslı Vites grubunun garajına hoş geldin. Bir bölüm yaklaşık 5 dakika: biraz dedikodu, biraz oyun, 5 soru. Her bölüm arabaya parça takar, öğrendikçe parçalar boyanır.</p>
+    S.innerHTML = `<header class="ust"><div class="ic"><div><h1>Garaj <span>9</span></h1>
+<p>Bir şasi, bir grup, ilk konser. Her bölüm yaklaşık 5 dakika sürer ve arabaya bir parça takar; öğrendikçe parçalar boyanır.</p>
 <div class="sira"><a class="dugme ana" href="#${sirada.id}">${kalan ? 'Kaldığın yerden: ' : biten ? 'Sıradaki: ' : 'Başla: '}${sirada.ad}</a><button type="button" id="rast">Rastgele dedikodu</button></div></div>${garaj()}</div></header>
-<div class="zemin"><div class="ic"><span><b>${biten}/${BOLUM.length}</b>bölüm takıldı</span><span><b>${s.ogrenildi}</b>öğrenildi</span><span><b>${s.kalici}</b>kalıcı</span><span class="sira"><button type="button" data-git="tamirhane">Tamirhane</button><button type="button" data-git="karne">Haftalık rapor</button><button type="button" data-git="yazili">Yazılılar</button><button type="button" data-git="okul">Okul ayarı</button><button type="button" data-git="yedek">Yedek</button></span></div></div>
+<div class="zemin"><div class="ic">${gosterge(biten)}<span><b>${s.ogrenildi}</b>öğrenildi</span><span><b>${s.kalici}</b>kalıcı</span><span class="sira"><button type="button" data-git="tamirhane">Tamirhane</button><button type="button" data-git="karne">Haftalık rapor</button><button type="button" data-git="yazili">Yazılılar</button><button type="button" data-git="okul">Okul ayarı</button><button type="button" id="tema">${K.tema === 'acik' ? 'Koyu tema' : 'Açık tema'}</button><button type="button" data-git="yedek">Yedek</button></span></div></div>
 ${bugunBolum()}
+${hikaye.ana()}
 ${yazili.anaBolum()}
 ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bunlar var</h2><div class="liste">${buHafta.map(b => satir(b, true)).join('')}</div><p style="margin:16px 0 0"><a class="dugme" href="#okul">Sınıfın başka konuda mı? Okul ayarı</a></p></div></section>` : ''}
 <section class="bant"><div class="ic"><h2 style="margin-bottom:18px">Tüm dersler</h2>${Object.values(DERS).map(d => `<details id="ders-${d.id}" ${ac === d.id ? 'open' : ''}><summary style="--r:${d.renk}"><span class="tugla">${d.ad[0]}</span><h3>${d.ad}<small>${d.alt}</small></h3><span>${d.b.filter(b => K.b[b.id]).length}/${d.b.length}</span></summary><div class="liste">${okul.sira(d.id).map(b => satir(b)).join('')}</div></details>`).join('')}</div></section>
-<footer class="bant" style="padding-top:0"><div class="ic"><p>1. dönem konuları, MEB'in 2026-2027 Anadolu Lisesi 9. sınıf taslak yıllık planlarına ve öğretim programlarına göre sıralandı. Öğretmenin sırası farklıysa <a href="#okul">okul ayarından</a> değiştir. Paslı Vites grubu hayalidir; "efsane" ya da "rivayet" denmeyen tarih ve bilim olayları gerçektir.</p><p>İlerlemen bu telefonda, bu tarayıcıda saklanır. ${biten && Date.now() - K.yt > 7 * 864e5 ? (K.yt ? 'Son yedeğin üzerinden bir haftadan fazla geçti.' : 'Henüz yedek almadın.') + ' <a href="#yedek">Yedek al</a>' : ''}</p></div></footer>`;
+<footer class="bant" style="padding-top:0"><div class="ic"><p>1. dönem konuları, MEB'in 2026-2027 Anadolu Lisesi 9. sınıf taslak yıllık planlarına ve öğretim programlarına göre sıralandı. Öğretmenin sırası farklıysa <a href="#okul">okul ayarından</a> değiştir. Paslı Vites grubu hayalidir. Her bölümün başındaki "Ne kadarı gerçek?" notu, gerçek olayı rivayetten ve kurgudan ayırır.</p><p>İlerlemen bu telefonda, bu tarayıcıda saklanır. ${biten && Date.now() - K.yt > 7 * 864e5 ? (K.yt ? 'Son yedeğin üzerinden bir haftadan fazla geçti.' : 'Henüz yedek almadın.') + ' <a href="#yedek">Yedek al</a>' : ''}</p></div></footer>`;
+    $('#tema').onclick = e => { K.tema = K.tema === 'acik' ? 'koyu' : 'acik'; kaydet(); temaUygula(); e.target.textContent = K.tema === 'acik' ? 'Koyu tema' : 'Açık tema'; };
     $('#rast').onclick = () => { const a = BOLUM.filter(b => !K.b[b.id]); location.hash = karis(a.length ? a : BOLUM)[0].id; };
     if (ac) $('#ders-' + ac)?.scrollIntoView();
   };
@@ -85,17 +80,16 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
   /* ---------- Adım türleri: (el, adım, hazır()) ---------- */
   const ADIM = {
     sohbet(el, a, hazir, b) {
-      el.innerHTML = `<h2>${b.ad}</h2><p class="giris">${b.merak}</p><div class="akis" aria-live="polite"></div>`;
+      el.innerHTML = `<h2>${b.ad}</h2><p class="giris">${b.merak}</p>${hikaye.gorev(b)}<div class="akis" aria-live="polite"></div>${hikaye.etiket(b)}`;
       const akis = $('.akis', el); let i = 0, z;
       const ekle = () => {
-        const [k, ...m] = a.m[i++].split(':'), d = document.createElement('div'); d.className = 'msj u';
-        d.innerHTML = yuz(k) + `<div><small>${YUZ[k][0]}</small>${m.join(':').trim()}</div>`; akis.append(d);
+        const [k, ...m] = a.m[i++].split(':'), d = document.createElement('div'); d.innerHTML = konusma(k, m.join(':').trim()); d.firstChild.classList.add('u'); akis.append(d);
         d.scrollIntoView({ block: 'nearest' });
         if (i < a.m.length) z = setTimeout(ekle, 1300); else hazir();
       };
       const hepsi = () => { clearTimeout(z); while (i < a.m.length) { ekle(); clearTimeout(z); } };
       hareketAz ? hepsi() : ekle();
-      el.onclick = () => { if (i < a.m.length) { clearTimeout(z); ekle(); } };
+      el.onclick = e => { if (!e.target.closest('.kaynak') && i < a.m.length) { clearTimeout(z); ekle(); } };
       return { gec: () => i < a.m.length ? (hepsi(), true) : false, kapat: () => clearTimeout(z) };
     },
     kart(el, a, hazir) { el.innerHTML = `<h2>${a.h}</h2>${a.x}`; hazir(); },
@@ -175,23 +169,24 @@ ${buHafta ? `<section class="bant hafta"><div class="ic"><h2>Bu hafta okulda bun
   };
   const sonuc = (b, p) => {
     const e = K.b[b.id], ilk = !e; K.b[b.id] = { i: e ? e.i : p, p: Math.max(p, e ? e.p : 0), n: (e ? e.n : 0) + 1, t: Date.now() }; K.k = null; const olay = motor.bolumBitti(b.id, ilk); if (ilk) rapor.bitti(b.id); kaydet();
-    const d = okul.sira(b.d), s = d[d.indexOf(b) + 1] || BOLUM.find(x => !K.b[x.id]) || b, dr = motor.durum(b.id);
-    S.innerHTML = `<div class="metin sonuc"><h2>${p === 5 ? 'Tam isabet!' : p >= 3 ? 'Parça takıldı' : 'Takıldı, ama vida gevşek'}</h2><p class="puan">${p}/5</p><p>${p === 5 ? 'Grup senin için çaldı.' : p >= 3 ? 'Yanlışların tamirhanede farklı sorularla geri gelecek.' : 'Bir kez daha oynarsan oturur. Kötü bir şey değil, prova böyle olur.'}</p>${garaj()}<p>${ilk ? 'Arabaya yeni parça eklendi.' : 'Bu parça zaten takılıydı, en iyi puanın ' + K.b[b.id].p + '/5.'} ${olay ? 'Yazılı bölümünde çözdüğün soru da sayıldı: parça boyandı.' : dr.ad !== 'tamam' ? '' : dr.kontrol ? 'Boyanması için bir kontrol sorusu kaldı.' : 'Yarın tamirhanede yeniden gelecek; doğru yaptıkça boyanır.'}</p><div class="sira">${dr.kontrol ? `<a class="dugme ana" href="#tamir-${b.id}">Boya: 1 soru</a>` : ''}<a class="dugme ${dr.kontrol ? '' : 'ana'}" href="#${s.id}">Sıradaki: ${s.ad}</a>${p < 5 ? '<button type="button" id="bir">Bir daha oyna</button>' : ''}<button type="button" data-git="karne">Haftalık rapor</button><button type="button" data-git="">Garaja dön</button></div></div>`;
+    const d = okul.sira(b.d), s = d[d.indexOf(b) + 1] || BOLUM.find(x => !K.b[x.id]) || b, dr = motor.durum(b.id), yeni = hikaye.yeniPerde();
+    S.innerHTML = `<div class="metin sonuc"><h2>${p === 5 ? 'Tam isabet!' : p >= 3 ? 'Parça takıldı' : 'Takıldı, ama vida gevşek'}</h2><p class="puan">${p}/5</p>${p === 5 ? '' : `<p>${p >= 3 ? 'Yanlışların tamirhanede farklı sorularla geri gelecek.' : 'Bir kez daha oynarsan oturur. Prova böyle olur.'}</p>`}${garaj()}<p>${ilk ? 'Arabaya yeni parça eklendi.' : 'Bu parça zaten takılıydı, en iyi puanın ' + K.b[b.id].p + '/5.'} ${olay ? 'Yazılı bölümünde çözdüğün soru da sayıldı: parça boyandı.' : dr.ad !== 'tamam' ? '' : dr.kontrol ? 'Boyanması için bir kontrol sorusu kaldı.' : 'Yarın tamirhanede yeniden gelecek; doğru yaptıkça boyanır.'}</p>${hikaye.bolumSonu(b)}<div class="sira">${yeni ? `<a class="dugme ${dr.kontrol ? '' : 'ana'}" href="#perde-${yeni}">Yeni sahne: ${PERDE[yeni - 1].ad}</a>` : ''}${dr.kontrol ? `<a class="dugme ana" href="#tamir-${b.id}">Boya: 1 soru</a>` : ''}<a class="dugme ${dr.kontrol || yeni ? '' : 'ana'}" href="#${s.id}">Sıradaki: ${s.ad}</a>${p < 5 ? '<button type="button" id="bir">Bir daha oyna</button>' : ''}<button type="button" data-git="karne">Haftalık rapor</button><button type="button" data-git="">Garaja dön</button></div></div>`;
     scrollTo(0, 0); if (p === 5) Ses.riff(); else Ses.dogru();
-    const t = $('#bir'); if (t) t.onclick = () => oynat(b);
+    hikaye.dinle($('.sonuc')); const t = $('#bir'); if (t) t.onclick = () => oynat(b);
   };
 
-  const yazili = YAZILI({ S, $, K: () => K, kaydet, karis, bul, cerceve, get motor() { return motor; }, get rapor() { return rapor; }, degistir: y => { K = y; rapor.hazirla(); motor.hazirla(); Ses.kapat(K.sessiz); kaydet(); } });
+  const yazili = YAZILI({ S, $, K: () => K, kaydet, karis, bul, cerceve, get motor() { return motor; }, get rapor() { return rapor; }, degistir: y => { K = y; hikaye.hazirla(); rapor.hazirla(); motor.hazirla(); Ses.kapat(K.sessiz); temaUygula(); kaydet(); } });
   const okul = OKUL({ S, $, K: () => K, kaydet, yazili, get motor() { return motor; } });
   const motor = MOTOR({ K: () => K, kalan: yazili.kalan, okul, sinavGorev: yazili.sinavGorev, sinavYapildi: yazili.sinavYapildi, sinavGecerli: yazili.sinavGecerli });
   const rapor = RAPOR({ S, $, K: () => K, bul, motor });
   const tamirhane = TAMIRHANE({ S, $, K: () => K, kaydet, bul, cerceve, secmeli, motor, rapor, arac: yazili.arac, garaj });
-  rapor.hazirla(); motor.hazirla();
+  const hikaye = HIKAYE({ S, $, K: () => K, kaydet, bul, konusma, garaj });
+  hikaye.hazirla(); rapor.hazirla(); motor.hazirla();
 
   /* ---------- Yönlendirme ---------- */
   const yonlen = () => {
     acik?.(); acik = null; yazili.durdur(); const h = location.hash.slice(1), b = bul(h); scrollTo(0, 0);
-    if (b) oynat(b); else if (h === 'tamir' || h === 'tekrar') tamirhane.gunluk(); else if (h === 'tamirhane') tamirhane.sayfa(); else if (h.startsWith('tamir-')) tamirhane.konu(h.slice(6)); else if (h === 'karne' || h === 'rapor') rapor.sayfa(); else if (h === 'okul') okul.sayfa(); else if (h === 'yedek') yazili.yedek(); else if (h.split('-')[0] === 'yazili') yazili.ac(h); else anaSayfa(DERS[h] ? h : '');
+    if (b) oynat(b); else if (h === 'tamir' || h === 'tekrar') tamirhane.gunluk(); else if (h === 'tamirhane') tamirhane.sayfa(); else if (h.startsWith('tamir-')) tamirhane.konu(h.slice(6)); else if (h === 'karne' || h === 'rapor') rapor.sayfa(); else if (h === 'okul') okul.sayfa(); else if (h === 'hikaye') hikaye.sayfa(); else if (h.startsWith('perde-')) hikaye.perde(+h.slice(6)); else if (h.startsWith('karar-')) hikaye.kararSayfa(h.slice(6)); else if (h === 'yedek') yazili.yedek(); else if (h.split('-')[0] === 'yazili') yazili.ac(h); else anaSayfa(DERS[h] ? h : '');
   };
   S.addEventListener('click', e => { const g = e.target.closest('[data-git]'); if (!g) return; if (location.hash.slice(1) === g.dataset.git) yonlen(); else location.hash = g.dataset.git; });
   S.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.hash === location.hash) { e.preventDefault(); yonlen(); } });

@@ -1,7 +1,7 @@
 ders('biy', 'Biyoloji', '#1f9d3a', 'Yaşam, moleküller, enzimler');
 
 B('biy', 1, 'Ellerini yıka dedi, deli dediler', 'Hayat kurtaran bir doktor neden alay konusu oldu?', [
-  sohbet('P: 1847, Viyana. Doktor Semmelweis "ellerinizi yıkayın" diyor', 'V: normal?', 'P: o zaman değil. mikrop bilinmiyor. meslektaşları hakaret sayıyor', 'R: haklı mıymış', 'P: ölümler çakılmış. ama o hayattayken kabul edilmedi 😔'),
+  sohbet('P: 1847, Viyana. Doktor Semmelweis "ellerinizi yıkayın" diyor', 'V: normal?', 'P: o zaman değil. mikrop bilinmiyor. meslektaşları hakaret sayıyor', 'R: haklı mıymış', 'P: ölümler çakılmış. ama o hayattayken kabul edilmedi'),
   kart('Dönüm noktaları', '<p><b>Akşemseddin</b> (15. yy): hastalıkların gözle görülmeyen "tohumlarla" bulaştığını yazdı.<br><b>Jenner</b> (1796): çiçek aşısı.<br><b>Mendel</b>: bezelyelerle kalıtım.<br><b>Fleming</b> (1928): penisilin.<br><b>1953</b>: DNA\'nın çift sarmal yapısı.<br><b>2003</b>: İnsan Genom Projesi.<br><b>CRISPR</b>: gen makası.</p>'),
   tahmin('Fleming penisilini nasıl buldu?', 'Kirlenmiş bir kaba bakarken', 'Rüyasında görerek', 'Hastasından isteyerek', 'Tatilden döndüğünde bir kapta küf vardı ve küfün çevresinde bakteri yaşamıyordu. Çöpe atmak yerine "neden?" dedi.'),
   sirala('Zaman sırası', ['Akşemseddin', 'Jenner: çiçek aşısı', 'Fleming: penisilin', 'DNA\'nın yapısı', 'İnsan Genom Projesi']),

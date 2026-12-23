@@ -1,7 +1,7 @@
 ders('mat', 'Matematik', '#e3262e', 'Sayılar, fonksiyonlar, üçgenler');
 
 B('mat', 1, 'Amfiyi 11\'e getiren sayılar', 'Ses 10 desibel artınca güç neden 10 katına çıkıyor?', [
-  sohbet('R: Usta amfiyi "azıcık" açtım, komşu polisi aradı', 'V: kaç desibel açtın', 'R: 30 daha. 30 az değil mi?', 'P: 30 desibel = 10 kat, sonra 10 kat, sonra 10 kat daha', 'V: yani 1000 kat güç 💀'),
+  sohbet('R: Usta amfiyi "azıcık" açtım, komşu polisi aradı', 'V: kaç desibel açtın', 'R: 30 daha. 30 az değil mi?', 'P: 30 desibel = 10 kat, sonra 10 kat, sonra 10 kat daha', 'V: yani 1000 kat güç'),
   kart('Üs, tekrar eden çarpmanın kısa yolu', '<p class="f">10 · 10 · 10 = 10<sup>3</sup></p><p>Taban <b>neyi</b> çarptığını, üs <b>kaç kere</b> çarptığını söyler. Riff\'in amfisi 10<sup>3</sup> = 1000 kat güç verdi.</p>'),
   tahmin('2<sup>3</sup> · 2<sup>4</sup> kaç tane 2\'nin çarpımıdır?', '7', '12', '1', 'Üç tane 2 ile dört tane 2 yan yana geldi: toplam 7 tane. Taban aynıysa çarpmada üsler <b>toplanır</b>.'),
   kart('Dört kural, hepsi aynı mantık', '<p class="f">a<sup>m</sup> · a<sup>n</sup> = a<sup>m+n</sup></p><p class="f">a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup></p><p class="f">(a<sup>m</sup>)<sup>n</sup> = a<sup>m·n</sup></p><p class="f">a<sup>−n</sup> = 1 / a<sup>n</sup></p><p>Bir de a<sup>0</sup> = 1 (a ≠ 0). Eksi üs sayıyı negatif yapmaz, <b>ters çevirir</b>.</p>'),
@@ -49,7 +49,7 @@ B('mat', 3, 'Konser alanına kim girebilir?', 'Bir parantez işareti seni kapıd
 ]);
 
 B('mat', 5, 'Sayı ailesinin sırrı: denize atılan adam', 'Bir sayıyı keşfettiği için cezalandırılan biri olabilir mi?', [
-  sohbet('P: Pisagorcuları duydunuz mu. her şeyin temelinde sayı var diyen, kurallı ve kapalı bir topluluk', 'V: metal grubu ismi gibi', 'P: "her şey kesirle yazılır" diyorlardı. Hippasos çıkıp √2 yazılamaz demiş', 'R: ee?', 'P: efsaneye göre denizde boğulmuş 🌊', 'U: efsane kısmı kesin değil ama √2 kısmı kesin'),
+  sohbet('P: Pisagorcuları duydunuz mu. her şeyin temelinde sayı var diyen, kurallı ve kapalı bir topluluk', 'V: metal grubu ismi gibi', 'P: "her şey kesirle yazılır" diyorlardı. Hippasos çıkıp √2 yazılamaz demiş', 'R: ee?', 'P: efsaneye göre denizde boğulmuş', 'U: efsane kısmı kesin değil ama √2 kısmı kesin'),
   kart('Aile ağacı', '<p><b>ℕ</b> doğal: 0, 1, 2, 3…</p><p><b>ℤ</b> tam: …−2, −1, 0, 1, 2…</p><p><b>ℚ</b> rasyonel: a/b diye yazılanlar. 0,75 ve 0,333… de burada.</p><p><b>ℚ′</b> irrasyonel: kesir olamayanlar. √2, π</p><p><b>ℝ</b> gerçek: hepsi.</p><p class="f">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</p>'),
   ayir('Rasyonel mi, irrasyonel mi?', { 'Rasyonel': ['0,333…', '√16', '−7', '2/9'], 'İrrasyonel': ['√2', 'π', '√5'] }),
   kart('Kapalılık: işlem seni evden atıyor mu?', '<p>İki doğal sayıyı topla: yine doğal. ℕ toplamaya göre <b>kapalı</b>.</p><p>Ama 3 − 5 = −2 doğal değil. ℕ çıkarmaya göre kapalı <b>değil</b>.</p><p>Garajdan dışarı çıkıyorsan kapı açık demektir.</p>'),
@@ -96,7 +96,7 @@ B('mat', 8, 'Rampa tasarla: doğrusal fonksiyon', 'Bir bisiklet rampasını iki 
   ['g(x) = 2x − 8 hangi aralıkta pozitiftir?', 'x > 4', 'x < 4', 'x > −8', 'Her yerde', 'Sıfırı 4. Fonksiyon artan olduğu için 4\'ün sağında pozitif.']
 ]);
 
-B('mat', 10, 'Flying V gitarın matematiği', 'V şeklindeki o efsane gitar hangi fonksiyonun grafiği?', [
+B('mat', 10, 'Flying V gitarın matematiği', 'V şeklindeki ünlü gitar hangi fonksiyonun grafiği?', [
   sohbet('R: bakın yeni gitarım. Flying V', 'P: o mutlak değer fonksiyonu', 'R: hayır GİTAR', 'P: |x|. ters çevir bak'),
   kart('Mutlak değer: uzaklık', '<p>|−5| = 5, |5| = 5. Sıfıra uzaklık eksi olmaz.</p><p>f(x) = |x| grafiği iki doğrunun birleşimi:</p><p class="f">x ≥ 0 ise x<br>x &lt; 0 ise −x</p><p>Buna <b>parçalı gösterim</b> denir. Doğrunun yere giren yarısını yukarı katlamışsın gibi.</p>'),
   oyun('mutlak', 'V\'yi yerine oturt', 'Kesik çizgili V\'nin üstüne otur. r sağa-sola, k yukarı-aşağı, a açıklık ve yön.', { a: -1, r: 2, k: 3 }),

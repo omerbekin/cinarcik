@@ -2,13 +2,14 @@
    b: bölüm sonuçları · y: yanlış sorular · k: kalınan yer · sessiz
    v: sürüm · yz: yazılı hazırlığı · yt: son yedek zamanı
    o: konu kayıtları (ayrıntı: motor.js) · gn: bugünün görevleri · tm: son tamirhane günü
+   h: hikâye kararları (hikaye.js) · tema: koyu, acik, sistem
    ok: okul ayarı (okul.js) · gl: günlük kayıt, gb: başladığı gün (rapor.js)
    İlk açılışta eski kaydın kopyası garaj9_v1 anahtarına alınır ve bir daha değişmez. */
 const KAYIT = {
   ANAHTAR: 'garaj9', ESKI: 'garaj9_v1', ONCEKI: 'garaj9_onceki', BOZUK: 'garaj9_bozuk',
   oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   yaz(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
-  bos: () => ({ v: 2, b: {}, y: [], k: null, sessiz: false, yt: 0, o: {}, gn: null, tm: { t: 0, n: 0, d: 0 }, ok: {}, gl: {}, gb: 0, yz: { tarih: {}, konu: {}, s: {}, g: {}, d: [], a: null } }),
+  bos: () => ({ v: 2, b: {}, y: [], k: null, sessiz: false, yt: 0, o: {}, gn: null, tm: { t: 0, n: 0, d: 0 }, ok: {}, gl: {}, gb: 0, h: { k: {}, g: 0 }, tema: 'koyu', yz: { tarih: {}, konu: {}, s: {}, g: {}, d: [], a: null } }),
   /* Dışarıdan gelen her veri buradan geçer: biçimi bozuk olan atılır, gerisi korunur */
   temizle(x) {
     const K = KAYIT.bos(), nes = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, sayi = (n, a, b) => Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : a;
@@ -29,6 +30,8 @@ const KAYIT = {
     const ders = /^[a-z]{3}$/, ikili = o => Object.fromEntries(Object.entries(nes(o)).filter(([d, l]) => ders.test(d) && Array.isArray(l) && l[0] > 0).map(([d, l]) => { const n = tam(l[0], 1, 9999); return [d, [n, sayi(l[1], 0, n * 10)]]; }));
     Object.entries(nes(x.ok)).forEach(([d, a]) => { if (!ders.test(d) || !a || typeof a !== 'object') return; const uyar = id => typeof id === 'string' && kimlik.test(id) && id.startsWith(d + '-'); K.ok[d] = { s: Array.isArray(a.s) ? [...new Set(a.s.filter(uyar))] : [], b: a.b === 'son' || uyar(a.b) ? a.b : '', t: tam(a.t, 0, GUN) }; });
     K.gb = tam(x.gb, 0, GUN);
+    Object.entries(nes(nes(x.h).k)).forEach(([k, v]) => { if (/^[a-z]{3,10}$/.test(k) && [0, 1, 2].includes(v)) K.h.k[k] = v; });
+    K.h.g = tam(nes(x.h).g, 0, 9); if (/^(acik|sistem)$/.test(x.tema)) K.tema = x.tema;
     Object.entries(nes(x.gl)).forEach(([g, r]) => {
       if (!/^\d{5}$/.test(g) || !r || typeof r !== 'object') return; const y = {};
       Object.entries(nes(r.y)).forEach(([t, l]) => { if (/^[krioy]$/.test(t)) y[t] = Object.fromEntries(Object.entries(nes(l)).filter(([d, n]) => ders.test(d) && n > 0).map(([d, n]) => [d, tam(n, 1, 9999)])); });

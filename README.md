@@ -11,6 +11,9 @@
 - `data/ogren/konular.js`: bölümlerin gerçek konu adı; okul ayarı ve rapor bunu yazar.
 - `data/ogren/turler.js`: her yanlış şıkkın türü (kavram, kural, işlem, eksik okuma, yorum). Haftalık rapor bunları sayar; şık değişirse harfi de değiştirilir.
 - `js/okul.js`: okul ayarı (sınıfın bulunduğu konu, öğretmenin sırası, sınav tarihi). `js/rapor.js`: haftalık rapor. Otomatik puanlanan sorular ile öğrencinin kendi puanladıkları ayrı tutulur. Günlük kayıt 120 gün saklanır.
+- `data/hikaye/etiket.js`: bölümlerdeki iddialar, gerçek mi rivayet mi, kaynak notuyla. Yeni bir tarih ya da bilim olayı eklenirse buraya da satır eklenir.
+- `data/hikaye/sezon1.js`: 1. sezonun görevleri, kararları ve perdeleri. Perdeler biten bölüm sayısıyla açılır; hiçbir karar bölüm kapatmaz. Karar ve şık sırası değişirse kayıtlı seçimler kayar.
+- `js/hikaye.js`: hikâye ekranları ve konser afişi. `js/araba.js`: tuğla otomobil; motor, jant, lastik, logo ve sponsor kararları çizime yansır.
 - `js/oyunlar.js`: simülasyonlar, `js/ses.js`: gitar sesi, `js/kayit.js`: kayıt ve yedek, `js/yazili.js`: yazılı ekranları, `js/uygulama.js`: sayfalar.
 - İlerleme yalnızca tarayıcıda, `garaj9` anahtarıyla saklanır; hiçbir yere gönderilmez. Bölüm kimlikleri (`mat-1` gibi) değişirse kayıt kaybolur.
 - Sınav tarihleri `js/yazili.js` içindeki `TAKVIM` nesnesindedir (MEB duyurusu, 22 Aralık 2026).

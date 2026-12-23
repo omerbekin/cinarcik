@@ -5,7 +5,7 @@ B('kim', 1, 'Garajdaki kimya laboratuvarı', 'Bugün evden çıkmadan kaç kimya
   kart('Kimya nedir?', '<p>Maddenin <b>yapısını, özelliklerini, değişimini</b> ve bu sırada olan enerji alışverişini inceler.</p><p>Garajda: motor yağı, pas, akü, boya, lastik, temizleyici. Hepsi kimya.</p>'),
   kart('Alt disiplinler', '<p><b>Organik:</b> karbon bileşikleri (ilaç, plastik)<br><b>Anorganik:</b> metaller, mineraller, tuzlar<br><b>Analitik:</b> içinde ne var, ne kadar?<br><b>Fizikokimya:</b> enerji, hız<br><b>Biyokimya:</b> canlıdaki tepkimeler</p><p>Ayrıca polimer kimyası, endüstriyel kimya…</p>'),
   esle('Hangi alt disiplin?', [['Kandaki şeker miktarını ölçmek', 'Analitik kimya'], ['Lastik için kauçuk zinciri', 'Polimer kimyası'], ['Hücredeki enzim', 'Biyokimya'], ['Tepkimenin enerjisi', 'Fizikokimya']]),
-  kart('Bizden iki efsane', '<p><b>Aziz Sancar:</b> Savur\'da doğdu. Hücrenin bozulan DNA\'yı nasıl onardığını çözdü, <b>2015 Nobel Kimya Ödülü</b>nü paylaştı.</p><p><b>Oktay Sinanoğlu:</b> Kuantum kimyası çalıştı, çok genç yaşta Yale\'de profesör oldu.</p>'),
+  kart('Bizden iki bilim insanı', '<p><b>Aziz Sancar:</b> Savur\'da doğdu. Hücrenin bozulan DNA\'yı nasıl onardığını çözdü, <b>2015 Nobel Kimya Ödülü</b>nü paylaştı.</p><p><b>Oktay Sinanoğlu:</b> Kuantum kimyası çalıştı, çok genç yaşta Yale\'de profesör oldu.</p>'),
   tahmin('"İçinde hiç kimyasal yok" yazan ürün doğru mu söylüyor?', 'Hayır', 'Evet', null, 'Su bile kimyasal maddedir. Bu bir reklam cümlesi, bilim cümlesi değil.'),
   ozet('Kimya: maddenin yapısı ve değişimi.', 'Analitik: ne var, ne kadar?', 'Aziz Sancar: DNA onarımı, 2015 Nobel.')
 ], [
@@ -64,7 +64,7 @@ B('kim', 5, 'Elektron oteli', 'Elektronlar neden en ucuz odadan başlıyor?', [
 ]);
 
 B('kim', 8, 'Mendeleyev\'in boş bıraktığı koltuklar', 'Henüz bulunmamış elementlerin özelliklerini nasıl bildi?', [
-  sohbet('P: Mendeleyev tabloyu yaparken boşluk bırakmış', 'R: unutmuş mu', 'P: hayır. "buraya biri gelecek, yoğunluğu şu olacak" demiş', 'V: geldi mi', 'P: galyum, 1875. germanyum, 1886. neredeyse dediği gibi 🤯'),
+  sohbet('P: Mendeleyev tabloyu yaparken boşluk bırakmış', 'R: unutmuş mu', 'P: hayır. "buraya biri gelecek, yoğunluğu şu olacak" demiş', 'V: geldi mi', 'P: galyum, 1875. germanyum, 1886. neredeyse dediği gibi'),
   kart('Tablonun adresi', '<p><b>Periyot</b> (yatay sıra): en büyük baş kuantum sayısı, yani katman sayısı. 7 tane.</p><p><b>Grup</b> (dikey sütun): benzer kimyasal özellik. 18 tane.</p><p>Aynı gruptakiler akraba gibidir: <b>valans</b> (son katman) elektronları benzer.</p>'),
   kart('Adres bulma', '<p>Na: 1s² 2s² 2p⁶ <b>3s¹</b></p><p>En büyük sayı 3 → <b>3. periyot</b>. s¹ → <b>1. grup</b>.</p><p>Cl: … <b>3s² 3p⁵</b> → 3. periyot, valans 7 → <b>17. grup</b>.</p><p>s ile bitiyorsa grup = s\'deki elektron (He hariç). p ile bitiyorsa grup = 10 + valans elektron.</p>'),
   tahmin('1s² 2s² 2p⁴ dizilimli element nerede?', '2. periyot, 16. grup', '2. periyot, 4. grup', '4. periyot, 2. grup', 'En büyük n = 2. Valans 2 + 4 = 6, grup 16. Bu oksijen.'),
@@ -80,7 +80,7 @@ B('kim', 8, 'Mendeleyev\'in boş bıraktığı koltuklar', 'Henüz bulunmamış 
 ]);
 
 B('kim', 9, 'Elektron kavgası: kim çekiyor kim veriyor?', 'Periyodik tabloda en açgözlü element kim?', [
-  sohbet('P: flor var ya, tablonun en açgözlüsü', 'V: elektron görünce dayanamıyor', 'R: fransiyum tam tersi. "al abi senin olsun"', 'P: ikisi bir araya gelse çok şiddetli tepkime beklenir. ama fransiyum o kadar az ve kısa ömürlü ki kimse deneyemedi'),
+  sohbet('P: flor var ya, tablonun en açgözlüsü', 'V: elektron görünce dayanamıyor', 'R: fransiyum tam tersi. "al, senin olsun"', 'P: ikisi bir araya gelse çok şiddetli tepkime beklenir. ama fransiyum o kadar az ve kısa ömürlü ki kimse deneyemedi'),
   kart('İyon nasıl oluşur?', '<p>Atomlar kararlı (dolu) bir son katman ister.</p><p>Metal elektron <b>verir</b> → pozitif: <b>katyon</b>. Na → Na⁺</p><p>Ametal elektron <b>alır</b> → negatif: <b>anyon</b>. Cl → Cl⁻</p><p>Elektron sayısı ve dizilimi aynı olanlar <b>izoelektronik</b>: Na⁺, Ne, F⁻ (hepsi 10).</p>'),
   oyun('tablo', 'Tabloyu boya', 'Özelliği seç, renklere bak. Hangi köşe koyulaşıyor? Hedef: <b>elektronegatifliği en yüksek</b> elemente dokun.'),
   kart('Üç özellik, tek mantık', '<p><b>Atom yarıçapı:</b> sağa doğru küçülür, aşağı doğru büyür.</p><p><b>İyonlaşma enerjisi</b> (elektron koparma bedeli): sağa genelde artar, aşağı azalır.</p><p><b>Elektronegatiflik</b> (bağdaki elektronu çekme gücü): sağa artar, aşağı azalır.</p><p>Neden? Sağa gidince proton artar, çekim güçlenir. Aşağı inince katman artar, çekim zayıflar.</p>'),
@@ -96,7 +96,7 @@ B('kim', 9, 'Elektron kavgası: kim çekiyor kim veriyor?', 'Periyodik tabloda e
 ]);
 
 B('kim', 12, 'Metal neden metaldir?', 'Gitar teli bükülüyor da tuz kristali niye çatır diye kırılıyor?', [
-  sohbet('R: tel büküldü, kırılmadı', 'V: tuz kayasına çekiçle vurdum, dağıldı', 'P: metalde elektronlar özgür. tuzda iyonlar yer değiştirince kavga çıkıyor', 'U: metal her zaman kazanır 🤘'),
+  sohbet('R: tel büküldü, kırılmadı', 'V: tuz kayasına çekiçle vurdum, dağıldı', 'P: metalde elektronlar özgür. tuzda iyonlar yer değiştirince kavga çıkıyor', 'U: metal her zaman kazanır'),
   kart('Metalik bağ: elektron denizi', '<p>Metal atomları valans elektronlarını ortaya bırakır. Pozitif iyonlar bu <b>serbest elektron denizinde</b> durur. Bağ: iyonlar ile deniz arasındaki çekim.</p><p>Sonuç: elektrik iletir, ısı iletir, parlar, dövülür, tel olur.</p><p>Serbest elektron ve iyon yükü arttıkça bağ güçlenir: Na &lt; Mg &lt; Al.</p>'),
   kart('İyonik bağ: al-ver', '<p>Metal elektron verir, ametal alır. Zıt yükler birbirine yapışır.</p><p class="f">Na⁺ + Cl⁻ → NaCl</p><p>Katıyken elektrik <b>iletmez</b> (iyonlar kilitli). Eriyince ya da suda çözününce <b>iletir</b>. Erime noktası yüksek, kırılgan.</p>'),
   tahmin('Tuz kristaline çekiç vurunca neden kırılır?', 'Aynı yükler yan yana gelip itişir', 'Elektronlar uçar', 'Atomlar yok olur', 'Tabaka kayınca + ile + karşı karşıya gelir. Metalde ise elektron denizi araya girip yumuşatır.'),

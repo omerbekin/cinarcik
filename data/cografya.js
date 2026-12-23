@@ -1,7 +1,7 @@
 ders('cog', 'Coğrafya', '#00897b', 'Haritalar, hava, iklim');
 
 B('cog', 1, 'Sopayla dünyayı ölçen adam', 'Bir sopa, bir gölge ve dünyanın çevresi. Nasıl?', [
-  sohbet('P: Eratosthenes, MÖ 3. yy. bir kuyuda gölge yok, başka şehirde var', 'V: ee', 'P: iki gölge farkından dünyanın çevresini hesaplamış. gerçeğe çok yakın', 'R: uydusuz, telefonsuz. sopayla.', 'V: ben navigasyonla kayboluyorum'),
+  sohbet('P: Eratosthenes, MÖ 3. yy. bir kuyuda gölge yok, başka şehirde var', 'V: ee', 'P: iki gölge farkından dünyanın çevresini hesaplamış. yöntemi doğru, sonucu da büyük olasılıkla yakın', 'R: uydusuz, telefonsuz. sopayla.', 'V: ben navigasyonla kayboluyorum'),
   kart('Coğrafya neyi sorar?', '<p><b>Nerede? Neden orada? Ne etkisi var?</b></p><p>Konusu: doğal ortam, insan ve <b>ikisinin karşılıklı etkileşimi</b>.</p>'),
   kart('İki ana kol', '<p><b>Fiziki:</b> jeomorfoloji (yer şekli), klimatoloji (iklim), hidrografya (sular), biyocoğrafya (canlılar), toprak.</p><p><b>Beşerî ve ekonomik:</b> nüfus, yerleşme, tarım, sanayi, ulaşım, turizm.</p>'),
   ayir('Fiziki mi beşerî mi?', { 'Fiziki': ['Dağ oluşumu', 'Akarsular', 'İklim'], 'Beşerî': ['Nüfus artışı', 'Kentler', 'Ticaret yolları'] }),
@@ -99,8 +99,8 @@ B('cog', 11, 'İklimi kim yönetiyor?', 'Aynı enlemde Trabzon ve Ankara: biri �
   ['Mevsim değişimine göre yön değiştiren rüzgâr hangisidir?', 'Muson', 'Alize', 'Batı rüzgârı', 'Poyraz', 'Yazın denizden karaya, kışın karadan denize.']
 ]);
 
-B('cog', 15, 'Metallica Antarktika\'da', 'Buzun ortasında amfisiz konser. Peki orada iklim nasıl?', [
-  sohbet('R: Metallica 2013\'te Antarktika\'da çaldı!!', 'P: evet. amfi yok, seyirciler kulaklıkla dinledi. çevreyi rahatsız etmemek için', 'V: penguenler?', 'P: 1 yılda 7 kıtada çalan ilk grup oldular', 'V: soğukta tel kopmuyor mu'),
+B('cog', 15, 'Metallica Antarktika\'da', 'Buzun ortasında hoparlörsüz konser. Peki orada iklim nasıl?', [
+  sohbet('R: Metallica 2013\'te Antarktika\'da çaldı!!', 'P: evet. dışarı ses veren hoparlör yok, seyirciler kulaklıkla dinledi. çevreyi rahatsız etmemek için', 'V: penguenler?', 'P: 1 yılda 7 kıtada çalan ilk grup oldular', 'V: soğukta tel kopmuyor mu'),
   kart('Dünya turu', '<p><b>Ekvatoral:</b> her gün sıcak ve yağmurlu. Amazon.<br><b>Savan:</b> yaz yağışlı, kış kurak. Zürafa.<br><b>Muson:</b> yaz sel, kış kurak. Hindistan.<br><b>Çöl:</b> yağış yok, gece-gündüz farkı dev.<br><b>Akdeniz:</b> yaz kurak, kış ılık yağışlı. Maki.<br><b>Okyanusal (ılıman):</b> her mevsim yağışlı. Londra.<br><b>Karasal:</b> kış sert, yaz sıcak.<br><b>Tundra, kutup:</b> soğuk.</p>'),
   oyun('iklim', 'Grafikten şehri tanı', 'Çubuk yağış, çizgi sıcaklık. Hangi şehir? Dört şehri de bil.'),
   kart('Türkiye\'de üç büyük', '<p><b>Akdeniz:</b> en çok yağış kışın. Maki.<br><b>Karadeniz:</b> her mevsim yağışlı, en çok sonbahar. Orman.<br><b>Karasal:</b> İç ve Doğu. Yağış ilkbaharda (Doğu\'nun yükseklerinde yaz başı). Bozkır.</p>'),
@@ -116,7 +116,7 @@ B('cog', 15, 'Metallica Antarktika\'da', 'Buzun ortasında amfisiz konser. Peki 
 ]);
 
 B('cog', 17, 'Yazı olmayan yıl ve Frankenstein', 'Bir yanardağ nasıl korku romanı yazdırdı?', [
-  sohbet('P: 1815, Tambora yanardağı patladı. kül güneşi kapattı', 'V: sonra', 'P: 1816\'da yaz gelmedi. Mary Shelley tatilde eve kapandı, sıkıntıdan korku hikâyesi yarışması yaptılar', 'R: ve Frankenstein doğdu 🧟', 'U: metal müziğin yarısını o yanardağa borçluyuz'),
+  sohbet('P: 1815, Tambora yanardağı patladı. kül güneşi kapattı', 'V: sonra', 'P: 1816\'da yaz gelmedi. Mary Shelley tatilde eve kapandı, sıkıntıdan korku hikâyesi yarışması yaptılar', 'R: ve Frankenstein doğdu', 'U: metal müziğin yarısını o yanardağa borçluyuz'),
   kart('İklim hep değişti', '<p>Doğal nedenler: <b>volkanlar</b>, Güneş\'teki değişim, Dünya\'nın yörünge hareketleri. Buzul çağları böyle geldi geçti, ama <b>binlerce yılda</b>.</p>'),
   kart('Bu sefer farkı ne?', '<p>Sanayi Devrimi\'nden beri kömür, petrol, gaz yakıyoruz. Havadaki CO₂ yaklaşık 280 ppm\'den 420 ppm\'in üstüne çıktı. Isınma <b>çok hızlı</b> ve ana nedeni <b>insan</b>.</p><p><b>Sera gazları:</b> CO₂, metan, diazot monoksit, su buharı. Arabanın camı kapalıyken güneşte ısınması gibi: ısı girer, zor çıkar.</p>'),
   tahmin('Sera etkisi tamamen kötü mü?', 'Hayır, hiç olmasa donardık', 'Evet', null, 'Doğal sera etkisi olmasa Dünya ortalama −18°C olurdu. Sorun, <b>fazlası</b>.'),

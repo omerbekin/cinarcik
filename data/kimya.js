@@ -41,7 +41,7 @@ B('kim', 3, 'Atomun değişen albüm kapakları', 'Atom modeli neden sürekli "r
   ozet('Yörünge (Bohr) ≠ orbital (modern).', 'Kimliği proton belirler.', 'Modeller kanıt geldikçe değişir.')
 ], [
   ['"Elektronlar belirli enerji düzeylerinde bulunur." görüşü kime aittir?', 'Bohr', 'Dalton', 'Thomson', 'Rutherford', 'Bohr katmanlı enerji düzeylerini önerdi.'],
-  ['Orbital nedir?', 'Elektronun bulunma olasılığının yüksek olduğu bölge', 'Elektronun izlediği kesin yol', 'Çekirdeğin çevresi', 'Protonun yörüngesi', 'Modern model kesin yol değil, olasılık söyler.'],
+  ['Orbital nedir?', 'Elektronun bulunma olasılığının yüksek olduğu bölge', 'Elektronun çekirdek çevresinde izlediği kesin yol', 'Proton ve nötronların bulunduğu küçük, yoğun merkez', 'Protonun yörüngesi', 'Modern model kesin yol değil, olasılık söyler.'],
   ['Mg²⁺ iyonunun (Z = 12) kaç elektronu vardır?', '10', '12', '14', '2', '12 − 2 = 10.'],
   ['Kütle numarası 23, atom numarası 11 olan atomun nötron sayısı kaçtır?', '12', '11', '34', '23', '23 − 11 = 12.'],
   ['Elektron üst enerji düzeyinden alta düşerse ne olur?', 'Işık yayar', 'Işık soğurur', 'Proton olur', 'Çekirdeğe girer', 'Enerji farkı ışık olarak salınır: emisyon.']
@@ -76,7 +76,7 @@ B('kim', 8, 'Mendeleyev\'in boş bıraktığı koltuklar', 'Henüz bulunmamış 
   ['₂₀Ca hangi periyot ve gruptadır?', '4. periyot, 2. grup', '2. periyot, 4. grup', '3. periyot, 2. grup', '4. periyot, 12. grup', 'Dizilim 4s² ile biter.'],
   ['Hangi iki element benzer kimyasal özellik gösterir?', '₃Li ve ₁₁Na', '₃Li ve ₄Be', '₈O ve ₉F', '₁₁Na ve ₁₂Mg', 'Aynı grupta: ikisi de s¹ ile biter.'],
   ['17. grup elementlerine ne ad verilir?', 'Halojenler', 'Soy gazlar', 'Alkali metaller', 'Toprak alkaliler', 'F, Cl, Br, I bu gruptadır.'],
-  ['Mendeleyev\'in tablosunu inandırıcı yapan en önemli şey neydi?', 'Bulunmamış elementleri doğru öngörmesi', 'Renkli olması', 'Atom numarasını ölçmesi', 'Yalnız metalleri içermesi', 'Öngörü tutunca teori güç kazanır.']
+  ['Mendeleyev\'in tablosunu inandırıcı yapan en önemli şey neydi?', 'Bulunmamış elementleri doğru öngörmesi', 'Renkli olması', 'Atom numaralarını deneyle ölçmüş olması', 'Yalnız metalleri içermesi', 'Öngörü tutunca teori güç kazanır.']
 ]);
 
 B('kim', 9, 'Elektron kavgası: kim çekiyor kim veriyor?', 'Periyodik tabloda en açgözlü element kim?', [
@@ -104,7 +104,7 @@ B('kim', 12, 'Metal neden metaldir?', 'Gitar teli bükülüyor da tuz kristali n
   ayir('Bu özellik kimin?', { 'Metal': ['Tel ve levha olur', 'Katıyken elektrik iletir', 'Parlak'], 'İyonik bileşik': ['Vurunca kırılır', 'Katıyken iletmez', 'Suda çözününce iletir'] }),
   ozet('Metalik: elektron denizi.', 'İyonik: metal verir, ametal alır.', 'Formülde toplam yük sıfır.')
 ], [
-  ['Metallerin elektriği iletmesinin nedeni nedir?', 'Serbest valans elektronları', 'Protonların hareketi', 'Nötronların fazlalığı', 'İyonların akması', 'Elektron denizi akıma imkân verir.'],
+  ['Metallerin elektriği iletmesinin nedeni nedir?', 'Serbest valans elektronları', 'Protonların atomlar arasında hareketi', 'Nötronların fazlalığı', 'Örgüdeki iyonların akması', 'Elektron denizi akıma imkân verir.'],
   ['Al³⁺ ile S²⁻ iyonlarının oluşturduğu bileşik hangisidir?', 'Al₂S₃', 'AlS', 'Al₃S₂', 'AlS₂', '2·(+3) + 3·(−2) = 0.'],
   ['Hangisi iyonik bileşiktir?', 'KBr', 'CO₂', 'H₂O', 'Cu', 'K metal, Br ametal. Cu metaliktir, diğer ikisi kovalenttir.'],
   ['NaCl hangi durumda elektriği iletmez?', 'Katı hâldeyken', 'Suda çözünmüşken', 'Eritilmişken', 'Hepsinde iletir', 'Katıda iyonlar yerinde kilitlidir.'],

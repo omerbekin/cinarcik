@@ -9,11 +9,11 @@ B('cog', 1, 'Sopayla dünyayı ölçen adam', 'Bir sopa, bir gölge ve dünyanı
   tahmin('Bisiklet yolu planlamak için coğrafya neden lazım?', 'Eğim, iklim ve nüfusu birlikte görmek için', 'Bisikleti boyamak için', 'Gerek yok', 'Buna <b>mekânsal düşünme</b> denir: aynı yere birden çok katmanla bakmak.'),
   ozet('Konusu: doğa–insan etkileşimi.', 'Fiziki ve beşerî diye ikiye ayrılır.', 'Piri Reis 1513, Eratosthenes çevre.')
 ], [
-  ['Coğrafyanın temel konusu nedir?', 'Doğal ortam ile insan etkileşimi', 'Yalnız ülke başkentleri', 'Yalnız haritalar', 'Geçmiş olaylar', 'İkisinin karşılıklı etkisini inceler.'],
+  ['Coğrafyanın temel konusu nedir?', 'Doğal ortam ile insan etkileşimi', 'Yalnız ülkeler ve onların başkentleri', 'Yalnız haritalar', 'Geçmiş olaylar', 'İkisinin karşılıklı etkisini inceler.'],
   ['İklimi inceleyen alt dal hangisidir?', 'Klimatoloji', 'Hidrografya', 'Jeomorfoloji', 'Demografi', 'Hidrografya suları, jeomorfoloji yer şekillerini inceler.'],
   ['Hangisi beşerî coğrafyanın konusudur?', 'Göçler', 'Depremler', 'Rüzgârlar', 'Göller', 'İnsanla ilgilidir.'],
   ['Dünya\'nın çevresini gölge boyuyla hesaplayan kimdir?', 'Eratosthenes', 'Strabon', 'Piri Reis', 'İbni Haldun', 'İskenderiye ve Syene arasındaki açı farkını kullandı.'],
-  ['Selin hem yağıştan hem dere yatağına yapılan evlerden zarar vermesi neyi gösterir?', 'Doğa–insan etkileşimini', 'Yalnız doğanın gücünü', 'Haritanın yanlışlığını', 'İklim türünü', 'Doğal olay, beşerî tercihle afete dönüşür.']
+  ['Bir selde hem şiddetli yağış hem dere yatağına yapılan evler zararı artırıyor. Bu durum neyi gösterir?', 'Doğa–insan etkileşimini', 'Yalnız doğanın yıkıcı gücünü', 'Haritanın yanlışlığını', 'İklim türünü', 'Doğal olay, beşerî tercihle afete dönüşür.']
 ]);
 
 B('cog', 4, 'Grönland\'ın büyük yalanı', 'Haritada Afrika kadar görünen Grönland gerçekte kaç kat küçük?', [
@@ -45,7 +45,7 @@ B('cog', 7, 'Türkiye\'nin adresi', 'Iğdır\'da akşam ezanı okunurken Çanakk
   ['Türkiye\'nin en doğusu ile en batısı arasındaki yerel saat farkı kaç dakikadır?', '76', '19', '60', '45', '19 meridyen · 4 dk.'],
   ['30° D\'de yerel saat 12.00 iken 40° D\'de saat kaçtır?', '12.40', '11.20', '12.10', '13.00', '10 · 4 = 40 dk, doğuda ileri.'],
   ['Hangisi Türkiye\'nin göreceli konumuyla ilgilidir?', 'Boğazlara sahip olması', '42° K paralelinden geçmesi', 'Orta kuşakta olması', '26° D\'den başlaması', 'Çevresine göre önemi göreceli konumdur.'],
-  ['Türkiye\'de güneş ışınlarının hiçbir zaman dik gelmemesi neyle ilgilidir?', 'Yengeç Dönencesi\'nin kuzeyinde olması', 'Denizlere kıyısı olması', 'Yükseltisi', 'Doğu Yarım Küre\'de olması', 'Dik açı yalnız dönenceler arasında görülür (en fazla 23°27\').'],
+  ['Türkiye\'de güneş ışınlarının hiçbir zaman dik gelmemesi neyle ilgilidir?', 'Yengeç Dönencesi\'nin kuzeyinde olması', 'Denizlere kıyısı olması', 'Yükseltisi', 'Başlangıç meridyeninin doğusunda olması', 'Dik açı yalnız dönenceler arasında görülür (en fazla 23°27\').'],
   ['Türkiye tüm yurtta tek saat kullanır. Buna ne denir?', 'Ulusal saat', 'Yerel saat', 'Güneş saati', 'Biyolojik saat', 'Günlük hayat ve ulaşım için ortak saat.']
 ]);
 
@@ -60,7 +60,7 @@ B('cog', 8, 'Telefonun seni nasıl buluyor?', 'Uzaydaki uydular senin garajda ol
 ], [
   ['Farklı harita katmanlarını üst üste koyup analiz eden sistem hangisidir?', 'CBS', 'GPS', 'Uzaktan algılama', 'Pusula', 'Coğrafi bilgi sistemi.'],
   ['Kargo aracının anlık yerini bulmak için hangisi kullanılır?', 'GPS', 'CBS yazılımı tek başına', 'İzohips', 'Lejant', 'Konum uydularla belirlenir.'],
-  ['Hangisi uzaktan algılamaya örnektir?', 'Uydudan buzul fotoğrafı çekmek', 'Anket yapmak', 'Toprağa dokunarak incelemek', 'Termometreyi okumak', 'Temas olmadan veri toplanır.'],
+  ['Hangisi uzaktan algılamaya örnektir?', 'Uydudan buzul fotoğrafı çekmek', 'Anket yapmak', 'Topraktan elle örnek alıp incelemek', 'Termometreyi okumak', 'Temas olmadan veri toplanır.'],
   ['Hangisi CBS\'nin bileşenlerinden değildir?', 'Yer çekimi', 'Yazılım', 'Veri', 'İnsan', 'Diğerleri: donanım ve yöntem.'],
   ['Deprem sonrası hasarlı binaları hızla belirlemek için en uygun ikili hangisidir?', 'Uzaktan algılama ve CBS', 'Pusula ve cetvel', 'Atlas ve anket', 'Termometre ve barometre', 'Görüntü alınır, katmanlarla analiz edilir.']
 ]);
@@ -75,11 +75,11 @@ B('cog', 9, 'Konser iptal: fırtına', 'Meteoroloji "sağanak" dedi, güneş ç�
   kart('Yıldırımda ne yap?', '<p>Ağacın altına girme, açık alanda en yüksek nokta olma, bisikletten in, metalden uzaklaş. Kapalı araba veya bina güvenli.</p>'),
   ozet('Hava kısa, iklim uzun süreli.', 'Rüzgâr: yüksekten alçağa.', 'Barometre basınç, higrometre nem.')
 ], [
-  ['Hangisi iklimle ilgili bir cümledir?', 'Antalya\'da yazlar kurak geçer.', 'Yarın Antalya yağmurlu.', 'Bu sabah sis vardı.', 'Dün fırtına çıktı.', 'Uzun yılların ortalamasını anlatır.'],
+  ['Hangisi iklimle ilgili bir cümledir?', 'Antalya\'da yazlar kurak geçer.', 'Yarın Antalya\'da sağanak yağmur bekleniyor.', 'Bu sabah sis vardı.', 'Dün fırtına çıktı.', 'Uzun yılların ortalamasını anlatır.'],
   ['Hava basıncını ölçen alet hangisidir?', 'Barometre', 'Termometre', 'Higrometre', 'Anemometre', 'Yükseğe çıkıldıkça gösterdiği değer düşer.'],
   ['Rüzgârın oluşmasının temel nedeni nedir?', 'Basınç farkı', 'Nem', 'Bulutlar', 'Ağaçlar', 'Yüksek basınçtan alçağa hava akar.'],
   ['Cemre hangi kavramla ilgilidir?', 'Halk takvimi', 'Projeksiyon', 'İzohips', 'CBS', 'Gözleme dayalı geleneksel takvim.'],
-  ['Yıldırımlı havada hangisi en güvenlidir?', 'Kapalı bir arabanın içi', 'Tek ağacın altı', 'Açık tepede durmak', 'Göle girmek', 'Metal gövde akımı dışarıdan toprağa iletir.']
+  ['Yıldırımlı havada hangisi en güvenlidir?', 'Kapalı bir arabanın içi', 'Tek başına duran ağacın altı', 'Açık tepede durmak', 'Göle girmek', 'Metal gövde akımı dışarıdan toprağa iletir.']
 ]);
 
 B('cog', 11, 'İklimi kim yönetiyor?', 'Aynı enlemde Trabzon ve Ankara: biri ıslak, biri kuru. Suçlu kim?', [
@@ -124,9 +124,9 @@ B('cog', 17, 'Yazı olmayan yıl ve Frankenstein', 'Bir yanardağ nasıl korku r
   kart('Kentsel ısı adası', '<p>Beton ve asfalt ısıyı emer, araçlar ısı verir: şehir merkezi çevresinden birkaç derece sıcak olur. Çözüm: ağaç, yeşil çatı, açık renk yüzey, <b>bisiklet</b>. Yani senin bisiklet iklim ekipmanı.</p>'),
   ozet('Bugünkü ısınmanın ana nedeni insan.', 'Sera gazı: CO₂, metan…', 'Isı adasının çözümü yeşil alan.')
 ], [
-  ['Günümüzdeki hızlı küresel ısınmanın temel nedeni nedir?', 'Fosil yakıt kullanımı', 'Ay\'ın hareketi', 'Depremler', 'Okyanus tuzluluğu', 'Sera gazlarını artırır.'],
+  ['Günümüzdeki hızlı küresel ısınmanın temel nedeni nedir?', 'Fosil yakıt kullanımı', 'Ay\'ın hareketi', 'Depremler', 'Okyanusların tuzlu olması', 'Sera gazlarını artırır.'],
   ['Hangisi sera gazı değildir?', 'Azot (N₂)', 'Metan', 'Karbondioksit', 'Su buharı', 'Havanın %78\'i azottur ama sera gazı değildir.'],
   ['Büyük volkan patlamaları kısa vadede iklimi nasıl etkileyebilir?', 'Güneşi perdeleyip soğutabilir', 'Mevsimleri tersine çevirir', 'Etkilemez', 'Dünya\'nın dönüşünü durdurur', '1816 yazsız yıl olarak bilinir.'],
   ['Kentsel ısı adasını azaltmak için hangisi yapılmalıdır?', 'Yeşil alan artırmak', 'Asfaltı genişletmek', 'Ağaçları kesmek', 'Koyu renk çatı yapmak', 'Bitkiler gölge ve buharlaşmayla serinletir.'],
-  ['Hangisi iklim değişikliğinin sonucudur?', 'Kuraklığın ve sellerin artması', 'Fosil yakıt yakılması', 'Sanayileşme', 'Ormansızlaşma', 'Diğerleri nedenler arasındadır.']
+  ['Hangisi iklim değişikliğinin sonucudur?', 'Kuraklığın ve sellerin artması', 'Fosil yakıtların enerji için yakılması', 'Sanayileşme', 'Ormansızlaşma', 'Diğerleri nedenler arasındadır.']
 ]);

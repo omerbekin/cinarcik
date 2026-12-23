@@ -10,9 +10,9 @@ B('tar', 1, '3700 yıllık kötü yorum', 'Dünyanın en eski müşteri şikâye
   ozet('Tarih: yer, zaman, kanıt, neden-sonuç.', 'Olay tek seferlik, olgu süreç.', 'Dönemin şartlarıyla düşün.')
 ], [
   ['Hangisi tarihsel bir olgudur?', 'Anadolu\'nun Türkleşmesi', 'Kadeş Savaşı', 'Cumhuriyet\'in ilanı', 'İstanbul\'un fethi', 'Uzun süreye yayılan bir süreçtir.'],
-  ['Tarihî bir olay değerlendirilirken ne yapılmalıdır?', 'Dönemin koşulları dikkate alınmalı', 'Bugünün kurallarıyla yargılanmalı', 'Yalnız tek kaynağa bakılmalı', 'Kişisel duygu esas alınmalı', 'Aksi hâlde yanlış yorum çıkar.'],
+  ['Tarihî bir olay değerlendirilirken ne yapılmalıdır?', 'Dönemin koşulları dikkate alınmalı', 'Bugünün kurallarına göre yargılanmalı', 'Yalnız tek kaynağa bakılmalı', 'Kişisel duygu esas alınmalı', 'Aksi hâlde yanlış yorum çıkar.'],
   ['Tarih biliminin deney yapamamasının nedeni nedir?', 'Olayların tekrarlanamaması', 'Kaynak bulunmaması', 'Laboratuvarın pahalı olması', 'Konusunun insan olmaması', 'Her olay bir kez yaşanır.'],
-  ['Tarih öğrenmenin topluma katkısı hangisidir?', 'Ortak hafıza ve birlik bilinci', 'Geleceği kesin bilmek', 'Geçmişi değiştirmek', 'Doğa olaylarını önlemek', 'Tarih kehanet değildir, bilinç kazandırır.'],
+  ['Tarih öğrenmenin topluma katkısı hangisidir?', 'Ortak hafıza ve birlik bilinci', 'Geleceği kesin biçimde bilebilmek', 'Geçmişi değiştirmek', 'Doğa olaylarını önlemek', 'Tarih kehanet değildir, bilinç kazandırır.'],
   ['Olayların zamana göre sıralanmasına ne denir?', 'Kronoloji', 'Arkeoloji', 'Paleografya', 'Coğrafya', 'Zaman bilimidir.']
 ]);
 
@@ -30,7 +30,7 @@ B('tar', 5, 'Sahte Hitler günlükleri', 'Bir dergi milyonlar ödedi, sonra kâ�
   ['Hangisi birinci el kaynaktır?', 'Kadeş Antlaşması tableti', 'Tarih atlası', 'Tarihî dizi', 'Günümüz araştırma makalesi', 'Olayın döneminden kalmıştır.'],
   ['Eski paraları inceleyen bilim hangisidir?', 'Nümizmatik', 'Epigrafi', 'Paleografya', 'Kronoloji', 'Sikkeler hükümdar, ekonomi ve ticaret hakkında bilgi verir.'],
   ['Bir belgenin sahte olup olmadığı hangi aşamada anlaşılır?', 'Kaynağı sorgulama', 'Konu belirleme', 'Ürün oluşturma', 'Sunum', 'Kâğıt, mürekkep, dil ve içerik sorgulanır.'],
-  ['Tarihçinin kendi tezine uymayan belgeyi saklaması nedir?', 'Tarihsel bilginin kötüye kullanımı', 'Yorumlama', 'Kronoloji', 'Kaynak toplama', 'Görmezden gelme etik dışıdır.'],
+  ['Tarihçinin kendi tezine uymayan belgeyi saklaması nedir?', 'Tarihsel bilginin kötüye kullanımı', 'Yorumlama', 'Kronoloji', 'Kaynakların bir amaca göre toplanması', 'Görmezden gelme etik dışıdır.'],
   ['Taş üzerine yazılmış yazıtları inceleyen bilim hangisidir?', 'Epigrafi', 'Nümizmatik', 'Antropoloji', 'Coğrafya', 'Kitabe bilimi de denir.']
 ]);
 
@@ -47,7 +47,7 @@ B('tar', 8, 'Yapay zekâ yanmış kitabı okudu', '2000 yıldır açılamayan pa
   ['Binlerce gazeteyi yazılımla tarayıp kelime sıklığına bakmak nedir?', 'Uzak okuma', 'Yakın okuma', 'Sayısallaştırma', 'Arşivleme', 'Çok sayıda metnin genel eğilimi inceleniyor.'],
   ['Hangisi doğuştan dijital veridir?', 'E-posta', 'Taranmış mektup', 'Dijitale aktarılmış ferman', 'Fotoğrafı çekilmiş tablet', 'Baştan dijital üretilmiştir.'],
   ['Kâğıt belgenin taranıp bilgisayara aktarılmasına ne denir?', 'Sayısallaştırma', 'Veri madenciliği', 'Modelleme', 'Uzak okuma', 'Analog veri dijitale döner.'],
-  ['Dijitalleşmenin tarihçiye olumsuz etkisi hangisi olabilir?', 'Sahte içeriğin kolay yayılması', 'Arşive hızlı erişim', 'İş birliği imkânı', 'Belgelerin korunması', 'Bu yüzden doğrulama daha önemli.'],
+  ['Dijitalleşmenin tarihçiye olumsuz etkisi hangisi olabilir?', 'Sahte içeriğin kolay yayılması', 'Arşivlere uzaktan hızlı erişilmesi', 'İş birliği imkânı', 'Belgelerin korunması', 'Bu yüzden doğrulama daha önemli.'],
   ['Toplanan verideki tekrar ve hataları ayıklamak hangi aşamadır?', 'Veriyi temizleme', 'Görselleştirme', 'Amaç belirleme', 'Paylaşma', 'Kirli veriyle analiz yanlış çıkar.']
 ]);
 
@@ -61,9 +61,9 @@ B('tar', 11, 'Kapısı çatıda olan şehir', 'Komşuya gitmek için neden damda
   ozet('Mezopotamya buğday, G.D. Asya pirinç, O. Amerika mısır.', 'Artı ürün → iş bölümü → şehir → yazı.', 'Tarih öncesi, yazıyla biter.')
 ], [
   ['Tarım Devrimi\'nin Orta Amerika\'daki temel ürünü hangisidir?', 'Mısır', 'Pirinç', 'Buğday', 'Arpa', 'Güneydoğu Asya\'da pirinç, Mezopotamya\'da buğday.'],
-  ['Artı ürünün doğrudan sonucu hangisidir?', 'İş bölümü ve ticaretin gelişmesi', 'Göçebeliğin artması', 'Avcılığın başlaması', 'Ateşin bulunması', 'Herkesin tarımla uğraşmasına gerek kalmadı.'],
+  ['Artı ürünün doğrudan sonucu hangisidir?', 'İş bölümü ve ticaretin gelişmesi', 'Toplulukların yeniden göçebe olması', 'Avcılığın başlaması', 'Ateşin bulunması', 'Herkesin tarımla uğraşmasına gerek kalmadı.'],
   ['Tarih öncesi dönem ile tarihî çağları ayıran gelişme nedir?', 'Yazının icadı', 'Tekerlek', 'Ateş', 'Tarım', 'Yazıyı Sümerler kullandı.'],
-  ['İlk tarım toplumlarının nehir kıyılarına yerleşmesinin nedeni nedir?', 'Su ve verimli toprak', 'Balık tutma sporu', 'Savunma duvarı yapmak', 'Altın bulmak', 'Fırat, Dicle, Nil, Ganj…'],
+  ['İlk tarım toplumlarının nehir kıyılarına yerleşmesinin nedeni nedir?', 'Su ve verimli toprak', 'Yalnız balıkçılıkla geçinmek', 'Savunma duvarı yapmak', 'Altın bulmak', 'Fırat, Dicle, Nil, Ganj…'],
   ['Çatalhöyük hangi ilimizdedir?', 'Konya', 'Şanlıurfa', 'Çorum', 'Van', 'Göbeklitepe ise Şanlıurfa\'dadır.']
 ]);
 
@@ -80,7 +80,7 @@ B('tar', 13, 'İki taraf da "ben kazandım" dedi', 'Kadeş Savaşı\'nı kim kaz
   ['Onlu sistemi kurarak orduyu düzenleyen hükümdar kimdir?', 'Mete Han', 'Sargon', 'Hammurabi', 'II. Ramses', 'Bugünkü orduların teşkilatına da ilham vermiştir.'],
   ['Tarihte bilinen ilk imparatorluğu kuran topluluk hangisidir?', 'Akadlar', 'Sümerler', 'Frigler', 'Lidyalılar', 'Kral Sargon döneminde.'],
   ['Eski Türklerde yönetme yetkisinin Tanrı tarafından verildiği inancına ne denir?', 'Kut', 'Töre', 'Kurultay', 'Ülüş', 'Hükümdar tanrı değildir, yetki verilmiştir.'],
-  ['Mısır firavunlarını Hun hükümdarlarından ayıran özellik nedir?', 'Tanrı sayılmaları', 'Ordularının olması', 'Vergi toplamaları', 'Yazı kullanmaları', 'Hunlarda hükümdar insandır.']
+  ['Mısır firavunlarını Hun hükümdarlarından ayıran özellik nedir?', 'Tanrı sayılmaları', 'Ordularının olması', 'Vergi toplamaları', 'Elçi göndermeleri', 'Hunlarda hükümdar insandır.']
 ]);
 
 B('tar', 16, 'Göze göz: ilk kanunlar', 'Yaptığın ev çökerse ne olurdu? Hammurabi\'nin cevabı ürkütücü.', [

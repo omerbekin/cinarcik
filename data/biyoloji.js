@@ -11,8 +11,8 @@ B('biy', 1, 'Ellerini yıka dedi, deli dediler', 'Hayat kurtaran bir doktor nede
 ], [
   ['Hastalıkların gözle görülmeyen canlılarla bulaştığını Pasteur\'den yüzyıllar önce yazan kimdir?', 'Akşemseddin', 'Mendel', 'Fleming', 'Jenner', 'Maddetü\'l-Hayat adlı eserinde.'],
   ['Hangisi bilimsel bilgi için doğrudur?', 'Yeni kanıtla değişebilir', 'Asla değişmez', 'Kişisel görüştür', 'Kanıt gerektirmez', 'Değişebilirlik zayıflık değil, gücüdür.'],
-  ['Teori ile yasa için hangisi doğrudur?', 'Teori açıklar, yasa ilişkiyi tanımlar', 'Teori kanıtlanınca yasa olur', 'Yasa tahmindir', 'İkisi aynı şeydir', 'Biri diğerinin üst basamağı değildir.'],
-  ['CRISPR ne işe yarar?', 'DNA\'yı belirli yerden kesip düzenlemeye', 'Mikrobu büyütmeye', 'Kan grubunu ölçmeye', 'Hücreyi boyamaya', 'Gen düzenleme aracıdır.'],
+  ['Teori ile yasa için hangisi doğrudur?', 'Teori açıklar, yasa ilişkiyi tanımlar', 'Teori yeterince kanıtlanınca yasa olur', 'Yasa tahmindir', 'İkisi aynı şeydir', 'Biri diğerinin üst basamağı değildir.'],
+  ['CRISPR ne işe yarar?', 'DNA\'yı belirli yerden kesip düzenlemeye', 'Mikropları besiyerinde hızla çoğaltmaya', 'Kan grubunu ölçmeye', 'Hücreyi boyamaya', 'Gen düzenleme aracıdır.'],
   ['Penisilin hangi canlıdan elde edildi?', 'Küf mantarı', 'Bakteri', 'Virüs', 'Yosun', 'Penicillium küfünden.']
 ]);
 
@@ -26,10 +26,10 @@ B('biy', 3, 'Garajda deney: pas mı, tuz mu?', 'Bisikletin zinciri neden pasland
   ozet('Bağımsız: değiştirdiğin. Bağımlı: ölçtüğün.', 'Bir seferde tek değişken.', 'Uydurma, çarpıtma, intihal yok.')
 ], [
   ['Gübre miktarının bitki boyuna etkisi araştırılıyor. Bağımlı değişken nedir?', 'Bitki boyu', 'Gübre miktarı', 'Işık', 'Su', 'Ölçülen sonuç bağımlı değişkendir.'],
-  ['Aynı deneyde gübre verilmeyen saksı ne olarak adlandırılır?', 'Kontrol grubu', 'Deney grubu', 'Hipotez', 'Bağımsız değişken', 'Karşılaştırma için kullanılır.'],
+  ['Gübrenin bitki boyuna etkisi araştırılırken gübre verilmeyen saksı ne olarak adlandırılır?', 'Kontrol grubu', 'Deney grubu', 'Hipotez', 'Bağımsız değişken', 'Karşılaştırma için kullanılır.'],
   ['Başkasının çalışmasını kaynak göstermeden kullanmak nedir?', 'İntihal', 'Hipotez', 'Gözlem', 'Çıkarım', 'Bilim etiği ihlalidir.'],
-  ['Hangisi araştırılabilir bir sorudur?', 'Işık süresi fasulyenin boyunu etkiler mi?', 'En güzel çiçek hangisi?', 'Bitkiler mutlu mu?', 'Mavi neden iyidir?', 'Ölçülebilir ve sınanabilir.'],
-  ['Hipotezi desteklemeyen veri çıkınca ne yapılır?', 'Hipotez gözden geçirilir', 'Veri silinir', 'Veri değiştirilir', 'Deney gizlenir', 'Yanlışlanan hipotez de bilgidir.']
+  ['Hangisi araştırılabilir bir sorudur?', 'Işık süresi fasulyenin boyunu etkiler mi?', 'En güzel çiçek hangisidir ve neden güzeldir?', 'Bitkiler mutlu mu?', 'Mavi neden iyidir?', 'Ölçülebilir ve sınanabilir.'],
+  ['Hipotezi desteklemeyen veri çıkınca ne yapılır?', 'Hipotez gözden geçirilir', 'Uymayan ölçümler rapordan silinir', 'Veri değiştirilir', 'Deney gizlenir', 'Yanlışlanan hipotez de bilgidir.']
 ]);
 
 B('biy', 8, 'Araba canlı mı?', 'Yakıt yer, gaz atar, hareket eder. O zaman araba neden canlı değil?', [
@@ -42,7 +42,7 @@ B('biy', 8, 'Araba canlı mı?', 'Yakıt yer, gaz atar, hareket eder. O zaman ar
   ozet('Canlılar bütün özellikleri birlikte taşır.', 'Homeostazi: iç denge.', 'Virüs hücresizdir, konaksız çoğalamaz.')
 ], [
   ['Hava ısınınca terleyerek vücut sıcaklığını korumak hangi özelliktir?', 'Homeostazi', 'Üreme', 'Organizasyon', 'Varyasyon', 'İç dengenin korunmasıdır.'],
-  ['Virüslerin canlı sayılmamasının nedeni hangisidir?', 'Hücresel yapılarının olmaması', 'Çok küçük olmaları', 'Hastalık yapmaları', 'Genetik madde taşımamaları', 'Genetik maddeleri vardır ama hücre ve metabolizmaları yoktur.'],
+  ['Virüslerin canlı sayılmamasının nedeni hangisidir?', 'Hücresel yapılarının olmaması', 'Işık mikroskobuyla görülememeleri', 'Hastalık yapmaları', 'Genetik madde taşımamaları', 'Genetik maddeleri vardır ama hücre ve metabolizmaları yoktur.'],
   ['Hangisi prokaryottur?', 'Bakteri', 'Maya mantarı', 'Amip', 'Papatya', 'Bakterilerin zarla çevrili çekirdeği yoktur.'],
   ['Hücredeki yapım ve yıkım tepkimelerinin tümüne ne denir?', 'Metabolizma', 'Homeostazi', 'Adaptasyon', 'Boşaltım', 'Anabolizma ve katabolizmayı kapsar.'],
   ['Tüm canlılarda ortak olan hangisidir?', 'Hücresel yapı', 'Çekirdek zarı', 'Çok hücrelilik', 'Fotosentez', 'Tek ya da çok hücreli, hepsi hücreden oluşur.']
@@ -62,7 +62,7 @@ B('biy', 11, 'Suyun süper güçleri', 'Bir böcek suyun üstünde nasıl yürü
   ['Hemoglobinin yapısında bulunan mineral hangisidir?', 'Demir', 'İyot', 'Kalsiyum', 'Flor', 'Demir eksikliği kansızlığa yol açar.'],
   ['Hangisi mineraller için yanlıştır?', 'Enerji verirler', 'İnorganiktirler', 'Sindirilmeden emilirler', 'Düzenleyicidirler', 'İnorganik maddeler enerji vermez.'],
   ['Suyun cam bardağın kenarına tırmanması hangi kuvvetle ilgilidir?', 'Adezyon', 'Kohezyon', 'Kütle çekimi', 'Basınç', 'Farklı moleküller arasındaki çekim adezyondur.'],
-  ['Göllerin yüzeyden donmasının canlılar için önemi nedir?', 'Alttaki suyun sıvı kalması', 'Suyun tuzlanması', 'Oksijenin bitmesi', 'Suyun ısınması', 'Buz yalıtım yapar, dipte yaşam sürer.']
+  ['Göllerin yüzeyden donmasının canlılar için önemi nedir?', 'Alttaki suyun sıvı kalması', 'Suyun tuzlanması', 'Alttaki oksijenin bütünüyle bitmesi', 'Suyun ısınması', 'Buz yalıtım yapar, dipte yaşam sürer.']
 ]);
 
 B('biy', 13, 'Şekerin ve yağın iç yüzü', 'Nişasta da odun da glikozdan yapılmış. O hâlde neden odun yiyemiyoruz?', [
@@ -92,10 +92,10 @@ B('biy', 15, 'Enzim: kilidi bilen usta', 'Ateşin 42\'yi geçerse neden tehlikel
   kart('Hızı etkileyenler', '<p>Sıcaklık, pH, substrat miktarı, enzim miktarı, su, temas yüzeyi (kıyma parça etten hızlı sindirilir), inhibitör (yavaşlatır), aktivatör (hızlandırır).</p>'),
   ozet('Enzim aktivasyon enerjisini düşürür, harcanmaz.', 'Yüksek ısı bozar, düşük ısı yavaşlatır.', 'Vitamin yardımcı: koenzim.')
 ], [
-  ['Enzimler tepkimeyi nasıl hızlandırır?', 'Aktivasyon enerjisini düşürerek', 'Sıcaklığı artırarak', 'Harcanıp enerji vererek', 'Ürünü yok ederek', 'Eşiği alçaltır.'],
+  ['Enzimler tepkimeyi nasıl hızlandırır?', 'Aktivasyon enerjisini düşürerek', 'Ortamın sıcaklığını kendisi artırarak', 'Harcanıp enerji vererek', 'Ürünü yok ederek', 'Eşiği alçaltır.'],
   ['Aminoasitler arasındaki bağın adı nedir?', 'Peptit', 'Glikozit', 'Ester', 'Hidrojen', 'Proteinlerde peptit bağı bulunur.'],
   ['Bileşik enzimin vitamin olan yardımcı kısmına ne denir?', 'Koenzim', 'Kofaktör', 'Substrat', 'İnhibitör', 'Mineral ise kofaktördür.'],
-  ['0°C\'de duran enzim 37°C\'ye alınırsa ne olur?', 'Yeniden çalışmaya başlar', 'Tamamen bozulur', 'Substrata dönüşür', 'Hiç çalışmaz', 'Düşük sıcaklık yapıyı bozmaz.'],
+  ['0°C\'de duran enzim 37°C\'ye alınırsa ne olur?', 'Yeniden çalışmaya başlar', 'Yapısı kalıcı olarak bozulur', 'Substrata dönüşür', 'Hiç çalışmaz', 'Düşük sıcaklık yapıyı bozmaz.'],
   ['Eti kıyma yapmak sindirimi neden hızlandırır?', 'Temas yüzeyi artar', 'Enzim sayısı artar', 'pH düşer', 'Et ısınır', 'Enzim daha çok yüzeye ulaşır.']
 ]);
 

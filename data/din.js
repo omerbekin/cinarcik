@@ -12,7 +12,7 @@ B('din', 1, 'İnsan neden "neden?" diye sorar?', 'Hiçbir kedi "Ben niye varım?
   ['İnsanın doğuştan getirdiği temiz yaratılışa ne denir?', 'Fıtrat', 'Tövbe', 'Marifet', 'Hamt', 'İyiye ve inanmaya yatkınlıktır.'],
   ['Dinin emir ve yasaklarından sorumlu olan kişiye ne denir?', 'Mükellef', 'Hâdî', 'Resul', 'Müezzin', 'Akıllı ve ergenlik çağına ulaşmış kişi.'],
   ['Allah\'ın "doğru yolu gösteren" anlamındaki ismi hangisidir?', 'Hâdî', 'Rezzâk', 'Basîr', 'Hâlık', 'Rezzâk rızık veren, Basîr gören, Hâlık yaratandır.'],
-  ['Hangisi yalnızca vahiyle bilinebilir?', 'Ahiret hayatının ayrıntıları', 'Suyun kaynaması', 'Çarpım tablosu', 'Mevsimlerin sırası', 'Duyu ve deneyle ulaşılamaz.'],
+  ['Hangisi yalnızca vahiyle bilinebilir?', 'Ahiret hayatının ayrıntıları', 'Suyun kaç derecede kaynadığı', 'Çarpım tablosu', 'Mevsimlerin sırası', 'Duyu ve deneyle ulaşılamaz.'],
   ['İnsanı davranışlarından sorumlu kılan özellikler hangisidir?', 'Akıl ve irade', 'Boy ve kilo', 'Yaş ve meslek', 'Ses ve görme', 'Bilip seçebildiği için sorumludur.']
 ]);
 
@@ -27,9 +27,9 @@ B('din', 4, 'Dua, tövbe ve bir sure', 'Zor bir gecede insan neden göğe bakar?
 ], [
   ['Allah\'ı övme ve ona şükretme anlamına gelen kavram hangisidir?', 'Hamt', 'Tövbe', 'Fıtrat', 'Mükellef', 'Fatiha suresi hamt ile başlar.'],
   ['Hangisi tövbenin şartlarından değildir?', 'Hatayı herkese ilan etmek', 'Pişman olmak', 'Hatayı bırakmak', 'Tekrarlamamaya karar vermek', 'Hatanın duyurulması gerekmez.'],
-  ['Rum suresi 17-27. ayetlerde hangisinden söz edilir?', 'Dillerin ve renklerin farklılığı', 'Oruç süresi', 'Zekâtın oranı', 'Haccın yapılışı', 'Evrendeki deliller sıralanır.'],
-  ['"Önce deveni bağla, sonra tevekkül et." sözünün mesajı nedir?', 'Önce gerekeni yap, sonra Allah\'a güven', 'Hayvan besle', 'Hiç çabalama', 'Yalnız dua yeter', 'Tevekkül, çabanın yerine geçmez.'],
-  ['Dua için hangisi doğrudur?', 'Her zaman ve her yerde edilebilir', 'Yalnız Arapça edilir', 'Yalnız büyükler edebilir', 'Yalnız cuma günü edilir', 'Samimiyet esastır.']
+  ['Rum suresi 17-27. ayetlerde hangisinden söz edilir?', 'Dillerin ve renklerin farklılığı', 'Oruca başlama ve bitirme zamanı', 'Zekâtın oranı', 'Haccın yapılışı', 'Evrendeki deliller sıralanır.'],
+  ['"Önce deveni bağla, sonra tevekkül et." sözünün mesajı nedir?', 'Önce gerekeni yap, sonra Allah\'a güven', 'Hayvan besle', 'Hiç çaba harcama, her şeyi oluruna bırak', 'Yalnız dua yeter', 'Tevekkül, çabanın yerine geçmez.'],
+  ['Dua için hangisi doğrudur?', 'Her zaman ve her yerde edilebilir', 'Yalnız Arapça sözlerle edilebilir', 'Yalnız büyükler edebilir', 'Yalnız cuma günü edilir', 'Samimiyet esastır.']
 ]);
 
 B('din', 8, 'İman: kalpteki imza', 'Bir şeyi söylemekle ona inanmak aynı şey mi?', [
@@ -58,10 +58,10 @@ B('din', 12, 'Asıl iyilik ne? Bakara 177', 'İyilik yön mü, davranış mı?',
   tahmin('Kimse görmezken yerdeki cüzdanı sahibine vermek neyle açıklanır?', 'Sorumluluk ve ahiret bilinciyle', 'Kameradan korkmakla', 'Ödül beklemekle', 'İman, kimse bakmazken de doğruyu yapma gücü verir.'),
   ozet('Bakara 177: iyilik = iman + ibadet + yardım + ahlak.', 'Sevdiğinden vermek.', 'İman: bireye güven, topluma dayanışma.')
 ], [
-  ['Bakara suresi 177. ayetin ana konusu nedir?', 'Gerçek iyiliğin ne olduğu', 'Orucun süresi', 'Haccın yapılışı', 'Miras paylaşımı', '"Birr" yani iyilik anlatılır.'],
-  ['Ayete göre hangisi iyilik kapsamında sayılmaz?', 'Yalnızca belli bir yöne dönmek', 'Sözünde durmak', 'Yetime yardım', 'Zorlukta sabır', 'İyilik şekilden ibaret değildir.'],
+  ['Bakara suresi 177. ayetin ana konusu nedir?', 'Gerçek iyiliğin ne olduğu', 'Orucun süresi', 'Haccın yapılışı', 'Mirasın nasıl paylaşılacağı', '"Birr" yani iyilik anlatılır.'],
+  ['Ayete göre hangisi iyilik kapsamında sayılmaz?', 'Yalnızca belli bir yöne dönmek', 'Sözünde durmak', 'Yetimlere ve yoksullara yardım', 'Zorlukta sabır', 'İyilik şekilden ibaret değildir.'],
   ['İmanın topluma kazandırdığı hangisidir?', 'Yardımlaşma ve güven', 'Bencillik', 'Ayrımcılık', 'Umutsuzluk', 'Ortak değerler dayanışmayı güçlendirir.'],
-  ['Ayette malın kimlere verilmesinden söz edilir?', 'Yakınlar, yetimler, yoksullar', 'Yalnız zenginler', 'Yalnız askerler', 'Yalnız tüccarlar', 'Yolda kalmışlar ve isteyenler de sayılır.'],
+  ['Ayette malın kimlere verilmesinden söz edilir?', 'Yakınlar, yetimler, yoksullar', 'Yalnız şehrin önde gelen zenginleri', 'Yalnız askerler', 'Yalnız tüccarlar', 'Yolda kalmışlar ve isteyenler de sayılır.'],
   ['"Zor zamanda sabredenler" ifadesi hangi alanla ilgilidir?', 'Ahlak', 'Hukuk', 'Ekonomi', 'Tarih', 'Güzel ahlak davranışıdır.']
 ]);
 

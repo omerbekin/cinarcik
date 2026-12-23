@@ -1,12 +1,13 @@
 /* Kayıt: tek anahtar (garaj9). v1 alanları aynen durur, v2'de yalnız yeni alanlar eklenir.
    b: bölüm sonuçları · y: yanlış sorular · k: kalınan yer · sessiz
    v: sürüm · yz: yazılı hazırlığı · yt: son yedek zamanı
+   o: konu kayıtları (ayrıntı: motor.js) · gn: bugünün görevleri · tm: son tamirhane günü
    İlk açılışta eski kaydın kopyası garaj9_v1 anahtarına alınır ve bir daha değişmez. */
 const KAYIT = {
   ANAHTAR: 'garaj9', ESKI: 'garaj9_v1', ONCEKI: 'garaj9_onceki', BOZUK: 'garaj9_bozuk',
   oku(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
   yaz(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } },
-  bos: () => ({ v: 2, b: {}, y: [], k: null, sessiz: false, yt: 0, yz: { tarih: {}, konu: {}, s: {}, g: {}, d: [], a: null, gun: null } }),
+  bos: () => ({ v: 2, b: {}, y: [], k: null, sessiz: false, yt: 0, o: {}, gn: null, tm: { t: 0, n: 0, d: 0 }, yz: { tarih: {}, konu: {}, s: {}, g: {}, d: [], a: null } }),
   /* Dışarıdan gelen her veri buradan geçer: biçimi bozuk olan atılır, gerisi korunur */
   temizle(x) {
     const K = KAYIT.bos(), nes = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {}, sayi = (n, a, b) => Number.isFinite(n) ? Math.min(b, Math.max(a, n)) : a;
@@ -16,6 +17,14 @@ const KAYIT = {
     if (Array.isArray(x.y)) K.y = [...new Set(x.y.filter(y => typeof y === 'string' && /^[a-z]{3}-\d+:\d$/.test(y)))];
     if (x.k && kimlik.test(x.k.id)) K.k = { id: x.k.id, i: Math.floor(sayi(x.k.i, 0, 99)), c: Array.isArray(x.k.c) ? x.k.c.slice(0, 9).map(Boolean) : [] };
     K.sessiz = x.sessiz === true; K.yt = sayi(x.yt, 0, COK);
+    const GUN = 1e6, tam = (n, a, b) => Math.floor(sayi(n, a, b));
+    Object.entries(nes(x.o)).forEach(([id, r]) => {
+      if (!kimlik.test(id) || !r || typeof r !== 'object' || !(r.z > 0)) return;
+      const g = {}; Object.entries(nes(r.g)).forEach(([a, n]) => { if (/^(\d{1,2}|[a-z]{2,12}|[a-z]{3}-y\d+)$/.test(a)) g[a] = tam(n, 0, GUN); });
+      K.o[id] = { s: tam(r.s, 0, 4), z: tam(r.z, 1, GUN), t: tam(r.t, 0, GUN), d: tam(r.d, 1, 3), m: tam(r.m, 0, 3), r: tam(r.r, -2, 2), w: /^[01]{0,5}$/.test(r.w) ? r.w : '', u: r.u === 1 ? 1 : 0, og: tam(r.og, 0, GUN), ka: tam(r.ka, 0, GUN), l: metin(r.l).slice(0, 12), g };
+    });
+    const m = nes(x.tm); K.tm = { t: tam(m.t, 0, GUN), n: tam(m.n, 0, 999), d: tam(m.d, 0, 999) };
+    if (x.gn && Array.isArray(x.gn.l)) K.gn = { t: tam(x.gn.t, 0, GUN), l: x.gn.l.filter(m => m && /^(tamir|bolum|zayif|konu|islem)$/.test(m.k) && typeof m.d === 'string').slice(0, 3).map(m => ({ k: m.k, d: m.d.slice(0, 3), x: metin(m.x).slice(0, 40) })) };
     const z = nes(x.yz), Z = K.yz;
     Object.entries(nes(z.tarih)).forEach(([d, t]) => { if (/^[a-z]{3}$/.test(d) && (t === '' || gun.test(t))) Z.tarih[d] = t; });
     Object.entries(nes(z.konu)).forEach(([d, l]) => { if (/^[a-z]{3}$/.test(d) && Array.isArray(l)) Z.konu[d] = l.filter(k => typeof k === 'string' && k.length < 40); });
@@ -27,8 +36,6 @@ const KAYIT = {
       Z.a = { d: a.d, q: a.q.slice(0, 7), i: Math.floor(sayi(a.i, 0, 6)), s: sayi(a.s, 0, 99999), b: a.b === 'puan' ? 'puan' : 'coz', c: {}, r: {} };
       Z.a.q.forEach(q => { const c = nes(nes(a.c)[q]), r = nes(a.r)[q]; Z.a.c[q] = { m: metin(c.m), k: Array.isArray(c.k) ? c.k.slice(0, 6).map(v => metin(v).slice(0, 30)) : [] }; if (Array.isArray(r)) Z.a.r[q] = r.slice(0, 9).map(Boolean); });
     }
-    const g = z.gun;
-    if (g && gun.test(g.t) && Array.isArray(g.l)) Z.gun = { t: g.t, l: g.l.filter(m => m && /^(konu|islem|deneme)$/.test(m.k) && typeof m.d === 'string').slice(0, 3).map(m => ({ k: m.k, d: m.d.slice(0, 3), x: metin(m.x).slice(0, 40) })) };
     return K;
   },
   ac() {

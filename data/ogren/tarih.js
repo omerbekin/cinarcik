@@ -1,0 +1,48 @@
+O('tar-1', '12121', `
+Yeri ve zamanı belli, bir kez yaşanmış: olay.~Belli bir günde gerçekleşti: olay.~1453'te gerçekleşti: olay.
+Bugünün değerleriyle yargılamak dönemi anlamayı engeller.~Tek kaynak taraflı olabilir; karşılaştırmak gerekir.~Tarihçi duyguya değil kanıta dayanır.
+Kaynak vardır; sorun olayın yeniden yapılamamasıdır.~Para sorunu değil; olay laboratuvarda tekrarlanamaz.~Tarihin konusu insandır.
+Tarih geleceği kesin söylemez, yalnız ders verir.~Geçmiş değişmez, yalnız yorumu değişebilir.~Doğa olaylarını önlemek tarihin işi değildir.
+Arkeoloji kazı ile kalıntıları inceler.~Paleografya eski yazıları okur.~Coğrafya mekânı ve insan-doğa ilişkisini inceler.`,
+  ['Bir müzede aynı masada üç nesne var: taş balta, gaz lambası, akıllı telefon. Rehber "Araç değişti ama aydınlanma, iletişim ve üretim ihtiyacı değişmedi." diyor. Rehber hangi kavramı anlatıyor?', 'Değişim ve süreklilik', 'Olay ve olgu', 'Birinci ve ikinci el kaynak', 'Kronoloji ve takvim', 'Araçlar değişir, ihtiyaç sürer.', 'Tek seferlik olay ile uzun süreç ayrımı yapılmıyor.~Kaynağın dönemi tartışılmıyor.~Zaman sırası ya da takvim konuşulmuyor.'],
+  ['"Göçebeler medeniyet kuramamıştır, çünkü şehirleri yoktu." cümlesindeki en önemli sorun nedir?', 'Başka bir yaşam biçimini kendi ölçütüyle yargılaması', 'Göçebelerin hiçbir iz bırakmadığını belgelerle kanıtlaması', 'Olayları tarih sırasına koymaması', 'Göçebelerin yaşadığı bölgenin haritasını vermemesi', 'Medeniyeti yalnız şehirle ölçüyor. Dönemin ve yaşam biçiminin koşulları göz önüne alınmalı.', 'Kanıt sunmuyor; ayrıca göçebelerin sanat ve eşya kalıntıları var.~Cümle bir olay dizisi anlatmıyor; asıl sorun kullandığı ölçüt.~Harita eklense de yargı aynı kalırdı; asıl sorun kullandığı ölçüt.']);
+O('tar-2', '11221', `
+Atlas sonradan hazırlanır: ikinci el.~Dizi günümüzde çekilir: ikinci el, üstelik kurmaca içerir.~Makale sonradan yazılır: ikinci el.
+Epigrafi yazıtları inceler.~Paleografya eski yazıları okur.~Kronoloji olayları zamana göre sıralar.
+Bu aşamada henüz belge yok; yalnız soru belirlenir.~Ürün aşamasına gelmeden kaynak denetlenmiş olmalı.~Sunumda anlaşılması çok geç olur.
+Yorumlama, bütün kanıtları dikkate alarak yapılır.~Kronoloji zaman sıralamasıdır.~Kaynak toplama saklamayı değil, bulmayı gerektirir.
+Nümizmatik paraları inceler.~Antropoloji insanı ve kültürleri inceler.~Coğrafya mekânı inceler.`,
+  ['Bir savaşı anlatan iki kaynak var: savaşan komutanın mektubu ve 200 yıl sonra yazılmış bir tarih kitabı. Hangisi doğrudur?', 'Mektup birinci eldir ama taraflı olabilir', 'Mektup birinci el olduğu için kesin doğrudur', 'Kitap daha yeni olduğu için birinci eldir', 'İkisi de ikinci el olduğundan kullanılamaz', 'Birinci el olması güvenilir olduğu anlamına gelmez; komutanın amacı da sorgulanır.', 'Birinci el kaynak da yanlış ya da taraflı olabilir.~Birinci el, olayın döneminden kalandır; yeni olmak değil.~Mektup olayın döneminden; ikinci el de kanıtına bakılarak kullanılır.'],
+  ['Bir sosyal medya gönderisinde padişaha ait olduğu söylenen bir söz var; kaynak gösterilmemiş. Tarihçi gibi davranan biri önce ne yapar?', 'Sözün geçtiği dönem kaynağını arar', 'Çok paylaşıldığı için doğru kabul eder', 'Hoşuna gittiyse kaynağı sormadan paylaşır', 'Söz güzel olduğu için ait olduğuna inanır', 'Önce kaynak bulunur, sonra kaynak sorgulanır.', 'Paylaşılma sayısı kanıt değildir.~Beğenmek kanıt değildir; yanlış bilgi böyle yayılır.~Sözün güzel olması kime ait olduğunu göstermez.']);
+O('tar-3', '11112', `
+Yakın okuma tek metni ayrıntılı incelemektir.~Sayısallaştırma belgeyi tarayıp dijitale çevirmektir.~Arşivleme düzenleyip saklamaktır; analiz değildir.
+Mektup kâğıttaydı, sonradan tarandı.~Ferman kâğıttaydı, sonradan aktarıldı.~Tablet kildendi; yalnız fotoğrafı dijital.
+Veri madenciliği büyük veride örüntü aramaktır.~Modelleme bir yapıyı bilgisayarda yeniden kurmaktır.~Uzak okuma çok metni topluca incelemektir.
+Bu olumlu bir etkidir.~Bu olumlu bir etkidir.~Bu olumlu bir etkidir.
+Görselleştirme temiz veriden grafik ya da harita çıkarmaktır.~Amaç en başta belirlenir.~Paylaşma son aşamadır.`,
+  ['Bir araştırmacı 1900-1930 arasındaki 5000 gazetede "otomobil" sözcüğünün her yıl kaç kez geçtiğini sayıyor. Hangi sonuca ulaşabilir?', 'Otomobilin gündemdeki yerinin yıllara göre değişimine', 'Her yazarın otomobil hakkındaki duygusuna', 'Gazetelerin hepsinin doğru haber yaptığına', 'O yıllarda ülkede toplam kaç otomobil üretilip satıldığına', 'Uzak okuma genel eğilimi gösterir; ayrıntı için tek tek okumak gerekir.', 'Duyguyu anlamak için yakın okuma gerekir.~Sayım haberin doğruluğunu göstermez.~Sözcük sayısı üretim sayısı değildir.'],
+  ['Bir kentin 1850\'deki hâli bilgisayarda üç boyutlu yeniden kuruluyor. Bu modelin en önemli sınırlılığı nedir?', 'Kanıtı olmayan yerlerin tahminle doldurulması', 'Kâğıt haritaya göre çok daha yavaş incelenmesi', 'Yalnız tarihçilerin görebilmesi', 'Geçmişteki kenti gerçekten değiştirmesi', 'Model bir yorumdur; hangi bölümün kanıta, hangisinin tahmine dayandığı belirtilmelidir.', 'Dijital model hızlı ve kolay incelenir.~Paylaşılırsa herkes görebilir.~Model geçmişi değiştirmez, yorumlar.']);
+O('tar-4', '12111', `
+Pirinç Güneydoğu Asya'nın ürünüdür.~Buğday Mezopotamya'da yetiştirildi.~Arpa da Mezopotamya'da yetiştirildi.
+Tarımla birlikte yerleşik hayat arttı.~Avcılık tarımdan önce de vardı.~Ateş çok daha önce bulundu.
+Tekerlek yazıdan bağımsız bir teknik gelişmedir.~Ateş tarih öncesinin çok eski bir buluşudur.~Tarım yazıdan binlerce yıl önce başladı.
+Balık tutulsa da tarım toplumu için belirleyici olan su ve verimli topraktır.~Nehir kıyısı duvar yapmak için seçilmedi.~Altın değil, su ve toprak belirleyiciydi.
+Şanlıurfa'da Göbeklitepe var.~Çorum'da Hitit başkenti Hattuşa var.~Van, Urartu başkentinin bulunduğu il.`,
+  ['Bir kazıda büyük tahıl ambarları, mühürler ve farklı büyüklükte evler bulunuyor. Bu buluntulardan hangisi çıkarılabilir?', 'Artı ürün ve toplumsal farklılaşma vardır', 'Topluluk avcı-toplayıcıdır ve sürekli göç eder', 'Herkes eşit mala sahiptir', 'Topluluk tarımı bilmemektedir', 'Ambar artı ürünü, mühür mülkiyeti, farklı evler toplumsal farkı düşündürür.', 'Ambar ve ev, yerleşik hayatı gösterir.~Evlerin büyüklüğü farklı.~Tahıl ambarı tarımı gösterir.'],
+  ['Tarım Devrimi\'nden sonra nüfus arttı, ama iskeletlerde kısalan boy ve diş çürükleri görüldü. Bu bilgi hangi yorumu destekler?', 'Tarım hayatı her yönden kolaylaştırmadı, bedeli de oldu', 'Tarım insan sağlığını her bakımdan iyileştirdi', 'Nüfus arttığına göre beslenme çeşitlenmiş ve iyileşmiştir', 'Avcı-toplayıcılar tarımcılardan daha kalabalıktı', 'Tek tip tahıl ağırlıklı beslenme ve kalabalık yaşam sağlığı olumsuz etkileyebildi.', 'Kısalan boy ve çürükler bunun tersini gösteriyor.~Bulgular tek yönlü beslenmeyi düşündürüyor.~Nüfusun tarımdan sonra arttığı söyleniyor.']);
+O('tar-5', '11112', `
+Mısır'da firavun tanrı-kral sayılırdı; Pankuş yoktu.~Akadlarda böyle bir meclis bilinmiyor.~Hunlarda kurultay vardı.
+Sargon Akad kralıdır.~Hammurabi kanunlarıyla tanınan Babil kralıdır.~II. Ramses Kadeş'te savaşan firavundur.
+Sümerler şehir devletleri hâlinde yaşadı.~Frigler Anadolu'da bir krallık kurdu; çok daha sonra.~Lidyalılar parayı kullanmasıyla tanınır.
+Töre, sözlü hukuk kurallarıdır.~Kurultay, devlet işlerinin görüşüldüğü meclistir.~Ülüş, ülkenin hanedan üyeleri arasında paylaştırılmasıdır.
+Hunların da güçlü bir ordusu vardı.~Vergi iki devlette de vardı.~Hun hükümdarları da Çin'e elçi gönderirdi.`,
+  { s: 'Onlu sistemde 1 tümen 10 000 kişidir. 3 tümende kaç yüzlük birlik vardır?', c: [['yüzlük birlik', 300]], x: '3 · 10 000 = 30 000 asker. 30 000 / 100 = 300.', y: [[30, 'Binlik birlikleri saydın; 30 000\'i 100\'e böl.'], [30000, 'Asker sayısını buldun; 100\'e böl.'], [3000, 'Onluk birlikleri saydın.']] },
+  ['Bir hükümdar kıtlık ve yenilgilerden sonra devrilir; halk "Tanrı ondan yetkiyi aldı." der. Bu düşünce hangi anlayışa en yakındır?', 'Kut anlayışına', 'Tanrı-kral anlayışına', 'Seçimle gelen konsüllüğe', 'Yazılı hukuk anlayışına', 'Kutta yetki Tanrı\'dan gelir ve başarısız hükümdardan alınabilir.', 'Tanrı-kral zaten tanrı sayılır; yetkisinin alınması beklenmez.~Konsülleri halk meclisi seçerdi.~Yazılı bir kuraldan söz edilmiyor.']);
+O('tar-6', '11122', `
+Hitit kanunlarında tazminat ağırlıktadır.~12 Levha Roma'da pleb-patrici mücadelesiyle ilgilidir.~Urkagina ilk yazılı kanunlarla tanınır; kısas onunla özdeşleşmemiştir.
+Kölelerin firavunla mücadelesi değil; olay Roma'da.~Rahip-kral çekişmesi değil.~Asker-tüccar çekişmesi değil.
+Hitit kanunları da tabletlere yazılmıştır.~Kanunlar toplumun geneline uygulanırdı.~Tersine, görece daha yumuşaktır.
+Töre sözlü bir hukuktur; ifade doğru.~Gelenekten beslenir; ifade doğru.~Düzeni sağlar; ifade doğru.
+Yazılı kural keyfîliği azaltır.~Göçebelikle doğrudan ilgisi yok.~Sınıf farkı yazıdan kaynaklanmaz; sözlü kurallarda da olabilir. Yazı, kuralın bilinmesini sağlar.`,
+  ['Bir kanunda "Bir kişi komşusunun öküzünü öldürürse, yerine iki öküz verir." yazıyor. Bu hangi ceza anlayışına örnektir?', 'Tazminat', 'Kısas', 'Sürgün', 'Hapis', 'Zarar, malla karşılanıyor.', 'Kısasta suçun aynısı suçluya uygulanır.~Kişi ülkeden uzaklaştırılmıyor.~Kişi kapatılmıyor.'],
+  ['Hammurabi Kanunları\'nda soylunun gözünü çıkaranın gözü çıkarılır, kölenin gözünü çıkaran ise gümüş öder. Bu durum neyi gösterir?', 'Cezanın toplumsal sınıfa göre değiştiğini', 'Herkesin kanun önünde eşit olduğunu', 'Kölelerin soylulardan daha çok korunduğunu', 'Kısas ilkesinin hiç uygulanmadığını', 'Aynı suça mağdurun sınıfına göre farklı ceza veriliyor.', 'Aynı suça farklı ceza veriliyor, eşitlik yok.~Soyluya karşı suçun cezası daha ağır.~Soylu için kısas uygulanıyor.']);

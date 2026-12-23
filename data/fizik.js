@@ -11,8 +11,8 @@ B('fiz', 1, 'Queen gitaristinin gizli mesleği', 'Rock yıldızı olmak için uz
   ['Gözlük camı tasarlayan biri hangi alt dalla çalışır?', 'Optik', 'Mekanik', 'Nükleer fizik', 'Termodinamik', 'Işığın kırılması optiğin konusudur.'],
   ['Termosun kahveyi sıcak tutması hangi alt dalın konusudur?', 'Termodinamik', 'Optik', 'Atom fiziği', 'Mekanik', 'Isı alışverişi termodinamiktir.'],
   ['Yarı iletkenleri ve çipleri inceleyen alt dal hangisidir?', 'Katıhâl fiziği', 'Nükleer fizik', 'Optik', 'Mekanik', 'Katıların yapısı ve elektriksel davranışı katıhâl fiziğindedir.'],
-  ['Hangisi fiziğin tanımına en uygundur?', 'Madde ve enerji ile etkileşimlerini inceler', 'Yalnızca canlıları inceler', 'Yalnızca yıldızları inceler', 'Maddelerin yalnızca adlarını listeler', 'Fizik en küçük parçacıktan evrene kadar madde ve enerjiyi inceler.'],
-  ['CERN\'deki çarpışma deneyleri hangi alt dala girer?', 'Yüksek enerji ve plazma fiziği', 'Termodinamik', 'Optik', 'Mekanik', 'Parçacık hızlandırıcıları yüksek enerji fiziğinin aletidir.']
+  ['Hangisi fiziğin tanımına en uygundur?', 'Madde ve enerji ile etkileşimlerini inceler', 'Yalnızca canlıların yapısını ve davranışını inceler', 'Yalnızca yıldızları inceler', 'Maddelerin yalnızca adlarını listeler', 'Fizik en küçük parçacıktan evrene kadar madde ve enerjiyi inceler.'],
+  ['CERN\'deki çarpışma deneyleri hangi alt dala girer?', 'Yüksek enerji ve plazma fiziği', 'Termodinamik', 'Katıhâl ve yarı iletken fiziği', 'Mekanik', 'Parçacık hızlandırıcıları yüksek enerji fiziğinin aletidir.']
 ]);
 
 B('fiz', 3, 'Newton\'un kavgaları', 'Tarihin en zeki adamı neden herkesle küstü?', [
@@ -27,7 +27,7 @@ B('fiz', 3, 'Newton\'un kavgaları', 'Tarihin en zeki adamı neden herkesle küs
   ['Görmenin cisimden göze gelen ışıkla gerçekleştiğini deneylerle gösteren bilim insanı kimdir?', 'İbnülheysem', 'Newton', 'Hâzinî', 'Einstein', 'Karanlık oda deneyleriyle bunu savundu.'],
   ['Mizanü\'l-Hikme adlı eserinde hassas terazileri anlatan kimdir?', 'Hâzinî', 'İbnülheysem', 'Galileo', 'Newton', 'Yoğunluk ve tartı üzerine çalıştı.'],
   ['Einstein Nobel Ödülü\'nü hangi çalışmasıyla aldı?', 'Fotoelektrik olay', 'Görelilik', 'Kütle çekimi', 'Optik', 'Görelilik daha ünlü ama ödül fotoelektrik olayın açıklamasına verildi.'],
-  ['Hangisi bilim insanlarının ortak özelliklerinden değildir?', 'Kanıta bakmadan inanmak', 'Merak', 'Kararlılık', 'Yanlışını düzeltmek', 'Bilim kanıt ister.'],
+  ['Hangisi bilim insanlarının ortak özelliklerinden değildir?', 'Kanıta bakmadan inanmak', 'Merak', 'Kararlılık', 'Yanlışını görünce düzeltmek', 'Bilim kanıt ister.'],
   ['Hastanede ışın tedavisi cihazının dozunu hesaplayan meslek hangisidir?', 'Medikal fizikçi', 'Meteorolog', 'Jeolog', 'Astronom', 'Fiziğin sağlıktaki kariyer alanlarından biri.']
 ]);
 
@@ -89,10 +89,10 @@ B('fiz', 12, 'Radar seni niye yakaladı?', 'Ortalaman 80 iken nasıl ceza yersin
   ozet('Yol skaler, yer değiştirme vektörel.', 'Sürat = yol/zaman, hız = yer değiştirme/zaman.', 'Yön değişse bile hız değişir, ivme vardır.')
 ], [
   ['Bisikletli 300 m doğuya, sonra 100 m batıya gidiyor. Yer değiştirmesi nedir?', '200 m doğu', '400 m doğu', '200 m batı', '400 m', '300 − 100 = 200, doğu yönünde. Aldığı yol ise 400 m.'],
-  ['Aynı bisikletli bunu 50 saniyede yaptıysa ortalama sürati kaç m/s\'dir?', '8', '4', '6', '2', 'Yol 400 m: 400 / 50 = 8. Ortalama hızı ise 4 m/s doğu.'],
+  ['Bisikletli 300 m doğuya, sonra 100 m batıya toplam 50 saniyede gidiyor. Ortalama sürati kaç m/s\'dir?', '8', '4', '6', '2', 'Yol 400 m: 400 / 50 = 8. Ortalama hızı ise 4 m/s doğu.'],
   ['Otomobil 1,5 saatte 120 km gidiyor. Ortalama sürati kaç km/h\'tir?', '80', '180', '90', '60', '120 / 1,5 = 80.'],
   ['Arabanın göstergesi neyi gösterir?', 'Anlık sürat', 'Ortalama hız', 'Yer değiştirme', 'İvme', 'O andaki büyüklüğü gösterir, yön söylemez.'],
-  ['Hangi durumda ivme yoktur?', 'Düz yolda sabit 90 km/h ile giderken', 'Virajı sabit süratle dönerken', 'Fren yaparken', 'Yeşilde kalkarken', 'Ne büyüklük ne yön değişiyor. Virajda yön değiştiği için ivme vardır.']
+  ['Hangi durumda ivme yoktur?', 'Düz yolda sabit 90 km/h ile giderken', 'Virajı sabit 90 km/h süratle dönerken', 'Fren yaparken', 'Yeşilde kalkarken', 'Ne büyüklük ne yön değişiyor. Virajda yön değiştiği için ivme vardır.']
 ]);
 
 B('fiz', 15, 'Gitar teli ne yapıyor?', 'Tekerlek, piston ve gitar teli: üçü de hareketli ama hiçbiri aynı değil.', [
@@ -105,10 +105,10 @@ B('fiz', 15, 'Gitar teli ne yapıyor?', 'Tekerlek, piston ve gitar teli: üçü 
   ozet('Öteleme: komple kayma.', 'Dönme: eksen etrafında.', 'Titreşim: denge etrafında git gel.')
 ], [
   ['Davul zarının hareketi hangi türdür?', 'Titreşim', 'Öteleme', 'Dönme', 'Hareketsizdir', 'Denge konumunun iki yanında gidip gelir.'],
-  ['Düz yolda ilerleyen arabanın gövdesi ve tekeri sırayla hangi hareketi yapar?', 'Öteleme; dönme ve öteleme', 'Dönme; titreşim', 'Öteleme; titreşim', 'Dönme; dönme', 'Gövde yalnız ilerler, teker hem döner hem ilerler.'],
-  ['Hangisi yalnızca dönme hareketine örnektir?', 'Tavan vantilatörünün kanatları', 'Yürüyen merdiven basamağı', 'Salıncak', 'Yuvarlanan top', 'Kanatların ekseni yerinde durur. Yuvarlanan top ayrıca ilerler.'],
+  ['Düz yolda ilerleyen arabanın gövdesi ve tekeri sırayla hangi hareketi yapar?', 'Öteleme; dönme ve öteleme', 'Dönme; titreşim', 'Titreşim ve öteleme; öteleme', 'Dönme; dönme', 'Gövde yalnız ilerler, teker hem döner hem ilerler.'],
+  ['Hangisi yalnızca dönme hareketine örnektir?', 'Tavan vantilatörünün kanatları', 'Yürüyen merdiven basamağı', 'Salıncak', 'Yokuş aşağı yuvarlanan top', 'Kanatların ekseni yerinde durur. Yuvarlanan top ayrıca ilerler.'],
   ['Telin titreşen kısmı kısaltılırsa ses nasıl değişir?', 'İncelir', 'Kalınlaşır', 'Yalnızca kısılır', 'Değişmez', 'Kısa tel daha hızlı titreşir, ses incelir.'],
-  ['Dünya\'nın Güneş ve kendi ekseni çevresindeki hareketi için ne söylenebilir?', 'Birden fazla hareketi aynı anda yapar', 'Yalnızca titreşir', 'Yalnızca kendi ekseninde döner', 'Hareketsizdir', 'Hem kendi ekseninde döner hem yörüngesinde ilerler.']
+  ['Dünya\'nın Güneş ve kendi ekseni çevresindeki hareketi için ne söylenebilir?', 'Birden fazla hareketi aynı anda yapar', 'Yalnızca titreşir', 'Yalnızca kendi ekseni çevresinde döner', 'Hareketsizdir', 'Hem kendi ekseninde döner hem yörüngesinde ilerler.']
 ]);
 
 B('fiz', 17, 'Çivili yatakta uyuyan adam', 'Tek çivi deler, bin çivi delmez. Nasıl?', [
@@ -122,7 +122,7 @@ B('fiz', 17, 'Çivili yatakta uyuyan adam', 'Tek çivi deler, bin çivi delmez. 
 ], [
   ['Aynı kuvvet uygulanırken alan yarıya inerse basınç ne olur?', '2 katına çıkar', 'Yarıya iner', 'Değişmez', '4 katına çıkar', 'P = F/A: payda yarıya inince sonuç ikiye katlanır.'],
   ['600 N ağırlığındaki kişi toplam 0,03 m² tabanla duruyor. Basınç kaç Pa\'dır?', '20 000', '18', '2000', '200', '600 / 0,03 = 20 000 Pa.'],
-  ['Hangisi basıncı azaltmak için yapılmıştır?', 'Kamyonun çok tekerlekli olması', 'Bıçağın bilenmesi', 'Çivinin sivri olması', 'Kramponun dişleri', 'Teker sayısı artınca toplam temas alanı büyür.'],
+  ['Hangisi basıncı azaltmak için yapılmıştır?', 'Kamyonun çok tekerlekli olması', 'Bıçağın ağzının iyice bilenmesi', 'Çivinin sivri olması', 'Kramponun dişleri', 'Teker sayısı artınca toplam temas alanı büyür.'],
   ['Kumda ilerlemek isteyen arazi aracının lastik havası neden indirilir?', 'Temas alanı artsın diye', 'Araç hafiflesin diye', 'Motor soğusun diye', 'Sürtünme sıfırlansın diye', 'Alan artar, yere basınç azalır.'],
-  ['Özdeş tuğla hangi konumda yere en büyük basıncı yapar?', 'En küçük yüzü üzerinde', 'En büyük yüzü üzerinde', 'Her konumda aynı', 'Ortanca yüzü üzerinde', 'Ağırlık aynı, alan en küçük olunca basınç en büyük.']
+  ['Aynı tuğla hangi konumda yere en büyük basıncı yapar?', 'En küçük yüzü üzerinde', 'En büyük yüzü üzerinde', 'Her konumda aynı', 'Ortanca yüzü üzerinde', 'Ağırlık aynı, alan en küçük olunca basınç en büyük.']
 ]);

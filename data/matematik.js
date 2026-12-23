@@ -77,7 +77,7 @@ B('mat', 6, 'Kafadan 99 × 101', 'Hesap makinesinden hızlı olmanın numarası 
   ['(2x + 1)² açılımı hangisidir?', '4x² + 4x + 1', '4x² + 1', '2x² + 4x + 1', '4x² + 2x + 1', '(2x)² + 2·2x·1 + 1² = 4x² + 4x + 1.'],
   ['x² − 49 ifadesinin çarpanları hangisidir?', '(x − 7)(x + 7)', '(x − 7)²', '(x + 7)²', 'x(x − 49)', 'İki kare farkı: x² − 7².'],
   ['a + b = 7 ve ab = 10 ise a² + b² kaçtır?', '29', '49', '39', '69', '(a + b)² − 2ab = 49 − 20 = 29.'],
-  ['Hangisi bir özdeşliktir?', '3(x + 2) = 3x + 6', '3x + 2 = 8', 'x² = 9', 'x + 1 = 2x', 'Yalnız birincisi her x için doğru. Diğerleri belli değerlerde doğru.']
+  ['Hangisi bir özdeşliktir?', '3(x + 2) = 3x + 6', '3x + 2 = 8', 'x² = 9', 'x + 1 = 2x', 'Sol tarafı açınca 3x + 6 çıkar; her x için doğru. Diğerleri yalnız belli değerlerde doğru.']
 ]);
 
 B('mat', 8, 'Rampa tasarla: doğrusal fonksiyon', 'Bir bisiklet rampasını iki sayıyla anlatabilir misin?', [
@@ -125,7 +125,7 @@ B('mat', 11, 'Hangi paket kazık?', 'İki tarifeden hangisi seni dolandırıyor?
   ['−3x ≥ 12 eşitsizliğinin çözümü hangisidir?', 'x ≤ −4', 'x ≥ −4', 'x ≥ 4', 'x ≤ 4', '−3\'e bölünce yön değişir: x ≤ −4.'],
   ['A tarifesi 50 + 10x, B tarifesi 20x. Hangi x değerinde eşitlenirler?', '5', '10', '2', '50', '50 + 10x = 20x, 10x = 50, x = 5.'],
   ['Bisiklet için 2400 TL biriktirdin, haftada 300 TL ekliyorsun. Fiyatı 6000 TL. En az kaç hafta lazım?', '12', '20', '8', '11', '2400 + 300x ≥ 6000, x ≥ 12.'],
-  ['2 < 3x − 1 ≤ 8 eşitsizliğini sağlayan tam sayıların toplamı kaçtır?', '5', '6', '3', '4', '3 < 3x ≤ 9, yani 1 < x ≤ 3. Tam sayılar 2 ve 3, toplam 5.']
+  ['2 < 3x − 1 ≤ 8 eşitsizliğini sağlayan tam sayıların toplamı kaçtır?', '5', '6', '3', '2', '3 < 3x ≤ 9, yani 1 < x ≤ 3. Tam sayılar 2 ve 3, toplam 5.']
 ]);
 
 B('mat', 13, 'Kapanmayan üçgen', 'Üç çubuk verdiler ama üçgen yapamıyorsun. Neden?', [
@@ -154,7 +154,7 @@ B('mat', 15, 'Grup logosu: ötele, yansıt, döndür', 'Bir şimşekten kaç log
   ozet('Üç dönüşümde de şekil eş kalır.', 'Paralel iki yansıma = öteleme.', 'Kesişen iki yansıma = dönme.')
 ], [
   ['(3, −2) noktasının x eksenine göre yansıması hangisidir?', '(3, 2)', '(−3, −2)', '(−3, 2)', '(−2, 3)', 'x aynı kalır, y işaret değiştirir.'],
-  ['Hangi özellik dönme sonunda değişebilir?', 'Şeklin yönü', 'Kenar uzunlukları', 'Açı ölçüleri', 'Alanı', 'Dönme şekli eş bırakır, yalnızca duruşu değişir.'],
+  ['Hangi özellik dönme sonunda değişebilir?', 'Şeklin duruşu', 'Kenar uzunlukları', 'Açı ölçüleri', 'Alanı', 'Dönme şekli eş bırakır, yalnızca duruşu değişir.'],
   ['(1, 4) noktası 5 birim sola, 1 birim yukarı ötelenirse nereye gelir?', '(−4, 5)', '(6, 5)', '(−4, 3)', '(2, −1)', '1 − 5 = −4 ve 4 + 1 = 5.'],
   ['Kesişen iki doğruya göre art arda yansıma neye denktir?', 'Dönme', 'Öteleme', 'Büyütme', 'Tek yansıma', 'Dönmenin merkezi doğruların kesiştiği noktadır.'],
   ['(2, 5) noktası orijin etrafında 180° dönerse hangi noktaya gelir?', '(−2, −5)', '(5, 2)', '(−5, 2)', '(2, −5)', 'Yarım turda iki koordinat da işaret değiştirir.']
@@ -169,9 +169,9 @@ B('mat', 17, 'Oyuncak araba gerçek mi? Benzerlik', '1/18 model arabanın her pa
   kart('Dikkat: çevre ve alan', '<p>Benzerlik oranı k ise çevre k katına, <b>alan k² katına</b> çıkar.</p><p>Kenarları 2 kat büyüyen afişe 4 kat kâğıt gider.</p>'),
   ozet('Benzerlik: açılar eşit, kenarlar orantılı.', 'AA benzerlik için yeter.', 'Alan oranı k².')
 ], [
-  ['Kenarları 3, 4, 5 olan üçgene benzer üçgenin en uzun kenarı 15 ise çevresi kaçtır?', '36', '12', '24', '45', 'k = 3. Kenarlar 9, 12, 15; çevre 36.'],
+  ['Kenarları 3, 4, 5 olan üçgene benzer üçgenin en uzun kenarı 15 ise çevresi kaçtır?', '36', '12', '22', '45', 'k = 3. Kenarlar 9, 12, 15; çevre 36.'],
   ['Hangisi iki üçgenin eş olduğunu garanti etmez?', 'Üç açının eşit olması', 'Üç kenarın eşit olması', 'İki kenar ve arasındaki açının eşit olması', 'İki açı ve arasındaki kenarın eşit olması', 'Üç açı yalnızca benzerliği garanti eder.'],
-  ['1,5 m sopanın gölgesi 2 m iken direğin gölgesi 8 m. Direk kaç metredir?', '6', '4', '10,6', '12', '1,5/2 = h/8, h = 6.'],
+  ['1,5 m sopanın gölgesi 2 m iken direğin gölgesi 8 m. Direk kaç metredir?', '6', '4', '10,7', '12', '1,5/2 = h/8, h = 6.'],
   ['Benzerlik oranı 1/3 olan iki üçgenin alanları oranı kaçtır?', '1/9', '1/3', '1/6', '1/27', 'Alan oranı, benzerlik oranının karesidir.'],
-  ['1/18 ölçekli modelde boy 25 cm ise gerçek araba kaç metredir?', '4,5', '1,38', '45', '3,5', '25 · 18 = 450 cm = 4,5 m.']
+  ['1/18 ölçekli modelde boy 25 cm ise gerçek araba kaç metredir?', '4,5', '1,39', '45', '3,5', '25 · 18 = 450 cm = 4,5 m.']
 ]);

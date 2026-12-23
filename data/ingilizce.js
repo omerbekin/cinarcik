@@ -42,7 +42,7 @@ B('ing', 13, 'Who is the new singer?', 'Gruba yeni vokal geliyor. Tarifinden tan
   tahmin('"He is 12. He is ____ to drive."', 'too young', 'young enough', 'enough young', '"Fazla genç": araba süremez. enough sıfattan sonra gelir.'),
   ozet('look like: görünüş. be like: kişilik.', 'have + saç, göz.', 'too + sıfat, sıfat + enough.')
 ], [
-  ['"What does she look like?" sorusuna uygun cevap hangisidir?', 'She is slim and has wavy hair.', 'She is kind.', 'She likes music.', 'She is fine.', 'Görünüş soruluyor.'],
+  ['"What does she look like?" sorusuna uygun cevap hangisidir?', 'She is slim and has wavy hair.', 'She is kind.', 'She likes rock music and football.', 'She is fine.', 'Görünüş soruluyor.'],
   ['He always gives his things to others. He is ____.', 'generous', 'rude', 'careless', 'moody', 'Cömert.'],
   ['The coffee is ____ to drink. Wait a minute.', 'too hot', 'hot enough', 'enough hot', 'too hotly', 'Gereğinden fazla sıcak.'],
   ['She is ____ to join the band. She can play very well.', 'good enough', 'enough good', 'too bad', 'good too', 'sıfat + enough.'],
@@ -58,9 +58,9 @@ B('ing', 17, 'Mechanic by day, rocker by night', 'Usta gündüz ne iş yapıyor,
   esle('Aile', [['cousin', 'kuzen'], ['nephew', 'erkek yeğen'], ['niece', 'kız yeğen'], ['stepmother', 'üvey anne'], ['relative', 'akraba']]),
   ozet('What do you do? = mesleğin ne?', 'an + sesli harf sesi.', 'at home, at work, in an office.')
 ], [
-  ['"What does your father do?" – "____."', 'He is a pharmacist', 'He is cooking', 'He does well', 'He is tall', 'Meslek soruluyor.'],
+  ['"What does your father do?" – "____."', 'He is a pharmacist', 'He is cooking', 'He does well', 'He is tall and very friendly', 'Meslek soruluyor.'],
   ['My aunt is ____ architect.', 'an', 'a', 'the a', '–', 'a sesiyle başlıyor.'],
-  ['A lawyer ____ people in court.', 'defends', 'designs', 'shoots', 'develops', 'defend: savunmak.'],
+  ['A lawyer ____ people in court.', 'defends', 'designs', 'treats', 'develops', 'defend: savunmak.'],
   ['She works ____ a law firm in İzmir.', 'at', 'on', 'to', 'of', 'İş yeri için at kullanılır.'],
   ['My sister\'s son is my ____.', 'nephew', 'niece', 'cousin', 'stepson', 'Kız kardeşin oğlu: nephew.']
 ]);

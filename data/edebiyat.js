@@ -9,10 +9,10 @@ B('ede', 1, 'Iron Maiden\'ın şiir ödevi', '13 dakikalık bir metal şarkısı
   kart('Edebiyat güzel sanattır', '<p>Resmin malzemesi boya, müziğinki ses, edebiyatınki <b>dil</b>dir. Hepsinin derdi estetik.</p><p>Gerçeği alır, hayal gücüyle yeniden kurar: <b>kurmaca</b>.</p>'),
   ozet('İmge: zihindeki özgün görüntü.', 'Sembol: temsil eder.', 'Örtük ileti: söylemez, sezdirir.')
 ], [
-  ['Hangisinde edebî dil kullanılmıştır?', 'Rüzgâr kapıda eski bir şarkı mırıldanıyordu.', 'Rüzgâr saatte 30 km hızla esiyor.', 'Kapı ahşaptan yapılmıştır.', 'Yarın rüzgâr bekleniyor.', 'Rüzgâr insan gibi düşünülmüş, bir görüntü kurulmuş.'],
+  ['Hangisinde edebî dil kullanılmıştır?', 'Rüzgâr kapıda eski bir şarkı mırıldanıyordu.', 'Rüzgâr bugün saatte yaklaşık 30 km hızla esiyor.', 'Kapı ahşaptan yapılmıştır.', 'Yarın rüzgâr bekleniyor.', 'Rüzgâr insan gibi düşünülmüş, bir görüntü kurulmuş.'],
   ['Şiirde "terazi"nin adaleti temsil etmesine ne denir?', 'Sembol', 'Redif', 'Ölçü', 'Uyak', 'Somut bir nesne soyut bir kavramın yerine geçer.'],
-  ['Edebiyatı diğer güzel sanatlardan ayıran nedir?', 'Malzemesinin dil olması', 'Estetik amaç gütmesi', 'İnsanı anlatması', 'Duygu uyandırması', 'Diğerleri bütün sanatlarda ortaktır.'],
-  ['"Kapıyı bu kez çarpmadan çıktı." cümlesinin örtük iletisi hangisidir?', 'Daha önce kapıyı çarparak çıkmıştı', 'Kapı bozuktu', 'Dışarısı soğuktu', 'Geri gelmeyecek', '"Bu kez" sözü öncesini sezdirir.'],
+  ['Edebiyatı diğer güzel sanatlardan ayıran nedir?', 'Malzemesinin dil olması', 'Estetik bir amaç gütmesi', 'İnsanı anlatması', 'Duygu uyandırması', 'Diğerleri bütün sanatlarda ortaktır.'],
+  ['"Kapıyı bu kez çarpmadan çıktı." cümlesinin örtük iletisi hangisidir?', 'Daha önce kapıyı çarparak çıkmıştı', 'Kapının kolu bozuk olduğu için zorlandı', 'Dışarısı soğuktu', 'Geri gelmeyecek', '"Bu kez" sözü öncesini sezdirir.'],
   ['Bir sözcüğün zihinde başka kavramları uyandırmasına ne denir?', 'Çağrışım', 'Kurmaca', 'Redif', 'Betimleme', 'Yağmurun hüznü akla getirmesi gibi.']
 ]);
 
@@ -42,7 +42,7 @@ B('ede', 3, 'Deneme: kafandakini yazmak serbest', '1580\'de bir adam "konu benim
   ozet('Deneme: samimi, öznel, kanıtsız.', 'Makale: kanıtlı, tezli.', 'Sanatsal betimleme izlenim katar.')
 ], [
   ['Deneme türünün kurucusu kabul edilen yazar kimdir?', 'Montaigne', 'Nurullah Ataç', 'Coleridge', 'Homeros', 'Denemeler\'in ilk baskısı 1580.'],
-  ['Hangisi denemenin özelliği değildir?', 'Bilimsel kanıt sunma zorunluluğu', 'Samimi anlatım', 'Konu özgürlüğü', 'Kişisel görüş', 'Kanıt zorunluluğu makaleye özgüdür.'],
+  ['Hangisi denemenin özelliği değildir?', 'Bilimsel kanıt sunma zorunluluğu', 'Samimi ve içten bir anlatım kullanma', 'Konu özgürlüğü', 'Kişisel görüş', 'Kanıt zorunluluğu makaleye özgüdür.'],
   ['"Sahil 3 km uzunluğunda, kumu ince taneli." cümlesi neye örnektir?', 'Açıklayıcı betimleme', 'Sanatsal betimleme', 'Öyküleme', 'Tartışma', 'Nesnel, ölçülebilir bilgi.'],
   ['Türk edebiyatında denemeleriyle tanınan yazar hangisidir?', 'Nurullah Ataç', 'Mehmet Âkif Ersoy', 'Ömer Seyfettin', 'Karacaoğlan', 'Günlerin Getirdiği, Karalama Defteri.'],
   ['"Deniz, yorgun bir dev gibi nefes alıyordu." cümlesi hangi anlatıma uygundur?', 'Sanatsal betimleme', 'Açıklayıcı betimleme', 'Tanımlama', 'Sayısal veri', 'İzlenim ve benzetme içeriyor.']
@@ -57,7 +57,7 @@ B('ede', 6, 'Backstage: mülakat ve ikna', 'Bir ünlüye tek soru hakkın olsa n
   kart('Konuşmada ikna', '<p>Tek ana düşünce seç. Üç dayanak bul. Göz teması kur, <b>vurgu</b> ve <b>tonlama</b>yı değiştir, sus: duraklamak davuldaki es gibidir, vuruşu güçlendirir.</p>'),
   ozet('Mülakat: hazırlıklı, kişi odaklı.', 'Uzman sözü = tanık gösterme.', 'İyi soru evet/hayırla bitmez.')
 ], [
-  ['Mülakatın temel amacı nedir?', 'Kişiyi ve düşüncelerini tanıtmak', 'Haber yalanlamak', 'Olay örgüsü kurmak', 'Şiir yazmak', 'Alanında tanınmış biri seçilir.'],
+  ['Mülakatın temel amacı nedir?', 'Kişiyi ve düşüncelerini tanıtmak', 'Haber yalanlamak', 'Kurmaca bir olay örgüsü oluşturmak', 'Şiir yazmak', 'Alanında tanınmış biri seçilir.'],
   ['"Atatürk\'ün dediği gibi…" diye başlayan bir gelişme hangi yola örnektir?', 'Tanık gösterme', 'Tanımlama', 'Sayısal veri', 'Karşılaştırma', 'Güvenilir birinin sözüne dayanılır.'],
   ['Mülakat öncesinde yapılması gereken ilk iş hangisidir?', 'Kişi hakkında araştırma', 'Yazıyı yayımlama', 'Fotoğraf düzenleme', 'Soruları görüşmede uydurma', 'Araştırmadan iyi soru çıkmaz.'],
   ['"Bisiklet otomobilden yavaştır ama park derdi yoktur." hangi yola örnektir?', 'Karşılaştırma', 'Tanık gösterme', 'Tanımlama', 'Örnekleme', 'İki varlığın farkları anlatılıyor.'],
@@ -77,7 +77,7 @@ B('ede', 10, 'Kaşağı: itiraf edilemeyen yalan', 'Bir çocuk suçu kardeşine 
   ['Türk edebiyatında durum hikâyesinin önemli temsilcisi kimdir?', 'Sait Faik Abasıyanık', 'Ömer Seyfettin', 'Mehmet Âkif Ersoy', 'Nurullah Ataç', 'Ömer Seyfettin olay hikâyesinin temsilcisidir.'],
   ['Kaşağı hikâyesinin teması hangisidir?', 'Vicdan azabı', 'At bakımı', 'Çiftlik hayatı', 'Kaşağının kırılması', 'Diğerleri olay ya da mekânla ilgilidir.'],
   ['Hangisi hikâyenin yapı unsurlarından değildir?', 'Uyak', 'Kişiler', 'Mekân', 'Zaman', 'Uyak şiirle ilgilidir.'],
-  ['Hangisi bir ana düşünce cümlesidir?', 'Dürüstlük, bedeli ağır olsa da ertelenmemelidir.', 'Dürüstlük', 'Bir çocuğun yalanı', 'Çiftlikte geçen bir yaz', 'Ana düşünce tam bir yargı bildirir.']
+  ['Hangisi bir ana düşünce cümlesidir?', 'Dürüstlük, bedeli ağır olsa da ertelenmemelidir.', 'Dürüstlük', 'Kardeşine iftira atan bir çocuğun yaşadıkları', 'Çiftlikte geçen bir yaz', 'Ana düşünce tam bir yargı bildirir.']
 ]);
 
 B('ede', 12, 'Anı: geri dönüp bakmak', 'Ödülü reddeden şairi duydun mu?', [
@@ -89,9 +89,9 @@ B('ede', 12, 'Anı: geri dönüp bakmak', 'Ödülü reddeden şairi duydun mu?',
   kart('Yazarın tutumu', '<p>Metni okurken sor: Yazar neden yazmış? Bilgi mi veriyor, etkilemek mi istiyor? Özlemle mi, öfkeyle mi, alayla mı bakıyor? Buna <b>yazarın tutumu</b> denir.</p>'),
   ozet('Anı sonradan, günlük günü gününe.', 'Anı gerçek, hikâye kurmaca.', 'İstiklal Marşı: 12 Mart 1921, Mehmet Âkif.')
 ], [
-  ['Anıyı günlükten ayıran temel fark hangisidir?', 'Olaydan sonra yazılması', 'Gerçek olması', 'Kişisel olması', 'Düzyazı olması', 'Günlük sıcağı sıcağına yazılır.'],
+  ['Anıyı günlükten ayıran temel fark hangisidir?', 'Olaydan sonra yazılması', 'Gerçek olması', 'Kişisel olması', 'Düzyazı biçiminde yazılması', 'Günlük sıcağı sıcağına yazılır.'],
   ['İstiklal Marşı ne zaman kabul edilmiştir?', '12 Mart 1921', '29 Ekim 1923', '23 Nisan 1920', '30 Ağustos 1922', 'Kurtuluş Savaşı sürerken.'],
-  ['Mehmet Âkif İstiklal Marşı\'nı neden Safahat\'a almamıştır?', 'Milletin eseri saydığı için', 'Beğenmediği için', 'Kaybettiği için', 'Yasak olduğu için', '"O benim değil, milletimindir" anlayışıyla.'],
+  ['Mehmet Âkif İstiklal Marşı\'nı neden Safahat\'a almamıştır?', 'Milletin eseri saydığı için', 'Beğenmediği için', 'Kaybettiği için', 'Basımı yasaklandığı için', '"O benim değil, milletimindir" anlayışıyla.'],
   ['Anı türü için hangisi söylenemez?', 'Kurmaca kişilere dayanır', 'Yaşanmış olayları anlatır', 'Tarihe kaynaklık edebilir', 'Öznel olabilir', 'Kişiler ve olaylar gerçektir.'],
   ['Yazarın çocukluğundaki mahalleyi yıllar sonra özlemle anlattığı metin hangi türdedir?', 'Anı', 'Günlük', 'Makale', 'Hikâye', 'Yaşanmış ve sonradan yazılmış.']
 ]);

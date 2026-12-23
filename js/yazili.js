@@ -32,54 +32,43 @@ const YAZILI = app => {
   const geri = (yol, ad) => `<p><button type="button" ${NOK}="${yol}">${ad}</button></p>`;
   const sayfa = h => { S.innerHTML = `<div class="metin yz">${h}</div>`; scrollTo(0, 0); };
 
-  /* ---------- Bugün ---------- */
-  const yapildi = m => {
-    const b = gunBasi();
-    if (m.k === 'islem') return (Z().g[m.x]?.t || 0) >= b;
-    if (m.k === 'deneme') return Z().d.some(r => r.d === m.d && r.t >= b);
-    return sorular(m.d, m.x).some(q => (Z().s[q.id]?.t || 0) >= b);
-  };
+  /* ---------- Görevler: günlük listeye motor.js koyar ---------- */
+  const yapildi = m => { const b = gunBasi(); return m.k === 'islem' ? (Z().g[m.x]?.t || 0) >= b : sorular(m.d, m.x).some(q => (Z().s[q.id]?.t || 0) >= b); };
+  const gecerli = m => !!KONU[m.d] && (m.k === 'islem' ? URET.some(u => u.id === m.x) : sorular(m.d, m.x).length > 0);
+  /* Üç hafta içindeki sınavlar için sıralı öneriler: en yakın dersin zayıf konusu, işlem, sonraki ders */
   const gorevUret = () => {
     const yakin = sinavlar().filter(x => x.n !== null && x.n > 0 && x.n <= 21), l = [];
     const konuSec = d => secili(d).filter(k => sorular(d, k).length).map(k => ({ k, p: durum(d, k), h: KONU[d].find(x => x.k === k).h })).sort((a, b) => (a.p ?? -1) - (b.p ?? -1) || b.h - a.h)[0];
     const islemSec = d => URET.filter(u => u.d === d && secili(d).includes(u.k)).sort((a, b) => (Z().g[a.id]?.t || 0) - (Z().g[b.id]?.t || 0))[0];
     const ekle = m => { if (m && l.length < 3 && !l.some(x => x.k === m.k && x.d === m.d && x.x === m.x)) l.push(m); };
     if (!yakin.length) return l;
-    const [bir, ...ote] = yakin, denendi = d => Z().d.some(r => r.d === d);
-    if (secili(bir.d).length && bir.n <= 3 && !denendi(bir.d)) ekle({ k: 'deneme', d: bir.d, x: '' });
-    else { const k = konuSec(bir.d); if (k) ekle({ k: 'konu', d: bir.d, x: k.k }); }
-    const mat = ote.find(x => x.d === 'mat') || (bir.d === 'mat' ? bir : null) || yakin.find(x => islemSec(x.d));
+    const [bir, ...ote] = yakin, k1 = konuSec(bir.d); if (k1) ekle({ k: 'konu', d: bir.d, x: k1.k });
+    const mat = (islemSec(bir.d) ? bir : null) || ote.find(x => x.d === 'mat') || yakin.find(x => islemSec(x.d));
     const i = mat && islemSec(mat.d); if (i) ekle({ k: 'islem', d: mat.d, x: i.id });
     const uc = ote.filter(x => x !== mat || ote.length === 1).sort((a, b) => a.n - b.n)[0] || bir, k = konuSec(uc.d);
     if (k) ekle({ k: 'konu', d: uc.d, x: k.k });
     return l;
   };
-  const bugun = () => {
-    const g = Z().gun, t = gunKodu();
-    if (!g || g.t !== t) { Z().gun = { t, l: gorevUret() }; kaydet(); }
-    return Z().gun.l.filter(m => KONU[m.d] && (m.k === 'deneme' || (m.k === 'islem' ? URET.some(u => u.id === m.x) : sorular(m.d, m.x).length)));
-  };
-  const planYenile = () => { Z().gun = null; };
+  const planYenile = () => app.motor.yenile();
   const gorevSatir = m => {
     const ok = yapildi(m), D = DERS[m.d].ad;
-    const [ad, alt, yol] = m.k === 'deneme' ? [`${D}: deneme sınavı`, '7 soru, 40 dakika', `yazili-${m.d}-deneme`]
-      : m.k === 'islem' ? [`${D}: ${URET.find(u => u.id === m.x).ad}`, '5 işlem, yaklaşık 5 dakika', `yazili-${m.d}-islem-${m.x}`]
-        : [`${D}: ${KONU[m.d].find(k => k.k === m.x).ad}`, '1 açık uçlu soru, yaklaşık 5 dakika', `yazili-${m.d}-konu-${KONU[m.d].findIndex(k => k.k === m.x)}`];
+    const [ad, alt, yol] = m.k === 'islem' ? [`${D}: ${URET.find(u => u.id === m.x).ad}`, '5 işlem, yaklaşık 5 dakika', `yazili-${m.d}-islem-${m.x}`]
+      : [`${D}: ${KONU[m.d].find(k => k.k === m.x).ad}`, '1 açık uçlu soru, yaklaşık 5 dakika', `yazili-${m.d}-konu-${KONU[m.d].findIndex(k => k.k === m.x)}`];
     return `<a class="bolum gorev ${ok ? 'tamam' : ''}" href="#${yol}" ${renk(m.d)}><span class="kutucuk" aria-hidden="true">${ok ? '✓' : ''}</span><span><strong>${ad}</strong><small>${ok ? 'Bugün yapıldı' : alt}</small></span></a>`;
   };
   const anaBolum = () => {
     const l = sinavlar().filter(x => x.n !== null && x.n >= 0); if (!l.length) return '';
-    const b = bugun(), a = Z().a;
-    return `<section class="bant yazili"><div class="ic"><h2>Yazılıya hazırlık</h2><p class="alt-yazi">Sıradaki sınav: <b>${DERS[l[0].d].ad}</b>, ${tarihYaz(tarih(l[0].d))} (${kalanYaz(l[0].n).toLocaleLowerCase('tr')}).</p>${a ? `<p><a class="dugme ana" href="#yazili-${a.d}-deneme">Yarım kalan ${DERS[a.d].ad} denemesi</a></p>` : ''}${b.length ? `<h3>Bugün için</h3><div class="liste">${b.map(gorevSatir).join('')}</div>` : ''}<div class="sira" style="margin-top:16px"><button type="button" ${NOK}="yazili">Bütün sınavlar ve denemeler</button></div></div></section>`;
+    const a = Z().a, dn = l[0].n <= 4 && l[0].n > 0 && !a && secili(l[0].d).length && !Z().d.some(r => r.d === l[0].d);
+    return `<section class="bant yazili"><div class="ic"><h2>Yazılıya hazırlık</h2><p class="alt-yazi">Sıradaki sınav: <b>${DERS[l[0].d].ad}</b>, ${tarihYaz(tarih(l[0].d))} (${kalanYaz(l[0].n).toLocaleLowerCase('tr')}).</p>${a ? `<p><a class="dugme ana" href="#yazili-${a.d}-deneme">Yarım kalan ${DERS[a.d].ad} denemesi</a></p>` : ''}${dn ? `<p><a class="dugme" href="#yazili-${l[0].d}-deneme">${DERS[l[0].d].ad} denemesi çöz (40 dakika)</a></p>` : ''}<div class="sira" style="margin-top:16px"><button type="button" ${NOK}="yazili">Bütün sınavlar ve denemeler</button></div></div></section>`;
   };
 
   /* ---------- Sınav listesi ---------- */
   const liste = () => {
-    const l = sinavlar(), gelecek = l.filter(x => x.n === null || x.n >= 0), gecen = l.filter(x => x.n !== null && x.n < 0), b = bugun();
+    const l = sinavlar(), gelecek = l.filter(x => x.n === null || x.n >= 0), gecen = l.filter(x => x.n !== null && x.n < 0), b = gorevUret();
     const kart = x => { const son = Z().d.filter(r => r.d === x.d).pop(); return `<a class="bolum" href="#yazili-${x.d}" ${renk(x.d)}><span class="gun"><b>${x.n === null ? '?' : x.n < 0 ? '✓' : x.n}</b>${x.n === null || x.n < 0 ? '' : 'gün'}</span><span><strong>${DERS[x.d].ad}</strong><small>${tarih(x.d) ? tarihYaz(tarih(x.d)) : 'Tarih girilmedi'}${x.d === 'mat' && tarih('mat') === TAKVIM.mat ? ' · ülke geneli' : ''}</small><small>${son ? `Son deneme: ${son.p}/100` : 'Henüz deneme çözülmedi'}</small></span></a>`; };
     sayfa(`${geri('', 'Garaja dön')}<h2>Yazılıya hazırlık</h2>
 <p class="alt-yazi">Yazılılarda cevabı sen oluşturursun. Buradaki sorular da öyle: önce çöz, sonra örnek cevap ve puanlama anahtarıyla kendini değerlendir.</p>
-${b.length ? `<h3>Bugün için</h3><div class="liste">${b.map(gorevSatir).join('')}</div>` : ''}
+${b.length ? `<h3>Sıradaki çalışmalar</h3><div class="liste">${b.map(gorevSatir).join('')}</div>` : ''}
 <h3>Sınavlar</h3><div class="liste">${gelecek.map(kart).join('') || '<p>Bu dönemin sınavları bitti. Çalışmaya aşağıdan devam edebilirsin.</p>'}</div>
 ${gecen.length ? `<h3>Geçen sınavlar</h3><div class="liste">${gecen.map(kart).join('')}</div>` : ''}
 <p class="giris" style="margin-top:22px">Tarihler MEB'in 22 Aralık 2026 duyurusundan alındı. Okulun farklı bir gün açıklarsa dersin sayfasından değiştir.</p>`);
@@ -117,7 +106,7 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
 <div class="olcut">${q.o.map((o, i) => `<label><input type="checkbox" data-o="${i}" ${r[i] ? 'checked' : ''}><span>${o[1]}</span><b>${o[0]} puan</b></label>`).join('')}</div><p class="toplam" aria-live="polite">Bu sorudan: <b>${puanla(q, r)}/10</b></p>`;
   };
   const puanDinle = (el, q, r, son = () => { }) => { el.onchange = e => { if (e.target.dataset.o == null) return; r[+e.target.dataset.o] = e.target.checked; $('.toplam', el).innerHTML = `Bu sorudan: <b>${puanla(q, r)}/10</b>`; son(); }; };
-  const isle = (q, r) => { const e = Z().s[q.id]; Z().s[q.id] = { p: puanla(q, r), n: (e?.n || 0) + 1, t: Date.now() }; };
+  const isle = (q, r) => { const e = Z().s[q.id]; Z().s[q.id] = { p: puanla(q, r), n: (e?.n || 0) + 1, t: Date.now() }; app.motor.disCevap(q.id, puanla(q, r) >= 7); };
 
   /* ---------- Konudan tek soru ---------- */
   const konuCoz = (d, i, onceki) => {
@@ -136,30 +125,34 @@ ${c.m.trim() || k.some(x => x !== null) ? `<h3>Senin cevabın</h3><div class="se
   /* ---------- İşlem antrenmanı ---------- */
   const rast = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   const uret = u => { for (; ;) { const x = u.uret(rast); if (x) { if (x.c.length === 1) x.y = x.y.filter(y => !esit(y[0], x.c[0][1])); return x; } } };
+  const adim = x => x.coz ? `<ol class="cozum">${x.coz.map(s => `<li>${s}</li>`).join('')}</ol>` : `<p>${x.x}</p>`;
+  /* Sayı yazılan soru: kontrol eder, yanlışsa yazılan sayının hangi hatadan çıktığını söyler */
+  const sayisal = (el, x, f, bas, ipucu, sonAd, son, ilerle) => {
+    let bitti = false; f.ileri.hidden = false; f.ileri.textContent = 'Kontrol et';
+    el.innerHTML = `<p class="giris">${bas}</p><div class="soru acik"><p>${x.s}</p></div><div class="kutular">${x.c.map(([e], j) => `<label>${e}<input type="text" autocomplete="off" data-i="${j}"></label>`).join('')}</div>${ipucu ? `<details class="soruyu"><summary>İlk adımı göster</summary><p>${x.coz[0]}</p></details>` : ''}<div class="ac" aria-live="polite"></div>`;
+    const kontrol = () => {
+      if (bitti) return ilerle();
+      const g = [...el.querySelectorAll('input')], v = g.map(e => oku(e.value));
+      if (v.some(Number.isNaN)) { $('.ac', el).innerHTML = '<div class="acikla"><p>Her kutuya bir sayı yaz. Kesir için 3/4, ondalık için 0,75 yazabilirsin.</p></div>'; return; }
+      const ok = x.c.map(([, c], j) => esit(v[j], c)), hepsi = ok.every(Boolean); bitti = true;
+      g.forEach((e, j) => { e.disabled = true; e.classList.add(ok[j] ? 'dogru' : 'yanlis'); });
+      const ned = hepsi ? null : v.map((n, j) => ok[j] ? null : x.y.find(y => esit(n, y[0]) || yuvar(g[j].value, n, y[0]))).find(Boolean);
+      hepsi ? Ses.dogru() : Ses.yanlis();
+      $('.ac', el).innerHTML = `<div class="acikla"><p><b>${hepsi ? 'Doğru.' : `Doğru cevap: ${x.c.map(([e, c]) => (x.c.length > 1 ? e + ' ' : '') + say(c)).join(', ')}.`}</b>${ned ? ' ' + ned[1] : ''}</p>${hepsi && x.coz ? '' : adim(x)}</div>`;
+      $('.ac', el).scrollIntoView({ block: 'nearest' }); f.ileri.textContent = sonAd; son(hepsi);
+    };
+    el.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); kontrol(); } };
+    f.ileri.onclick = kontrol;
+  };
   const islem = (d, id) => {
     const u = URET.find(x => x.id === id && x.d === d); if (!u) return dersSayfa(d);
     const N = 5, f = app.cerceve(DERS[d].renk, N + 1, `yazili-${d}`, 'Ders'), gorulen = []; f.geri.hidden = true; let i = 0, dogru = 0;
     const yeni = () => { let x, t = 0; do x = uret(u); while (gorulen.includes(x.s) && ++t < 40); gorulen.push(x.s); return x; };
-    const adim = x => `<ol class="cozum">${x.coz.map(s => `<li>${s}</li>`).join('')}</ol>`;
     const ornek = yeni(); let el = f.yeni(); f.dolum(0);
     el.innerHTML = `<h2>${u.ad}</h2><p class="giris">Çözülmüş örnek</p><div class="soru acik"><p>${ornek.s}</p></div>${adim(ornek)}`; f.ileri.textContent = 'Şimdi sen';
     const sor = () => {
-      const x = yeni(); el = f.yeni(); f.dolum(i); f.ileri.textContent = 'Kontrol et'; let bitti = false;
-      el.innerHTML = `<p class="giris">İşlem ${i} / ${N}</p><div class="soru acik"><p>${x.s}</p></div><div class="kutular">${x.c.map(([e], j) => `<label>${e}<input type="text" autocomplete="off" data-i="${j}"></label>`).join('')}</div>${i === 1 ? `<details class="soruyu"><summary>İlk adımı göster</summary><p>${x.coz[0]}</p></details>` : ''}<div class="ac" aria-live="polite"></div>`;
-      const kontrol = () => {
-        if (bitti) return ilerle();
-        const g = [...el.querySelectorAll('input')], v = g.map(e => oku(e.value));
-        if (v.some(Number.isNaN)) { $('.ac', el).innerHTML = '<div class="acikla"><p>Her kutuya bir sayı yaz. Kesir için 3/4, ondalık için 0,75 yazabilirsin.</p></div>'; return; }
-        const ok = x.c.map(([, c], j) => esit(v[j], c)), hepsi = ok.every(Boolean); bitti = true; if (hepsi) dogru++;
-        g.forEach((e, j) => { e.disabled = true; e.classList.add(ok[j] ? 'dogru' : 'yanlis'); });
-        const ned = hepsi ? null : v.map((n, j) => ok[j] ? null : x.y.find(y => esit(n, y[0]) || yuvar(g[j].value, n, y[0]))).find(Boolean);
-        const s = Z().g[u.id] || { d: 0, n: 0 }; Z().g[u.id] = { d: s.d + hepsi, n: s.n + 1, t: Date.now() }; kaydet();
-        hepsi ? Ses.dogru() : Ses.yanlis();
-        $('.ac', el).innerHTML = `<div class="acikla"><p><b>${hepsi ? 'Doğru.' : `Doğru cevap: ${x.c.map(([e, c]) => (x.c.length > 1 ? e + ' ' : '') + say(c)).join(', ')}.`}</b>${ned ? ' ' + ned[1] : ''}</p>${hepsi ? '' : adim(x)}</div>`;
-        $('.ac', el).scrollIntoView({ block: 'nearest' }); f.ileri.textContent = i === N ? 'Bitir' : 'Sonraki';
-      };
-      el.onkeydown = e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); kontrol(); } };
-      f.ileri.onclick = kontrol;
+      const x = yeni(); el = f.yeni(); f.dolum(i);
+      sayisal(el, x, f, `İşlem ${i} / ${N}`, i === 1, i === N ? 'Bitir' : 'Sonraki', hepsi => { if (hepsi) dogru++; const s = Z().g[u.id] || { d: 0, n: 0 }; Z().g[u.id] = { d: s.d + hepsi, n: s.n + 1, t: Date.now() }; app.motor.disCevap(u.id, hepsi); kaydet(); }, ilerle);
     };
     const ilerle = () => {
       if (++i <= N) return sor();
@@ -239,7 +232,8 @@ ${KAYIT.oku(KAYIT.ONCEKI) ? '<h3>Son geri yüklemeyi geri al</h3><p>Geri yüklem
   };
 
   return {
-    anaBolum, durdur, yedek: () => yedek(),
+    anaBolum, durdur, yedek: () => yedek(), kalan, gorevSatir, sinavGorev: gorevUret, sinavYapildi: yapildi, sinavGecerli: gecerli,
+    arac: { sayisal, uret, soruHTML, soruDinle, ilkIsaret, puanHTML, puanDinle, puanla },
     karne: () => { const e = {}; Z().d.forEach(r => { e[r.d] = r; }); const l = Object.values(e); return l.length ? ['', 'Son yazılı denemeleri (kendi puanladığı):', ...l.map(r => `${DERS[r.d].ad}: ${r.p}/100`)] : []; },
     ac(h) { const [, d, t, x] = h.split('-'); if (!d || !KONU[d]) return liste(); if (t === 'deneme') return deneme(d); if (t === 'konu') return konuCoz(d, +x); if (t === 'islem') return islem(d, x); dersSayfa(d); }
   };

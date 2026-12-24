@@ -1,10 +1,10 @@
 /* Yazılıya hazırlık ekranları. app: uygulama.js'in verdiği ortak araçlar */
 const YAZILI = app => {
   const { S, $, K, kaydet, karis, bul } = app, Z = () => K().yz, NOK = 'data-git';
-  /* 1: MEB 22 Aralık 2026 duyurusu, 1. dönem 2. yazılı. 2: 2. dönem 1. yazılı; yalnız ülke geneli edebiyat sınavının günü belli */
-  const TAKVIMLER = { 2: { ede: '2027-04-07' }, 1: { fiz: '2027-01-04', biy: '2027-01-05', tar: '2027-01-05', mat: '2027-01-06', kim: '2027-01-07', cog: '2027-01-07', din: '2027-01-08', ede: '2027-01-08', ing: '2027-01-11' } }, donem = () => app.okul.donem(), takvim = () => TAKVIMLER[donem()];
-  /* Tarih ve konu seçimi dönem başına ayrı saklanır */
-  const anah = d => donem() === 2 ? d + '2' : d;
+  /* 1: MEB 22 Aralık 2026 duyurusu, 1. dönem 2. yazılı. 2: 2. dönem 1. yazılı; yalnız ülke geneli edebiyat sınavının günü belli. 3: 2. dönem 2. yazılı; tarihleri öğrenci girer */
+  const TAKVIMLER = { 3: {}, 2: { ede: '2027-04-07' }, 1: { fiz: '2027-01-04', biy: '2027-01-05', tar: '2027-01-05', mat: '2027-01-06', kim: '2027-01-07', cog: '2027-01-07', din: '2027-01-08', ede: '2027-01-08', ing: '2027-01-11' } }, donem = () => app.okul.donem(), sinav = () => app.okul.sinav(), takvim = () => TAKVIMLER[sinav()];
+  /* Tarih ve konu seçimi sınav dönemi başına ayrı saklanır */
+  const anah = d => d + ['', '2', '3'][sinav() - 1];
   const SURE = 40 * 60, ADET = 7;
   const iki = n => String(n).padStart(2, '0'), gunKodu = (g = new Date()) => `${g.getFullYear()}-${iki(g.getMonth() + 1)}-${iki(g.getDate())}`;
   const gunBasi = () => { const g = new Date(); return new Date(g.getFullYear(), g.getMonth(), g.getDate()).getTime(); };
@@ -13,9 +13,9 @@ const YAZILI = app => {
   const tarihYaz = t => { const [y, a, g] = t.split('-').map(Number); return new Date(y, a - 1, g).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', weekday: 'long' }); };
   const kalanYaz = n => n === null ? 'Tarih girilmedi' : n < 0 ? 'Geçti' : n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : n + ' gün kaldı';
   const sinavlar = () => Object.keys(KONU).map(d => ({ d, n: kalan(d) })).sort((a, b) => (a.n === null ? 1e4 : a.n < 0 ? 1e5 - a.n : a.n) - (b.n === null ? 1e4 : b.n < 0 ? 1e5 - b.n : b.n));
-  /* 2. dönem: 25. haftaya kadar başlayan konular açık. 1. dönem: 16. haftadan sonra ya da son haftada başlayan konular kapalı gelir; öğrenci açabilir */
+  /* 2. dönem 1. yazılı: 19-25. haftada, 2. yazılı: 26-34. haftada başlayan konular açık. 1. dönem: 16. haftadan sonra ya da son haftada başlayan konular kapalı gelir; öğrenci açabilir */
   const kapali = { mat: ['9.4.1'] };
-  const secili = d => Z().konu[anah(d)] || KONU[d].filter(k => (donem() === 2 ? k.h >= 19 && k.h <= 25 : k.h < 16) && !(kapali[d] || []).includes(k.k)).map(k => k.k);
+  const secili = d => Z().konu[anah(d)] || KONU[d].filter(k => [k.h < 16, k.h >= 19 && k.h <= 25, k.h >= 26 && k.h <= 34][sinav() - 1] && !(kapali[d] || []).includes(k.k)).map(k => k.k);
   const sorular = (d, k) => SORU.filter(q => q.d === d && (!k || q.k === k));
   const soru = id => SORU.find(q => q.id === id);
   const durum = (d, k) => { const l = sorular(d, k).filter(q => Z().s[q.id]); return l.length ? Math.round(l.reduce((t, q) => t + Z().s[q.id].p, 0) / l.length * 10) : null; };
@@ -67,13 +67,13 @@ const YAZILI = app => {
   /* ---------- Sınav listesi ---------- */
   const liste = () => {
     const l = sinavlar(), gelecek = l.filter(x => x.n === null || x.n >= 0), gecen = l.filter(x => x.n !== null && x.n < 0), b = gorevUret();
-    const kart = x => { const son = Z().d.filter(r => r.d === x.d).pop(); return `<a class="bolum" href="#yazili-${x.d}" ${renk(x.d)}><span class="gun"><b>${x.n === null ? '?' : x.n < 0 ? '✓' : x.n}</b>${x.n === null || x.n < 0 ? '' : 'gün'}</span><span><strong>${DERS[x.d].ad}</strong><small>${tarih(x.d) ? tarihYaz(tarih(x.d)) : 'Tarih girilmedi'}${x.d === (donem() === 2 ? 'ede' : 'mat') && tarih(x.d) === takvim()[x.d] ? ' · ülke geneli' : ''}</small><small>${son ? `Son deneme: ${son.p}/100` : 'Henüz deneme çözülmedi'}</small></span></a>`; };
+    const kart = x => { const son = Z().d.filter(r => r.d === x.d).pop(); return `<a class="bolum" href="#yazili-${x.d}" ${renk(x.d)}><span class="gun"><b>${x.n === null ? '?' : x.n < 0 ? '✓' : x.n}</b>${x.n === null || x.n < 0 ? '' : 'gün'}</span><span><strong>${DERS[x.d].ad}</strong><small>${tarih(x.d) ? tarihYaz(tarih(x.d)) : 'Tarih girilmedi'}${x.d === ['mat', 'ede'][sinav() - 1] && tarih(x.d) === takvim()[x.d] ? ' · ülke geneli' : ''}</small><small>${son ? `Son deneme: ${son.p}/100` : 'Henüz deneme çözülmedi'}</small></span></a>`; };
     sayfa(`${geri('', 'Garaja dön')}<h2>Yazılıya hazırlık</h2>
 <p class="alt-yazi">Yazılılarda cevabı sen oluşturursun. Buradaki sorular da öyle: önce çöz, sonra örnek cevap ve puanlama anahtarıyla kendini değerlendir.</p>
 ${b.length ? `<h3>Sıradaki çalışmalar</h3><div class="liste">${b.map(gorevSatir).join('')}</div>` : ''}
 <h3>Sınavlar</h3><div class="liste">${gelecek.map(kart).join('') || '<p>Bu dönemin sınavları bitti. Çalışmaya aşağıdan devam edebilirsin.</p>'}</div>
 ${gecen.length ? `<h3>Geçen sınavlar</h3><div class="liste">${gecen.map(kart).join('')}</div>` : ''}
-<p class="giris" style="margin-top:22px">${donem() === 2 ? 'Bunlar 2. dönemin 1. yazılıları. Ülke geneli edebiyat sınavının günü MEB takviminden alındı; diğer günler bu sürüm hazırlanırken açıklanmamıştı. Okulun duyurunca dersin sayfasından gir, günlük görevler ona göre ayarlanır.' : 'Tarihler MEB\'in 22 Aralık 2026 duyurusundan alındı. Okulun farklı bir gün açıklarsa dersin sayfasından değiştir.'}</p>`);
+<p class="giris" style="margin-top:22px">${sinav() === 3 ? 'Bunlar 2. dönemin 2. yazılıları. Günleri bu sürüm hazırlanırken açıklanmamıştı. Okulun duyurunca dersin sayfasından gir, günlük görevler ona göre ayarlanır.' : sinav() === 2 ? 'Bunlar 2. dönemin 1. yazılıları. Ülke geneli edebiyat sınavının günü MEB takviminden alındı; diğer günler bu sürüm hazırlanırken açıklanmamıştı. Okulun duyurunca dersin sayfasından gir, günlük görevler ona göre ayarlanır.' : 'Tarihler MEB\'in 22 Aralık 2026 duyurusundan alındı. Okulun farklı bir gün açıklarsa dersin sayfasından değiştir.'}</p>`);
   };
 
   /* ---------- Ders sayfası ---------- */

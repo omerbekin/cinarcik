@@ -2,7 +2,7 @@
    B2(ders, { kod, konu, hafta, ad, merak, gorev, sahne, etiket, adim, test, ek, acik, uret })
      kod     yazılı konusunun kodu (derste tek olmalı) · konu: ders kitabındaki ad · hafta: yıllık plandaki hafta (19 ve sonrası)
      gorev   bölüm başındaki görev cümlesi · sahne: bölüm sonundaki tek konuşma satırı ('U: …')
-     etiket  [['G' | 'R', iddia, kaynak notu], …]
+     etiket  [['G' | 'R' | 'K', iddia, kaynak notu], …]
      test    5 soru: [soru, DOĞRU, yanlış, yanlış, yanlış, açıklama, 'neden~neden~neden', tür, düzey]
              tür: tek harf ya da yanlış başına bir harf (k r i o y, bkz. ogren/turler.js) · düzey: 1 ya da 2
      ek      2 soru: şıklı [soru, DOĞRU, yanlış ×3, açıklama, nedenler, tür] ya da sayısal { s, c, x, y } (bkz. ogren/00-yardimci.js)

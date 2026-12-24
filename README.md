@@ -1,6 +1,6 @@
 # Garaj 9
 
-9. sınıf (Anadolu Lisesi) için hikâyeli, oyunlu çalışma sitesi: 1. dönemin tamamı ve 2. dönemin 27. haftaya (12-16 Nisan 2027) kadar olan konuları. 9 ders, 114 bölüm, 570 test sorusu ve yalnız tekrarda gelen 228 soru; yazılılar için 175 açık uçlu soru ve 41 işlem türü.
+9. sınıf (Anadolu Lisesi) için hikâyeli, oyunlu çalışma sitesi: yılın tamamı, iki dönem (36 hafta). 9 ders, 161 bölüm, 805 test sorusu ve yalnız tekrarda gelen 322 soru; yazılılar için 223 açık uçlu soru ve 51 işlem türü.
 
 `index.html` dosyasını tarayıcıda açmak yeterli; derleme adımı yok.
 
@@ -15,7 +15,7 @@
 - `data/hikaye/etiket.js`: bölümlerdeki iddialar, gerçek mi rivayet mi, kaynak notuyla. Yeni bir tarih ya da bilim olayı eklenirse buraya da satır eklenir.
 - `data/hikaye/sezon1.js`: 1. sezonun görevleri, kararları ve perdeleri. Perdeler biten bölüm sayısıyla açılır; hiçbir karar bölüm kapatmaz. Karar ve şık sırası değişirse kayıtlı seçimler kayar.
 - `data/hikaye/sezon2.js`: 2. sezonun kararları ve perdeleri. Yalnız 2. dönem bölümlerinin sayısıyla açılır; 1. sezonun sayımını değiştirmez.
-- `js/hikaye.js`: hikâye ekranları ve konser afişi. `js/araba.js`: tuğla otomobil; motor, jant, lastik, logo ve sponsor kararları çizime yansır; 2. sezonda rota, yük ve rüzgârlık da.
+- `js/hikaye.js`: hikâye ekranları ve konser afişi. `js/araba.js`: tuğla otomobil; motor, jant, lastik, logo ve sponsor kararları çizime yansır; 2. sezonda rota, yük ve rüzgârlık da. Her sezonun kendi afişi vardır.
 - `js/oyunlar.js`: simülasyonlar, `js/ses.js`: gitar sesi, `js/kayit.js`: kayıt ve yedek, `js/yazili.js`: yazılı ekranları, `js/uygulama.js`: sayfalar.
 - İlerleme yalnızca tarayıcıda, `garaj9` anahtarıyla saklanır; hiçbir yere gönderilmez. Bölüm kimlikleri (`mat-1` gibi) değişirse kayıt kaybolur.
-- Sınav tarihleri `js/yazili.js` içindeki `TAKVIMLER` nesnesindedir (MEB duyurusu, 22 Aralık 2026). 2. dönemde yalnız ülke geneli edebiyat sınavının günü (7 Nisan 2027) bellidir; diğerlerini öğrenci girer. Hafta numaraları ve tatiller `js/okul.js` başındadır.
+- Sınav tarihleri `js/yazili.js` içindeki `TAKVIMLER` nesnesindedir (MEB duyurusu, 22 Aralık 2026). 2. dönemde yalnız ülke geneli edebiyat sınavının günü (7 Nisan 2027) bellidir; diğerlerini öğrenci girer. 26 Nisan 2027'den sonra ekranlar 2. dönemin 2. yazılılarına geçer (`js/okul.js` içindeki `sinav`). Hafta numaraları ve tatiller `js/okul.js` başındadır.

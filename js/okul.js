@@ -9,6 +9,8 @@ const OKUL = app => {
   const hamHafta = g => { const h = Math.floor((g - BAS) / 7) + 1; return h >= 27 ? h - 4 : h === 26 ? 22 : h >= 22 ? h - 3 : h >= 20 ? 18 : h >= 10 ? h - 1 : h; };
   const hafta = () => { const g = bugun(); return g < BAS || g >= SON || (g >= DONEM2 && g < DONEM2 + 14) ? null : hamHafta(g); };
   const donem = (g = bugun()) => g >= DONEM2 ? 2 : 1;
+  /* Hangi sınav dönemi? 1: 1. dönem 2. yazılı, 2: 2. dönem 1. yazılı, 3: 26 Nisan 2027'den sonra 2. dönem 2. yazılı */
+  const sinav = () => donem() === 1 ? 1 : bugun() >= BAS + 224 ? 3 : 2;
   const sira = d => { const s = K().ok[d]?.s || [], b = DERS[d].b; return [...s.map(id => b.find(x => x.id === id)).filter(Boolean), ...b.filter(x => !s.includes(x.id))]; };
   const takvim = (d, g) => DERS[d].b.filter(b => b.hafta <= hamHafta(g)).length;
   /* Sınıfta kaç konuya gelindi (o an işlenen dahil) */
@@ -25,7 +27,7 @@ const OKUL = app => {
 ${D.map(d => { const l = sira(d.id), n = konum(d.id), s = simdi(d.id), a = K().ok[d.id], t = Y.tarih(d.id), secim = (a?.b === 'son' && donem(a.t) === donem()) || (a?.b && n >= l.length && takvim(d.id, bugun()) > takvim(d.id, a.t) && a.b !== s.id) ? 'son' : a?.b ? s.id : '';
       return `<details id="o-${d.id}" ${acikD === d.id ? 'open' : ''}><summary style="--r:${d.renk}"><span class="tugla">${d.ad[0]}</span><h3>${d.ad}<small>${s ? `${a?.b ? 'Sınıfta' : 'Takvime göre'}: ${s.konu}` : 'Dönem henüz başlamadı'}</small></h3><span>${n}/${l.length}</span></summary><div class="okul" data-d="${d.id}">
 <label class="alan">Şu an sınıfta neredeyiz?<select data-i="yer"><option value="" ${secim === '' ? 'selected' : ''}>Bilmiyorum, takvime göre</option>${l.map((b, i) => `<option value="${b.id}" ${secim === b.id ? 'selected' : ''}>${i + 1}. ${b.konu}</option>`).join('')}<option value="son" ${secim === 'son' ? 'selected' : ''}>Bu dönemin konuları bitti</option></select></label>
-<label class="alan">${donem() === 2 ? '2. dönem 1. yazılı' : '2. yazılı'} tarihi<input type="date" data-i="tarih" value="${t}"></label>${Y.resmi(d.id) && Y.resmi(d.id) !== t ? `<p><button type="button" data-i="resmi">Resmî tarihe dön: ${Y.tarihYaz(Y.resmi(d.id))}</button></p>` : ''}
+<label class="alan">${['2. yazılı', '2. dönem 1. yazılı', '2. dönem 2. yazılı'][sinav() - 1]} tarihi<input type="date" data-i="tarih" value="${t}"></label>${Y.resmi(d.id) && Y.resmi(d.id) !== t ? `<p><button type="button" data-i="resmi">Resmî tarihe dön: ${Y.tarihYaz(Y.resmi(d.id))}</button></p>` : ''}
 <p><a class="dugme" href="#yazili-${d.id}">Sınavda çıkacak konuları işaretle</a></p>
 <h4>Öğretmenin sırası</h4><ol class="siralama">${l.map((b, i) => `<li class="${i < n ? 'islendi' : ''}"><span>${b.konu}${i === n - 1 ? ' <b>(şu an)</b>' : ''}<small>${b.ad}</small></span><button type="button" data-i="yukari" data-n="${i}" ${i ? '' : 'disabled'} aria-label="${b.konu}: yukarı al">↑</button><button type="button" data-i="asagi" data-n="${i}" ${i < l.length - 1 ? '' : 'disabled'} aria-label="${b.konu}: aşağı al">↓</button></li>`).join('')}</ol>${a?.s?.length ? '<p><button type="button" data-i="duz">Yıllık plan sırasına dön</button></p>' : ''}</div></details>`; }).join('')}
 <p class="giris" style="margin-top:18px">Seçtiğin yer takvimle birlikte ilerler. Sınıf takılır ya da hızlanırsa yeniden seç. Sırası değişen konularda ilerlemen kaybolmaz.</p></div>`;
@@ -48,5 +50,5 @@ ${D.map(d => { const l = sira(d.id), n = konum(d.id), s = simdi(d.id), a = K().o
       }
     };
   };
-  return { hafta, donem, sira, konum, simdi, islendi: b => sira(b.d).indexOf(b) < konum(b.d), sayfa };
+  return { hafta, donem, sinav, sira, konum, simdi, islendi: b => sira(b.d).indexOf(b) < konum(b.d), sayfa };
 };

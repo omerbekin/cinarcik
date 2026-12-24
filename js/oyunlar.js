@@ -14,7 +14,7 @@ const OYUN = {};
     el.innerHTML = `<div class="cizim"></div><p class="deger" aria-live="polite"></p><div class="kaydir">${ks.map(k =>
       `<label for="k-${k[0]}">${k[1]}<input type="range" id="k-${k[0]}" min="${k[2]}" max="${k[3]}" step="${k[4]}" value="${k[5]}"></label>`).join('')}</div><p class="hedef"></p>`;
     const guncelle = (ilk) => {
-      ks.forEach(k => { v[k[0]] = +el.querySelector('#k-' + k[0]).value; });
+      ks.forEach(k => { const g = el.querySelector('#k-' + k[0]); v[k[0]] = +g.value; if (k[6]) g.setAttribute('aria-valuetext', k[6][v[k[0]]]); });
       const s = ciz(v, durum);
       el.querySelector('.cizim').innerHTML = s.svg; el.querySelector('.deger').innerHTML = s.yazi;
       if (s.tamam && ilk !== true) bitti(el, durum);
@@ -245,4 +245,42 @@ const OYUN = {};
     return { svg: svg(320, 216, `<path d="M0 0H320V216H0z" fill="var(--mavi)" opacity=".18"/><circle cx="160" cy="108" r="${r}" fill="var(--kart)" stroke="var(--murekkep)" stroke-width="3"/>` + nokta(v.i * 12, true) + nokta(v.d * 14, false) + ok, 'Hayvan hücresi ve çevresi'),
       yazi: yon > 0 ? `Dışarısı daha seyreltik: su <b>içeri</b> girer, hücre şişer${f >= 1.5 ? ', zar patlayabilir' : ''}.` : yon < 0 ? 'Dışarısı daha derişik: su <b>dışarı</b> çıkar, hücre büzülür.' : 'Derişimler eşit: giren ve çıkan su eşit, hücre biçimini korur.', tamam: yon === 0 };
   });
+  /* Altı sabit değer, yedincisi sürgüde. Çeyrekler, ortanca dışarıda bırakılarak alt ve üst yarıdan bulunur */
+  OYUN.kutu = el => panel(el, [['x', 'Yedinci değer', 10, 80, 1, 17]], v => {
+    const l = [10, 12, 14, 15, 16, 18, v.x].sort((a, b) => a - b), o = l.reduce((a, b) => a + b) / 7, X = q => 20 + (q - 5) * 3.6;
+    return { svg: svg(320, 200, `<path class="eksen" d="M16 150H308"/>` + [10, 30, 50, 70].map(q => `<path class="eksen" d="M${X(q)} 146v8"/>` + yaz(X(q), 172, q, 'text-anchor="middle"')).join('') + `<path d="M${X(l[0])} 96H${X(l[1])}M${X(l[5])} 96H${X(l[6])}M${X(l[0])} 82v28M${X(l[6])} 82v28" class="cizgi" fill="none" style="stroke-width:3"/><path d="M${X(l[1])} 70H${X(l[5])}V122H${X(l[1])}z" fill="var(--mavi)" opacity=".35"/><path d="M${X(l[1])} 70H${X(l[5])}V122H${X(l[1])}zM${X(l[3])} 70V122" class="cizgi" fill="none" style="stroke-width:3"/>` + l.map(q => `<circle cx="${X(q)}" cy="138" r="4" ${q === v.x ? 'fill="var(--kirmizi)"' : ''}/>`).join('') + `<path d="M${X(o)} 40V130" stroke="var(--kirmizi)" stroke-width="3" stroke-dasharray="6 5"/>` + yaz(Math.min(X(o) + 6, 220), 48, 'ortalama') + yaz(Math.max(2, X(l[3]) - 24), 26, 'ortanca: kutudaki çizgi', 'class="kucuk"'), 'Kutu grafiği ve ortalama çizgisi'),
+      yazi: `${l.join(', ')}<br>Ortalama <b>${say(o)}</b> · Ortanca <b>${l[3]}</b> · Çeyrekler ${l[1]} ve ${l[5]}`, tamam: o - l[3] >= 5 };
+  });
+  OYUN.zar = el => {
+    const N = [6, 12, 30, 60, 120, 300, 600, 1200, 3000, 6000];
+    panel(el, [['n', 'Atış sayısı', 0, 9, 1, 1, N]], v => {
+      const n = N[v.n], s = [0, 0, 0, 0, 0, 0]; for (let i = 0; i < n; i++) s[Math.floor(Math.random() * 6)]++;
+      const Y = q => 160 - Math.min(q, .5) * 270, d = s[5] / n;
+      return { svg: svg(320, 200, s.map((q, i) => `<path d="M${22 + i * 48} 160H${58 + i * 48}V${Y(q / n)}H${22 + i * 48}z" fill="var(--${i === 5 ? 'kirmizi' : 'mavi'})"/>` + yaz(40 + i * 48, 182, i + 1, 'text-anchor="middle"')).join('') + `<path class="eksen" d="M14 160H306"/><path class="kesik ince" d="M14 ${Y(1 / 6)}H306"/>` + yaz(306, Y(1 / 6) - 7, 'kuramsal: 1/6 ≈ 0,17', 'class="kucuk" text-anchor="end"'), 'Zar sonuçlarının oranları'),
+        yazi: `<b>${n}</b> atışta <b>${s[5]}</b> kez 6 geldi. Oran: ${s[5]}/${n} ≈ <b>${say(d)}</b>`, tamam: n >= 1000 };
+    });
+    el.querySelector('.kaydir').insertAdjacentHTML('beforeend', '<button type="button">Yeniden at</button>');
+    el.querySelector('.kaydir button').onclick = () => el.dispatchEvent(new Event('input'));
+  };
+  OYUN.isitma = el => {
+    const M = [['su', 4200], ['zeytinyağı', 2000], ['alüminyum', 900], ['demir', 450]];
+    panel(el, [['c', 'Madde: su, zeytinyağı, alüminyum, demir', 0, 3, 1, 0, M.map(x => x[0])], ['m', 'Kütle (kg)', .5, 2.5, .5, 1], ['q', 'Verilen ısı (kJ)', 0, 420, 3, 84]], v => {
+      const [ad, c] = M[v.c], d = v.q * 1000 / (v.m * c), s = d > 80, h = Math.min(d, 80) * 1.4;
+      return { svg: svg(320, 210, `<path d="M150 ${170 - (20 * 1.4 + h)}h20V170h-20z" fill="var(--kirmizi)"/><circle cx="160" cy="178" r="16" fill="var(--kirmizi)"/><path class="eksen" fill="none" d="M150 164V24a10 10 0 0 1 20 0V164"/>` + [20, 60, 100].map(q => `<path class="eksen" d="M172 ${170 - q * 1.4}h10"/>` + yaz(188, 175 - q * 1.4, q + ' °C')).join('') + `<path d="M${76 - v.m * 14} ${190 - v.m * 28}h${v.m * 28}v${v.m * 28}h-${v.m * 28}z" fill="var(--${['mavi', 'sari', 'duvar', 'murekkep'][v.c]})" stroke="var(--murekkep)" stroke-width="2.5"/>` + yaz(20, 24, ad) + yaz(20, 46, `${say(v.m)} kg`), 'Isıtılan madde ve termometre'),
+        yazi: s ? `Bu ısı ${say(v.m)} kg ${ad} için fazla: sıcaklık 100 °C'yi geçer. Model burada durur.` : `ΔT = Q ÷ (m · c) = ${v.q * 1000} ÷ (${say(v.m)} · ${c}) = <b>${say(d)} °C</b><br>20 °C → <b>${say(20 + d)} °C</b>`, tamam: Math.abs(d - 40) < .01 };
+    });
+  };
+  OYUN.denge = el => panel(el, [['a', 'Sıcak su, 80 °C (kg)', 1, 6, 1, 2], ['b', 'Soğuk su, 20 °C (kg)', 1, 6, 1, 2]], v => {
+    const T = (80 * v.a + 20 * v.b) / (v.a + v.b), X = q => 20 + (q - 10) * 3.5, k = (x, m, r) => `<path d="M${x} ${112 - m * 14}h76V112h-76z" fill="var(--${r})" opacity=".75"/><path class="eksen" fill="none" d="M${x} 20V112h76V20"/>`;
+    return { svg: svg(320, 206, k(34, v.a, 'kirmizi') + k(210, v.b, 'mavi') + yaz(72, 134, `${v.a} kg, 80 °C`, 'text-anchor="middle"') + yaz(248, 134, `${v.b} kg, 20 °C`, 'text-anchor="middle"') + `<path class="eksen" d="M20 172H300"/>` + [20, 40, 60, 80].map(q => `<path class="eksen" d="M${X(q)} 167v10"/>` + yaz(X(q), 196, q, 'class="kucuk" text-anchor="middle"')).join('') + `<path d="M${X(T)} 170l-9 -18h18z" fill="var(--kirmizi)"/>`, 'İki kap su ve denge sıcaklığı'),
+      yazi: `Denge sıcaklığı: <b>${say(T)} °C</b><br>Sıcak su ${say(80 - T)} °C soğudu, soğuk su ${say(T - 20)} °C ısındı. Alınan ve verilen ısı eşit.`, tamam: Math.abs(T - 40) < .01 };
+  });
+  OYUN.iletim = el => {
+    const M = [['çelik sac', 50], ['tuğla', .8], ['ahşap', .15], ['köpük', .035]];
+    panel(el, [['k', 'Malzeme: çelik, tuğla, ahşap, köpük', 0, 3, 1, 1, M.map(x => x[0])], ['d', 'Kalınlık (cm)', 1, 20, 1, 5], ['t', 'Dış sıcaklık (°C)', -10, 15, 1, 0]], v => {
+      const [ad, k] = M[v.k], P = k * 10 * (20 - v.t) / (v.d / 100), g = 14 + v.d * 5, n = Math.max(1, Math.min(5, Math.round(Math.log10(P)))), x0 = 160 - g / 2;
+      return { svg: svg(320, 200, `<path d="M${x0} 20h${g}V180h-${g}z" fill="var(--${['murekkep', 'kirmizi', 'sari', 'duvar'][v.k]})" opacity=".8" stroke="var(--murekkep)" stroke-width="2.5"/>` + yaz(14, 40, 'içerisi') + yaz(14, 64, '20 °C') + yaz(306, 40, 'dışarısı', 'text-anchor="end"') + yaz(306, 64, `${say(v.t)} °C`, 'text-anchor="end"') + Array.from({ length: n }, (_, i) => `<path class="cizgi" fill="none" d="M${x0 + g + 8} ${92 + i * 20}h34m-9 -7l9 7l-9 7"/>`).join(''), 'Duvar ve ısı akışı'),
+        yazi: `${ad}, ${v.d} cm: saniyede yaklaşık <b>${P >= 1000 ? Math.round(P / 100) * 100 : Math.round(P)} J</b> (W) ısı kaybı<br><small>10 m² duvar için basitleştirilmiş model; yalnız iletim hesaplandı.</small>`, tamam: P < 100 };
+    });
+  };
 }

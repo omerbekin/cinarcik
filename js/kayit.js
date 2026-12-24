@@ -1,6 +1,6 @@
 /* Kayıt: tek anahtar (garaj9). v1 alanları aynen durur, v2'de yalnız yeni alanlar eklenir.
    b: bölüm sonuçları · y: yanlış sorular · k: kalınan yer · sessiz
-   v: sürüm · yz: yazılı hazırlığı (tarih ve konuda 'mat' 1. dönem, 'mat2' 2. dönem) · yt: son yedek zamanı
+   v: sürüm · yz: yazılı hazırlığı (tarih ve konuda 'mat' 1. dönem, 'mat2' 2. dönem 1. yazılı, 'mat3' 2. dönem 2. yazılı) · yt: son yedek zamanı
    o: konu kayıtları (ayrıntı: motor.js) · gn: bugünün görevleri · tm: son tamirhane günü
    h: hikâye kararları (hikaye.js) · tema: koyu, acik, sistem
    ok: okul ayarı (okul.js) · gl: günlük kayıt, gb: başladığı gün (rapor.js)
@@ -39,8 +39,8 @@ const KAYIT = {
       K.gl[g] = { o, a: ikili(r.a), b: Array.isArray(r.b) ? r.b.filter(i => typeof i === 'string' && kimlik.test(i)).slice(0, 99) : [], y };
     });
     const z = nes(x.yz), Z = K.yz;
-    Object.entries(nes(z.tarih)).forEach(([d, t]) => { if (/^[a-z]{3}2?$/.test(d) && (t === '' || gun.test(t))) Z.tarih[d] = t; });
-    Object.entries(nes(z.konu)).forEach(([d, l]) => { if (/^[a-z]{3}2?$/.test(d) && Array.isArray(l)) Z.konu[d] = l.filter(k => typeof k === 'string' && k.length < 40); });
+    Object.entries(nes(z.tarih)).forEach(([d, t]) => { if (/^[a-z]{3}[23]?$/.test(d) && (t === '' || gun.test(t))) Z.tarih[d] = t; });
+    Object.entries(nes(z.konu)).forEach(([d, l]) => { if (/^[a-z]{3}[23]?$/.test(d) && Array.isArray(l)) Z.konu[d] = l.filter(k => typeof k === 'string' && k.length < 40); });
     Object.entries(nes(z.s)).forEach(([id, r]) => { if (soru.test(id) && r && typeof r === 'object') Z.s[id] = { p: sayi(r.p, 0, 10), n: sayi(r.n, 1, 9999), t: sayi(r.t, 0, COK) }; });
     Object.entries(nes(z.g)).forEach(([id, r]) => { if (/^[a-z]{2,12}$/.test(id) && r && typeof r === 'object') Z.g[id] = { d: sayi(r.d, 0, 99999), n: sayi(r.n, 0, 99999), t: sayi(r.t, 0, COK) }; });
     if (Array.isArray(z.d)) Z.d = z.d.filter(r => r && /^[a-z]{3}$/.test(r.d)).slice(-60).map(r => ({ d: r.d, p: sayi(r.p, 0, 100), s: sayi(r.s, 0, 99999), t: sayi(r.t, 0, COK) }));
